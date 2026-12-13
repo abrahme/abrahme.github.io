@@ -1,0 +1,45 @@
+---
+layout: archive
+title: "Projects"
+permalink: /projects/
+intro: "Side projects and writing, mostly about basketball."
+---
+{%- comment -%}
+  Content comes from _data/projects.yml.
+  Links get visually hidden text naming the entry, so screen-reader users hear
+  "Code for <title>" rather than several identical "Code" links.
+{%- endcomment -%}
+
+{% assign groups = "projects,writing" | split: "," %}
+{% for group_key in groups %}
+  {% assign entries = site.data.projects[group_key] %}
+  {% if entries and entries.size > 0 %}
+    <section aria-labelledby="projects-{{ group_key }}">
+      <h2 id="projects-{{ group_key }}">{{ group_key | capitalize }}</h2>
+      <ul class="item-list">
+        {% for entry in entries %}
+          <li class="item">
+            <h3 class="item__title">{{ entry.title }}</h3>
+            {% if entry.when or entry.tools %}
+              <p class="item__meta">
+                {%- if entry.when %}{{ entry.when }}{% endif -%}
+                {%- if entry.when and entry.tools %} &middot; {% endif -%}
+                {%- if entry.tools %}{{ entry.tools }}{% endif -%}
+              </p>
+            {% endif %}
+            {% if entry.description %}
+              <div class="item__body">{{ entry.description | markdownify }}</div>
+            {% endif %}
+            {% if entry.links %}
+              <ul class="item__links">
+                {% for link in entry.links %}
+                  <li><a href="{% include link-url.html url=link.url %}">{{ link.label }}<span class="sr-only"> for {{ entry.title }}</span></a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endfor %}

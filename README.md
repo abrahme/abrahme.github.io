@@ -24,6 +24,7 @@ grep -rn TODO --exclude-dir={_site,markdown_generator,.git} --include='*.md' --i
 | Publications | one Markdown file each in `_publications/` |
 | Talks and posters | one file each in `_talks/`; slides go in `files/talks/` |
 | Teaching | `_teaching/` (each entry is shown in full on the Teaching and CV pages) |
+| Projects and writing (e.g. Nylon Calculus) | `_data/projects.yml` |
 | CV | `_pages/cv.md`; for a PDF, add `files/cv.pdf` and set `author.cv: "/files/cv.pdf"` |
 | Header links | `_data/navigation.yml` |
 | Photo | put e.g. `images/profile.jpg` in `images/` and set `author.avatar: "profile.jpg"` |

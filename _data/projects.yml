@@ -1,0 +1,26 @@
+# Content for the Projects page (/projects/).
+# Each entry: title, when, description (Markdown), optional tools, optional links.
+# Links can be full URLs or site paths like /files/report.pdf.
+
+projects:
+  - title: "Effect of Travel and Rest on NBA Team Strength"
+    when: "2020"
+    description: "Does travel take away from home-court advantage? I measured rest (days between games) and travel (kilometers between cities) for every NBA team and fit Bayesian team-strength models that adjust for schedule effects, to separate a team's underlying skill from the advantage or burden of its schedule."
+    tools: "Stan, R Markdown, Python"
+    links:
+      - label: "Report"
+        url: "https://abrahme.github.io/travel-nba-schedule/model/Effect-of-Travel-and-Rest-on-NBA-Team-Performance.html"
+      - label: "Code"
+        url: "https://github.com/abrahme/travel-nba-schedule"
+
+  - title: "March Madness Prediction Models"
+    when: "2021, 2025"
+    description: "Models for predicting the NCAA men's basketball tournament. The first version (2021) combined team-rating, Kaggle and betting data; the 2025 rebuild is a Bayesian model of lineup-level scoring from play-by-play data."
+    tools: "NumPyro, JAX, Python"
+
+writing:
+  - title: "Nylon Calculus"
+    description: "Basketball analytics articles I wrote for Nylon Calculus, published on FanSided."
+    links:
+      - label: "All articles"
+        url: "https://fansided.com/author/abrahme/archive"
