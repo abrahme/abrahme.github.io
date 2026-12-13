@@ -3,6 +3,16 @@
 # Links can be full URLs or site paths like /files/report.pdf.
 
 projects:
+  - title: "Large Motion Model for Basketball"
+    when: "2026"
+    description: "A language model learns language by predicting the next word; this model learns basketball by predicting the next three seconds of movement for all ten players from tracking data. To forecast well it has to work out who guards whom, what each attacker is doing and who bends the defense, and those can be read back out of it. The interactive explorer covers every possession of the ten Liga ACB games in SkillCorner's open tracking data, alongside an article on how the model was built and checked."
+    tools: "PyTorch Geometric, graph attention networks, transformers, flow matching"
+    links:
+      - label: "Interactive explorer"
+        url: "https://abrahme.github.io/large-motion-model-explorer/"
+      - label: "Method"
+        url: "https://abrahme.github.io/large-motion-model-explorer/method.html"
+
   - title: "Effect of Travel and Rest on NBA Team Strength"
     when: "2020"
     description: "Does travel take away from home-court advantage? I measured rest (days between games) and travel (kilometers between cities) for every NBA team and fit Bayesian team-strength models that adjust for schedule effects, to separate a team's underlying skill from the advantage or burden of its schedule."
