@@ -4,9 +4,36 @@ title: "Talks"
 permalink: /talks/
 intro: "Talks, posters and presentations."
 ---
-{% assign talks = site.talks | sort: "date" | reverse %}
-<ul class="item-list">
-  {% for talk in talks %}
-    {% include event-item.html item=talk level=2 %}
+{%- comment -%}
+  Talks grouped by their `category` (sections and order come from `talk_category`
+  in _config.yml), newest first. Entries with another or no category go under "Other".
+{%- endcomment -%}
+{% assign all_talks = site.talks | sort: "date" | reverse %}
+
+{% for category in site.talk_category %}
+  {% assign talks = all_talks | where: "category", category[0] %}
+  {% if talks.size > 0 %}
+    <section aria-labelledby="talks-{{ category[0] }}">
+      <h2 id="talks-{{ category[0] }}">{{ category[1].title }}</h2>
+      <ul class="item-list">
+        {% for talk in talks %}
+          {% include event-item.html item=talk level=3 hide_type=true %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endfor %}
+
+{% capture other_talks %}
+  {% for talk in all_talks %}
+    {% unless site.talk_category[talk.category] %}
+      {% include event-item.html item=talk level=3 %}
+    {% endunless %}
   {% endfor %}
-</ul>
+{% endcapture %}
+{% if other_talks contains "<li" %}
+  <section aria-labelledby="talks-other">
+    <h2 id="talks-other">Other</h2>
+    <ul class="item-list">{{ other_talks }}</ul>
+  </section>
+{% endif %}

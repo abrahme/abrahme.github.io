@@ -10,7 +10,7 @@ It started from [Academic Pages](https://github.com/academicpages/academicpages.
 
 ## Finding what to edit
 
-Every placeholder is marked `TODO`. To list them all:
+Anything still missing is marked `TODO`. To list it all:
 
 ```sh
 grep -rn TODO --exclude-dir={_site,markdown_generator,.git} --include='*.md' --include='*.yml' --include='*.html' --include='*.svg' .
@@ -22,8 +22,8 @@ grep -rn TODO --exclude-dir={_site,markdown_generator,.git} --include='*.md' --i
 | Home page (bio, research interests) | `_pages/about.md` |
 | News on the home page | `_data/news.yml` |
 | Publications | one Markdown file each in `_publications/` |
-| Talks | one file each in `_talks/` |
-| Teaching | one file each in `_teaching/` |
+| Talks and posters | one file each in `_talks/`; slides go in `files/talks/` |
+| Teaching | `_teaching/` (each entry is shown in full on the Teaching and CV pages) |
 | CV | `_pages/cv.md`; for a PDF, add `files/cv.pdf` and set `author.cv: "/files/cv.pdf"` |
 | Header links | `_data/navigation.yml` |
 | Photo | put e.g. `images/profile.jpg` in `images/` and set `author.avatar: "profile.jpg"` |
@@ -36,8 +36,9 @@ Copy one of the files in `_publications/` and rename it `YYYY-MM-DD-short-title.
 ```yaml
 title: "Paper title"
 collection: publications
-category: conferences        # manuscripts | conferences | preprints | books (order and names in _config.yml)
+category: conferences        # manuscripts | conferences | books | preprints | inprep (order and names in _config.yml)
 date: 2026-06-15             # used for sorting and the year shown
+undated: true                # optional: hide the year (work in preparation)
 venue: "Conference or journal name"
 authors: "First Author, Abhijit Brahme, Last Author"   # your name is bolded automatically
 selected: true               # also list it on the home page
@@ -51,7 +52,27 @@ bibtex: |
   @inproceedings{key, ...}
 ```
 
-Whatever you write below the front matter (for example the abstract) appears on the paper's own page.
+Whatever you write below the front matter (for example the abstract) appears on the paper's own page. An entry with nothing below the front matter is listed without a link, since its page would add nothing.
+
+### Adding a talk or poster
+
+Copy one of the files in `_talks/`. Talks are grouped by `category` (`invited`, `contributed` or `poster`; titles and order in `talk_category` in `_config.yml`).
+
+```yaml
+title: "Talk title"
+collection: talks
+category: invited
+type: "Invited talk"
+venue: "Meeting name, session"
+location: "City, State"
+date: 2026-08-05
+date_precision: year         # optional: year | month | day (e.g. year when only the year is known)
+authors: "Abhijit Brahme, Coauthor"
+slidesurl: "/files/talks/my-talk.pdf"          # "Slides" download link
+slides_embed: "/files/talks/my-talk.html"      # optional: slides shown on the talk's page (e.g. a Quarto reveal.js deck rendered with embed-resources: true)
+```
+
+For embedded decks, give each plot alt text in the source (Quarto: `fig-alt`) so screen-reader users get the content too.
 
 To generate many publication or talk files at once from a TSV or BibTeX export, use the scripts in `markdown_generator/`. They come from Academic Pages; see its README. The optional fields above (`authors`, `selected`, `arxivurl`, `codeurl`, `bibtex`) can be added to the generated files by hand.
 

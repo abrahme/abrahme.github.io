@@ -2,13 +2,13 @@
 # Site settings
 # Adapted from academicpages (https://github.com/academicpages/academicpages.github.io).
 # Restart `jekyll serve` after editing this file: it is not reloaded automatically.
-# Search the repo for "TODO" to find every placeholder that still needs your details.
+# Search the repo for "TODO" to find the details that are still missing.
 # =============================================================================
 
 locale      : "en-US"
 title       : "Abhijit Brahme"
 name        : &name "Abhijit Brahme"
-description : "Personal academic website of Abhijit Brahme."   # TODO: one-line summary used by search engines
+description : "Abhijit Brahme is a Ph.D. student in Statistics at UC Santa Barbara working on Bayesian methods and sports analytics."
 url         : "https://abrahme.github.io"
 baseurl     : ""                                # Leave empty for a <user>.github.io repository
 repository  : "abrahme/abrahme.github.io"
@@ -21,14 +21,13 @@ repository  : "abrahme/abrahme.github.io"
 author:
   name          : *name
   avatar        : "profile.svg"                # TODO: put a square photo in /images/ (e.g. profile.jpg) and name it here
-  pronouns      :                              # TODO (optional): e.g. "he/him"
-  position      : "TODO: Position (e.g. PhD Student)"
-  department    : "TODO: Department"
-  employer      : "TODO: University"
-  location      : "TODO: City, State"
-  bio           : "TODO: One or two sentences on what you work on."
-  email         :                              # TODO: e.g. "you@university.edu" (shown publicly)
-  cv            :                              # TODO: e.g. "/files/cv.pdf" once you add the PDF
+  pronouns      :                              # optional, e.g. "he/him"
+  position      : "Ph.D. Student in Statistics"
+  department    : "Department of Statistics and Applied Probability"
+  employer      : "University of California, Santa Barbara"
+  location      : "Santa Barbara, CA"
+  email         : "abhijitbrahme@ucsb.edu"     # shown publicly
+  cv            :                              # TODO: "/files/cv.pdf" once you add a PDF without your home address and phone number
   website       :                              # URL
   googlescholar :                              # TODO: URL, e.g. "https://scholar.google.com/citations?user=XXXX"
   orcid         :                              # TODO: URL, e.g. "https://orcid.org/0000-0000-0000-0000"
@@ -49,10 +48,21 @@ publication_category:
     title: "Journal Articles"
   conferences:
     title: "Conference Papers"
-  preprints:
-    title: "Preprints"
   books:
     title: "Books and Chapters"
+  preprints:
+    title: "Preprints"
+  inprep:
+    title: "In Preparation"
+
+# Talks are grouped by their `category` front-matter field, in this order.
+talk_category:
+  invited:
+    title: "Invited Talks"
+  contributed:
+    title: "Contributed Talks"
+  poster:
+    title: "Posters"
 
 # How many news items to show on the home page.
 news_limit: 5
@@ -100,8 +110,7 @@ collections:
     output    : true
     permalink : /:collection/:path/
   teaching:
-    output    : true
-    permalink : /:collection/:path/
+    output    : false                         # entries are shown in full on the Teaching and CV pages
 
 defaults:
   - scope:
@@ -109,6 +118,10 @@ defaults:
     values:
       layout: single
       author_profile: true
+  - scope:
+      path: "files"
+    values:
+      sitemap: false
   - scope:
       path: ""
       type: publications

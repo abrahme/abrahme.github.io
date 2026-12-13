@@ -3,17 +3,20 @@
   Usage: {% include pub-item.html pub=pub level=3 %}
   `level` is the heading level for the title (default 3); pick the level one below
   the section heading the list sits under, so the page outline stays in order.
+  The title links to the publication's own page only when it has body text (e.g. an
+  abstract). Set `undated: true` for work in preparation to hide the year.
 {%- endcomment -%}
 {%- assign pub = include.pub -%}
 {%- assign level = include.level | default: 3 -%}
+{%- assign body = pub.content | strip_html | strip -%}
 <li class="item">
-  <h{{ level }} class="item__title"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h{{ level }}>
+  <h{{ level }} class="item__title">{% if body != "" %}<a href="{{ pub.url | relative_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h{{ level }}>
   {%- if pub.authors %}
   <p class="item__meta item__authors">{% include authors.html authors=pub.authors %}</p>
   {%- endif %}
   <p class="item__meta">
-    {%- if pub.venue %}<em>{{ pub.venue }}</em>, {% endif -%}
-    <time datetime="{{ pub.date | date: '%Y-%m-%d' }}">{{ pub.date | date: "%Y" }}</time>
+    {%- if pub.venue %}<em>{{ pub.venue }}</em>{% unless pub.undated %}, {% endunless %}{% endif -%}
+    {%- unless pub.undated %}<time datetime="{{ pub.date | date: '%Y-%m-%d' }}">{{ pub.date | date: "%Y" }}</time>{% endunless -%}
   </p>
   {% include item-links.html item=pub %}
 </li>

@@ -2,11 +2,10 @@
 layout: archive
 title: "Teaching"
 permalink: /teaching/
-intro: "Courses I have taught or assisted with."
 ---
-{% assign courses = site.teaching | sort: "date" | reverse %}
+{% assign entries = site.teaching | sort: "date" | reverse %}
 <ul class="item-list">
-  {% for course in courses %}
-    {% include event-item.html item=course level=2 %}
+  {% for entry in entries %}
+    {% include event-item.html item=entry level=2 show_content=true %}
   {% endfor %}
 </ul>

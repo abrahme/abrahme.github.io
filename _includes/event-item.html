@@ -1,20 +1,35 @@
 {%- comment -%}
   One talk or teaching entry in a list.
-  Usage: {% include event-item.html item=talk level=2 %}
-  Uses front-matter fields: title, type, venue, location, date, term (teaching).
+  Usage: {% include event-item.html item=talk level=3 %}
+         {% include event-item.html item=course level=2 show_content=true %}
+  Front-matter fields: title, type, venue, location, date, date_precision, term, authors.
+  The title links to the entry's own page only when it has one, i.e. the entry has
+  body text and its collection is output (teaching entries are shown inline instead).
+  `show_content=true` prints the body text in the list (used for teaching).
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- assign level = include.level | default: 2 -%}
+{%- assign body = item.content | strip_html | strip -%}
+{%- assign collection_meta = site.collections | where: "label", item.collection | first -%}
+{%- assign linked = false -%}
+{%- if body != "" and collection_meta.output and include.show_content != true -%}{%- assign linked = true -%}{%- endif -%}
 <li class="item">
-  <h{{ level }} class="item__title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h{{ level }}>
+  <h{{ level }} class="item__title">{% if linked %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h{{ level }}>
+  {%- if item.authors %}
+  <p class="item__meta item__authors">{% include authors.html authors=item.authors %}</p>
+  {%- endif %}
   <p class="item__meta">
-    {%- if item.type %}{{ item.type }}{% endif -%}
-    {%- if item.type and item.venue %} &middot; {% endif -%}
+    {%- if item.type and include.hide_type != true %}{{ item.type }} &middot; {% endif -%}
     {%- if item.venue %}{{ item.venue }}{% endif -%}
   </p>
   <p class="item__meta">
     {%- if item.location %}{{ item.location }} &middot; {% endif -%}
-    <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if item.term %}{{ item.term }}{% else %}{{ item.date | date: "%B %Y" }}{% endif %}</time>
+    {% include event-date.html item=item %}
   </p>
+  {%- if include.show_content and body != "" %}
+  <div class="item__body">
+    {{ item.content | markdownify }}
+  </div>
+  {%- endif %}
   {% include item-links.html item=item %}
 </li>

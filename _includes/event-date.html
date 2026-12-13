@@ -1,0 +1,22 @@
+{%- comment -%}
+  Date of a talk or teaching entry as a <time> element.
+  Usage: {% include event-date.html item=talk detail=true %}
+  - `term` (e.g. "Winter 2026", "2021–present") is shown instead of the date when set.
+  - `date_precision: year | month | day` says how much of `date` is known. Without it,
+    lists show month and year, and an entry's own page shows the full date.
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign precision = item.date_precision -%}
+{%- unless precision -%}
+  {%- if include.detail %}{% assign precision = "day" %}{% else %}{% assign precision = "month" %}{% endif -%}
+{%- endunless -%}
+{%- case precision -%}
+  {%- when "year" -%}{%- assign shown = item.date | date: "%Y" -%}{%- assign machine = item.date | date: "%Y" -%}
+  {%- when "day" -%}{%- assign shown = item.date | date: "%B %-d, %Y" -%}{%- assign machine = item.date | date: "%Y-%m-%d" -%}
+  {%- else -%}{%- assign shown = item.date | date: "%B %Y" -%}{%- assign machine = item.date | date: "%Y-%m" -%}
+{%- endcase -%}
+{%- if item.term -%}
+<time datetime="{{ machine }}">{{ item.term }}</time>
+{%- else -%}
+<time datetime="{{ machine }}">{{ shown }}</time>
+{%- endif -%}

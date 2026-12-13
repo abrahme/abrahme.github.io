@@ -26,14 +26,17 @@ layout: default
         <p class="page__meta page__authors">{% include authors.html authors=page.authors %}</p>
       {% endif %}
       <p class="page__meta">
-        {% if page.venue %}<em>{{ page.venue }}</em>, {% endif %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %Y" }}</time>
+        {% if page.venue %}<em>{{ page.venue }}</em>{% unless page.undated %}, {% endunless %}{% endif %}{% unless page.undated %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %Y" }}</time>{% endunless %}
       </p>
     {% elsif page.collection == "talks" or page.collection == "teaching" %}
+      {% if page.authors %}
+        <p class="page__meta page__authors">{% include authors.html authors=page.authors %}</p>
+      {% endif %}
       <p class="page__meta">
         {% if page.type %}{{ page.type }}{% endif %}{% if page.type and page.venue %} &middot; {% endif %}{% if page.venue %}{{ page.venue }}{% endif %}
       </p>
       <p class="page__meta">
-        {% if page.location %}{{ page.location }} &middot; {% endif %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.term %}{{ page.term }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</time>
+        {% if page.location %}{{ page.location }} &middot; {% endif %}{% include event-date.html item=page detail=true %}
       </p>
     {% endif %}
 
@@ -45,6 +48,20 @@ layout: default
   <div class="prose">
     {{ content }}
   </div>
+
+  {% if page.slides_embed %}
+    {%- capture slides_src %}{% include link-url.html url=page.slides_embed %}{% endcapture -%}
+    <section class="page__section" aria-labelledby="slides-heading">
+      <h2 id="slides-heading">Slides</h2>
+      <figure class="slides-embed">
+        <iframe src="{{ slides_src }}" title="Slides: {{ page.title | strip_html | escape }}" loading="lazy" allowfullscreen></iframe>
+        <figcaption>
+          Click or tab into the slides, then use the arrow keys to move between them.
+          You can also <a href="{{ slides_src }}">open the slides on their own page</a>{% if page.slidesurl %} or <a href="{% include link-url.html url=page.slidesurl %}">download them as a PDF</a>{% endif %}.
+        </figcaption>
+      </figure>
+    </section>
+  {% endif %}
 
   {% if page.citation %}
     <section class="page__section" aria-labelledby="citation-heading">

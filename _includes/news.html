@@ -7,7 +7,7 @@
 <ul class="news">
   {%- for item in items limit: limit %}
   <li>
-    <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time>
+    <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: "%b %Y" }}</time>
     <span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
   </li>
   {%- endfor %}

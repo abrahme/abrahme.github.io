@@ -3,18 +3,18 @@ title: "About"
 permalink: /
 ---
 
-<!-- TODO: Replace the placeholder text on this page with your own. -->
+I am a Ph.D. student in Statistics at the University of California, Santa Barbara, in the Department of Statistics and Applied Probability. I develop Bayesian and machine-learning methods for structured, high-frequency data, and most of my applied work is in sports.
 
-**TODO: Replace this introduction.** I am a [position] in the [department] at [university], where I work on [research area] with [advisor or group]. My research focuses on [one-sentence summary of the questions you study and why they matter].
+My current projects include nonparametric priors over concave functions for modeling how athletes age across many performance measures at once, probabilistic pass-blocking assignments for evaluating linemen and pass rushers in American football, graph neural networks and neural ODEs for player-tracking and biomechanics data, and learned flow maps as proposals for Hamiltonian Monte Carlo.
 
-TODO: A second, optional paragraph about your background, for example your previous degree or position, the methods you use, or what you are looking for (collaborators, internships, students).
+I have worked in sports analytics since 2017, including as a statistical consultant for NBA Analytics and as a data scientist at Zelus Analytics. I am currently a basketball data scientist intern at Teamworks and a statistical consultant for P3 Applied Sports Science. I studied applied mathematics at Rice University.
 
 ## Research interests
 
-<!-- TODO: List three to five areas. -->
-- TODO: Research interest one
-- TODO: Research interest two
-- TODO: Research interest three
+- Bayesian nonparametrics and shape-constrained priors
+- Sports analytics: aging curves and player evaluation
+- Graph neural networks and neural ODEs for spatio-temporal tracking data
+- Hamiltonian Monte Carlo and probabilistic programming
 
 ## News
 

@@ -83,3 +83,37 @@
 .cv-list li + li {
   margin-top: 0.6rem;
 }
+
+/* Embedded slide decks (talk pages) ---------------------------------------- */
+
+.slides-embed {
+  margin: 0;
+}
+
+.slides-embed iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff; /* decks have their own light background */
+}
+
+.slides-embed figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Body text shown inside a list item (e.g. teaching courses). */
+.item__body {
+  margin-top: 0.75rem;
+}
+
+.item__body p {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.item__body ul {
+  margin-bottom: 0.5rem;
+}
