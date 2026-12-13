@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ site.locale | default: 'en' | slice: 0, 2 }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+  {%- comment -%}
+    Runs before the stylesheet is applied, so a saved light/dark choice is used
+    from the first paint (no flash of the wrong theme). With no saved choice,
+    CSS follows the operating system's preference.
+  {%- endcomment %}
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</head>
+<body class="{{ page.body_class }}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  {% include masthead.html %}
+
+  <div class="wrapper{% if page.author_profile == false %} wrapper--single{% endif %}">
+    {% if page.author_profile != false %}
+      <aside class="sidebar" aria-label="About {{ site.author.name }}">
+        {% include author-profile.html %}
+      </aside>
+    {% endif %}
+
+    <main id="main" class="content" tabindex="-1">
+      {{ content }}
+    </main>
+  </div>
+
+  {% include footer.html %}
+</body>
+</html>

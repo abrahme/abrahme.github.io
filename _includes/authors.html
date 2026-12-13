@@ -1,0 +1,12 @@
+{%- comment -%}
+  Author list with the site owner's name emphasised.
+  Usage: {% include authors.html authors=page.authors %}
+  `authors` may be a string ("A. One, B. Two") or a YAML list.
+{%- endcomment -%}
+{%- if include.authors.first -%}
+  {%- assign author_text = include.authors | join: ", " -%}
+{%- else -%}
+  {%- assign author_text = include.authors -%}
+{%- endif -%}
+{%- capture me -%}<strong class="me">{{ site.author.name }}</strong>{%- endcapture -%}
+{{- author_text | replace: site.author.name, me -}}

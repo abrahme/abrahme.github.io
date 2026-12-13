@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Design tokens
+   Colours were chosen for WCAG contrast against --bg:
+     --text   >= 7:1   (AAA body text)
+     --muted  >= 4.5:1 (AA; used for secondary text only)
+     --accent >= 7:1   (links and focus ring)
+   If you change a colour, re-check it (e.g. https://webaim.org/resources/contrastchecker/).
+   ========================================================================== */
+
+@mixin light {
+  color-scheme: light;
+  --bg: #fcfbf8;
+  --surface: #f3f1ec;
+  --text: #1c1e21;
+  --muted: #545b63;
+  --accent: #1f4e8c;
+  --accent-strong: #143866;
+  --border: #dcd8d0;
+  --border-strong: #6b7179;
+  --code-string: #2d6a3a;
+  --code-number: #8a3c13;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #141619;
+  --surface: #1d2024;
+  --text: #e7e5e0;
+  --muted: #a9afb6;
+  --accent: #9cc0ff;
+  --accent-strong: #c4daff;
+  --border: #30353b;
+  --border-strong: #8d949c;
+  --code-string: #9fd4a8;
+  --code-number: #f0b48a;
+}
+
+:root {
+  @include light;
+
+  --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --measure: 44rem;
+  --page-max: 72rem;
+  --gutter: 1.25rem;
+  --radius: 0.375rem;
+}
+
+/* An explicit choice from the toggle wins over the OS setting. */
+:root[data-theme="dark"] {
+  @include dark;
+}
+
+/* No explicit choice (or no JavaScript): follow the OS setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark;
+  }
+}
+
+/* Users who ask for more contrast get full-strength secondary text and borders. */
+@media (prefers-contrast: more) {
+  /* Specificity (0,2,1) beats every theme selector above, in both themes. */
+  html:root:not([data-theme="light"]),
+  html:root[data-theme] {
+    --muted: var(--text);
+    --border: var(--border-strong);
+  }
+}

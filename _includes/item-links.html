@@ -1,0 +1,37 @@
+{%- comment -%}
+  Resource links for a publication, talk or teaching entry.
+  Usage: {% include item-links.html item=pub %}            (in a list)
+         {% include item-links.html item=page on_page=true %} (on its own page)
+  Front-matter fields: paperurl, arxivurl, codeurl, slidesurl, videourl,
+  bibtexurl, bibtex. Relative URLs (e.g. /files/paper.pdf) are resolved
+  against the site's baseurl; full URLs are used as given.
+  In lists, each link gets hidden text naming the item, so screen-reader users
+  hear "PDF for <title>" rather than several identical "PDF" links.
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- capture for_title -%}{% unless include.on_page %}<span class="sr-only"> for {{ item.title | strip_html }}</span>{% endunless %}{%- endcapture -%}
+
+{%- if item.paperurl or item.arxivurl or item.codeurl or item.slidesurl or item.videourl or item.bibtexurl or item.bibtex -%}
+<ul class="item__links">
+  {%- if item.paperurl %}
+  <li><a href="{% include link-url.html url=item.paperurl %}">PDF{{ for_title }}</a></li>
+  {%- endif %}
+  {%- if item.arxivurl %}
+  <li><a href="{% include link-url.html url=item.arxivurl %}">arXiv{{ for_title }}</a></li>
+  {%- endif %}
+  {%- if item.codeurl %}
+  <li><a href="{% include link-url.html url=item.codeurl %}">Code{{ for_title }}</a></li>
+  {%- endif %}
+  {%- if item.slidesurl %}
+  <li><a href="{% include link-url.html url=item.slidesurl %}">Slides{{ for_title }}</a></li>
+  {%- endif %}
+  {%- if item.videourl %}
+  <li><a href="{% include link-url.html url=item.videourl %}">Video{{ for_title }}</a></li>
+  {%- endif %}
+  {%- if item.bibtex %}
+  <li><a href="{% if include.on_page %}#bibtex{% else %}{{ item.url | relative_url }}#bibtex{% endif %}">BibTeX{{ for_title }}</a></li>
+  {%- elsif item.bibtexurl %}
+  <li><a href="{% include link-url.html url=item.bibtexurl %}">BibTeX{{ for_title }}</a></li>
+  {%- endif %}
+</ul>
+{%- endif -%}

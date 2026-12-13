@@ -1,0 +1,19 @@
+{%- comment -%}
+  One publication in a list.
+  Usage: {% include pub-item.html pub=pub level=3 %}
+  `level` is the heading level for the title (default 3); pick the level one below
+  the section heading the list sits under, so the page outline stays in order.
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign level = include.level | default: 3 -%}
+<li class="item">
+  <h{{ level }} class="item__title"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h{{ level }}>
+  {%- if pub.authors %}
+  <p class="item__meta item__authors">{% include authors.html authors=pub.authors %}</p>
+  {%- endif %}
+  <p class="item__meta">
+    {%- if pub.venue %}<em>{{ pub.venue }}</em>, {% endif -%}
+    <time datetime="{{ pub.date | date: '%Y-%m-%d' }}">{{ pub.date | date: "%Y" }}</time>
+  </p>
+  {% include item-links.html item=pub %}
+</li>

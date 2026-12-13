@@ -1,0 +1,72 @@
+{%- comment -%}
+  Sidebar profile. Every value comes from the `author:` block in _config.yml;
+  empty fields are skipped. Icons are decorative, so each link keeps visible text.
+{%- endcomment -%}
+{%- assign author = site.author -%}
+{%- if author.avatar contains '://' -%}
+  {%- assign avatar = author.avatar -%}
+{%- else -%}
+  {%- assign avatar = author.avatar | prepend: '/images/' | relative_url -%}
+{%- endif -%}
+
+<div class="profile" itemscope itemtype="https://schema.org/Person">
+  {% if author.avatar %}
+    <img class="profile__avatar" src="{{ avatar }}" alt="Photo of {{ author.name }}" width="160" height="160" itemprop="image">
+  {% endif %}
+
+  <div class="profile__intro">
+    <p class="profile__name" itemprop="name">{{ author.name }}</p>
+    {% if author.pronouns %}<p class="profile__pronouns">{{ author.pronouns }}</p>{% endif %}
+    {% if author.position %}<p class="profile__role" itemprop="jobTitle">{{ author.position }}</p>{% endif %}
+    {% if author.department or author.employer %}
+      <p class="profile__role">
+        {%- if author.department %}{{ author.department }}{% endif -%}
+        {%- if author.department and author.employer %}<br>{% endif -%}
+        {%- if author.employer %}<span itemprop="affiliation">{{ author.employer }}</span>{% endif -%}
+      </p>
+    {% endif %}
+  </div>
+
+  <ul class="profile__links">
+    {% if author.location %}
+      <li><span class="profile__item" itemprop="homeLocation">{% include icon.html name="location" %}<span>{{ author.location }}</span></span></li>
+    {% endif %}
+    {% if author.email %}
+      <li><a class="profile__item" href="mailto:{{ author.email }}" itemprop="email">{% include icon.html name="email" %}<span>Email</span></a></li>
+    {% endif %}
+    {% if author.cv %}
+      {%- if author.cv contains '://' %}{% assign cv_url = author.cv %}{% else %}{% assign cv_url = author.cv | relative_url %}{% endif -%}
+      <li><a class="profile__item" href="{{ cv_url }}">{% include icon.html name="cv" %}<span>CV (PDF)</span></a></li>
+    {% endif %}
+    {% if author.website %}
+      <li><a class="profile__item" href="{{ author.website }}" rel="me" itemprop="url">{% include icon.html name="website" %}<span>Website</span></a></li>
+    {% endif %}
+    {% if author.googlescholar %}
+      <li><a class="profile__item" href="{{ author.googlescholar }}" rel="me">{% include icon.html name="googlescholar" %}<span>Google Scholar</span></a></li>
+    {% endif %}
+    {% if author.orcid %}
+      <li><a class="profile__item" href="{{ author.orcid }}" rel="me">{% include icon.html name="orcid" %}<span>ORCID</span></a></li>
+    {% endif %}
+    {% if author.semantic %}
+      <li><a class="profile__item" href="{{ author.semantic }}" rel="me">{% include icon.html name="semantic" %}<span>Semantic Scholar</span></a></li>
+    {% endif %}
+    {% if author.arxiv %}
+      <li><a class="profile__item" href="{{ author.arxiv }}" rel="me">{% include icon.html name="arxiv" %}<span>arXiv</span></a></li>
+    {% endif %}
+    {% if author.github %}
+      <li><a class="profile__item" href="https://github.com/{{ author.github }}" rel="me">{% include icon.html name="github" %}<span>GitHub</span></a></li>
+    {% endif %}
+    {% if author.linkedin %}
+      <li><a class="profile__item" href="https://www.linkedin.com/in/{{ author.linkedin }}" rel="me">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a></li>
+    {% endif %}
+    {% if author.bluesky %}
+      <li><a class="profile__item" href="https://bsky.app/profile/{{ author.bluesky }}" rel="me">{% include icon.html name="bluesky" %}<span>Bluesky</span></a></li>
+    {% endif %}
+    {% if author.twitter %}
+      <li><a class="profile__item" href="https://x.com/{{ author.twitter }}" rel="me">{% include icon.html name="x" %}<span>X (Twitter)</span></a></li>
+    {% endif %}
+    {% if author.mastodon %}
+      <li><a class="profile__item" href="{{ author.mastodon }}" rel="me">{% include icon.html name="mastodon" %}<span>Mastodon</span></a></li>
+    {% endif %}
+  </ul>
+</div>

@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- comment -%}
+  Used for list pages (Publications, Talks, Teaching). The page body supplies the list.
+{%- endcomment -%}
+<article class="page page--archive">
+  <header class="page__header">
+    <h1 class="page__title">{{ page.title }}</h1>
+    {% if page.intro %}<p class="page__intro">{{ page.intro | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+  </header>
+
+  {{ content }}
+</article>

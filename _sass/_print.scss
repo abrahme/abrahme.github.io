@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Print (e.g. printing the CV page): black on white, no navigation
+   ========================================================================== */
+
+@media print {
+  html:root,
+  html:root[data-theme] {
+    --bg: #fff;
+    --surface: #fff;
+    --text: #000;
+    --muted: #333;
+    --accent: #000;
+    --border: #bbb;
+  }
+
+  * {
+    transition: none !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .skip-link,
+  .masthead,
+  .site-footer,
+  .theme-toggle,
+  .page__back,
+  .profile__avatar {
+    display: none !important;
+  }
+
+  .wrapper {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .sidebar {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+
+  .profile {
+    display: block;
+  }
+
+  .profile__links {
+    flex-direction: row;
+    border: 0;
+    padding: 0;
+  }
+
+  .profile__item {
+    min-height: 0;
+  }
+
+  .content {
+    max-width: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Show where external links go, since they cannot be clicked on paper. */
+  .content a[href^="http"]::after,
+  .profile__links a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #333;
+  }
+
+  .item__links {
+    display: none;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .item,
+  pre {
+    break-inside: avoid;
+  }
+}

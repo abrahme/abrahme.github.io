@@ -1,0 +1,12 @@
+---
+layout: archive
+title: "Talks"
+permalink: /talks/
+intro: "Talks, posters and presentations."
+---
+{% assign talks = site.talks | sort: "date" | reverse %}
+<ul class="item-list">
+  {% for talk in talks %}
+    {% include event-item.html item=talk level=2 %}
+  {% endfor %}
+</ul>

@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{%- comment -%}
+  Used for ordinary pages and for each publication, talk and teaching entry.
+{%- endcomment -%}
+{%- assign collection_label = nil -%}
+{%- if page.collection -%}
+  {%- assign collection_url = '/' | append: page.collection | append: '/' -%}
+  {%- assign nav_item = site.data.navigation.main | where: "url", collection_url | first -%}
+  {%- assign collection_label = nav_item.title | default: page.collection | capitalize -%}
+{%- endif -%}
+
+<article class="page">
+  <header class="page__header">
+    {% if collection_label %}
+      <p class="page__back">
+        <a href="{{ collection_url | relative_url }}"><span aria-hidden="true">&larr;</span> All {{ collection_label | downcase }}</a>
+      </p>
+    {% endif %}
+
+    <h1 class="page__title">{{ page.title }}</h1>
+
+    {% if page.collection == "publications" %}
+      {% if page.authors %}
+        <p class="page__meta page__authors">{% include authors.html authors=page.authors %}</p>
+      {% endif %}
+      <p class="page__meta">
+        {% if page.venue %}<em>{{ page.venue }}</em>, {% endif %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %Y" }}</time>
+      </p>
+    {% elsif page.collection == "talks" or page.collection == "teaching" %}
+      <p class="page__meta">
+        {% if page.type %}{{ page.type }}{% endif %}{% if page.type and page.venue %} &middot; {% endif %}{% if page.venue %}{{ page.venue }}{% endif %}
+      </p>
+      <p class="page__meta">
+        {% if page.location %}{{ page.location }} &middot; {% endif %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.term %}{{ page.term }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</time>
+      </p>
+    {% endif %}
+
+    {% if page.collection %}
+      {% include item-links.html item=page on_page=true %}
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {% if page.citation %}
+    <section class="page__section" aria-labelledby="citation-heading">
+      <h2 id="citation-heading">Citation</h2>
+      <p class="citation">{{ page.citation }}</p>
+    </section>
+  {% endif %}
+
+  {% if page.bibtex %}
+    <section class="page__section" aria-labelledby="bibtex">
+      <h2 id="bibtex">BibTeX</h2>
+      <pre class="bibtex" tabindex="0"><code>{{ page.bibtex | strip | escape }}</code></pre>
+    </section>
+  {% endif %}
+</article>

@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Code and syntax highlighting (Rouge), using the theme tokens
+   ========================================================================== */
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--surface);
+  border-radius: 0.25rem;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+
+/* BibTeX entries wrap rather than scroll sideways, so they read well on phones. */
+pre.bibtex {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.highlight {
+  .c, .c1, .cm, .cs, .cp { color: var(--muted); font-style: italic; }   /* comments */
+  .k, .kd, .kn, .kr, .kt, .kc, .ow { color: var(--accent); font-weight: 600; } /* keywords */
+  .s, .s1, .s2, .sb, .sd, .se, .sh, .si, .sx, .sr { color: var(--code-string); } /* strings */
+  .m, .mi, .mf, .mh, .mo, .il { color: var(--code-number); } /* numbers */
+  .nf, .nc, .nn { color: var(--text); font-weight: 600; } /* function/class names */
+  .err { color: inherit; background: none; }
+}

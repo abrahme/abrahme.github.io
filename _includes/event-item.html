@@ -1,0 +1,20 @@
+{%- comment -%}
+  One talk or teaching entry in a list.
+  Usage: {% include event-item.html item=talk level=2 %}
+  Uses front-matter fields: title, type, venue, location, date, term (teaching).
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign level = include.level | default: 2 -%}
+<li class="item">
+  <h{{ level }} class="item__title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h{{ level }}>
+  <p class="item__meta">
+    {%- if item.type %}{{ item.type }}{% endif -%}
+    {%- if item.type and item.venue %} &middot; {% endif -%}
+    {%- if item.venue %}{{ item.venue }}{% endif -%}
+  </p>
+  <p class="item__meta">
+    {%- if item.location %}{{ item.location }} &middot; {% endif -%}
+    <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if item.term %}{{ item.term }}{% else %}{{ item.date | date: "%B %Y" }}{% endif %}</time>
+  </p>
+  {% include item-links.html item=item %}
+</li>

@@ -1,0 +1,14 @@
+# Header links, in order. The site title (left of the header) links to the home page.
+# Use site paths ("/talks/") for pages on this site, or full URLs for external links.
+main:
+  - title: "Publications"
+    url: /publications/
+
+  - title: "Talks"
+    url: /talks/
+
+  - title: "Teaching"
+    url: /teaching/
+
+  - title: "CV"
+    url: /cv/

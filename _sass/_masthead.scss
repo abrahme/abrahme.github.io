@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Masthead: site title, main navigation, theme toggle
+   ========================================================================== */
+
+.masthead {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Narrow screens: name and theme toggle share the first row, nav links wrap below.
+   Wide screens: name | nav | toggle on one row. DOM order stays name, nav, toggle. */
+.masthead__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title toggle"
+    "nav   nav";
+  align-items: center;
+  gap: 0 1.5rem;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0.5rem var(--gutter);
+}
+
+.masthead__title {
+  grid-area: title;
+  justify-self: start;
+}
+
+.masthead__nav {
+  grid-area: nav;
+}
+
+.theme-toggle {
+  grid-area: toggle;
+}
+
+@media (min-width: 48em) {
+  .masthead__inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "title nav toggle";
+  }
+}
+
+.masthead__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.masthead__title:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.masthead__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.masthead__nav li + li {
+  margin-top: 0;
+}
+
+/* Nav links: 44px tall targets; the current page is underlined, not just recoloured. */
+.masthead__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.masthead__nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.masthead__nav a[aria-current] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+/* Theme toggle --------------------------------------------------------------- */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+/* Show the moon in light mode (the action available) and the sun in dark mode. */
+.theme-toggle__sun {
+  display: none;
+}
+
+.theme-toggle__moon,
+.theme-toggle__sun {
+  line-height: 0;
+}
+
+:root[data-theme="dark"] .theme-toggle__sun {
+  display: inline;
+}
+
+:root[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle__sun {
+    display: inline;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle__moon {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .theme-toggle {
+    border-color: ButtonText;
+  }
+}

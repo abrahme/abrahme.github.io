@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Page layout: profile sidebar + content column
+   Below 64em the sidebar stacks above the content as a compact header.
+   ========================================================================== */
+
+.wrapper {
+  display: grid;
+  gap: 2.5rem;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 4rem;
+}
+
+.content {
+  min-width: 0; /* let long words/code wrap instead of widening the grid */
+  max-width: var(--measure);
+}
+
+@media (min-width: 64em) {
+  .wrapper {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 4.5rem;
+    padding-top: 3.5rem;
+  }
+
+  .wrapper--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Keep the profile in view while scrolling, but only when it fits on screen. */
+@media (min-width: 64em) and (min-height: 40em) {
+  .sidebar {
+    position: sticky;
+    top: 2.5rem;
+    align-self: start;
+  }
+}
+
+/* Footer -------------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-footer__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter) 2rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.25rem;
+}
+
+.site-footer a {
+  color: inherit;
+}

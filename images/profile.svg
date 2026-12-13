@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <!-- TODO: placeholder avatar. Replace with a square photo (e.g. images/profile.jpg, 400x400 or larger) and update `author.avatar` in _config.yml. -->
+  <rect width="160" height="160" fill="#e4e1da"/>
+  <circle cx="80" cy="64" r="28" fill="#a19d95"/>
+  <path d="M24 160c4-34 28-52 56-52s52 18 56 52z" fill="#a19d95"/>
+</svg>

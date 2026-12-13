@@ -1,0 +1,38 @@
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="masthead__title" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+
+    <nav class="masthead__nav" aria-label="Main">
+      {%- assign collection_url = nil -%}
+      {%- if page.collection -%}
+        {%- assign collection_url = "/" | append: page.collection | append: "/" -%}
+      {%- endif %}
+      <ul>
+        {%- for link in site.data.navigation.main %}
+          {%- if link.url contains '://' -%}
+            {%- assign href = link.url -%}
+          {%- else -%}
+            {%- assign href = link.url | relative_url -%}
+          {%- endif -%}
+          {%- assign current = nil -%}
+          {%- if page.url == link.url -%}
+            {%- assign current = "page" -%}
+          {%- elsif collection_url and link.url == collection_url -%}
+            {%- assign current = "true" -%}
+          {%- endif %}
+        <li><a href="{{ href }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ link.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    {%- comment -%}
+      Hidden until assets/js/main.js runs, so visitors without JavaScript never see
+      a control that does nothing (their theme follows the OS setting).
+    {%- endcomment %}
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" hidden>
+      <span class="theme-toggle__moon">{% include icon.html name="moon" %}</span>
+      <span class="theme-toggle__sun">{% include icon.html name="sun" %}</span>
+      <span class="sr-only">Dark theme</span>
+    </button>
+  </div>
+</header>

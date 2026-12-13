@@ -1,0 +1,15 @@
+# News items for the home page, newest first is not required: they are sorted by date.
+# `text` is Markdown, so links work: "Paper accepted at [Venue](https://example.org)."
+# Only the latest `news_limit` items (set in _config.yml) are shown.
+
+- date: 2026-11-15
+  text: "TODO: Placeholder news item, e.g. a paper accepted at a conference."
+
+- date: 2026-09-01
+  text: "TODO: Placeholder news item, e.g. started a new position or project."
+
+- date: 2026-06-10
+  text: "TODO: Placeholder news item, e.g. gave a talk or presented a poster."
+
+- date: 2025-09-20
+  text: "TODO: Placeholder news item, e.g. received an award or fellowship."

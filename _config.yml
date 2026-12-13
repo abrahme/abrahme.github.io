@@ -1,0 +1,126 @@
+# =============================================================================
+# Site settings
+# Adapted from academicpages (https://github.com/academicpages/academicpages.github.io).
+# Restart `jekyll serve` after editing this file: it is not reloaded automatically.
+# Search the repo for "TODO" to find every placeholder that still needs your details.
+# =============================================================================
+
+locale      : "en-US"
+title       : "Abhijit Brahme"
+name        : &name "Abhijit Brahme"
+description : "Personal academic website of Abhijit Brahme."   # TODO: one-line summary used by search engines
+url         : "https://abrahme.github.io"
+baseurl     : ""                                # Leave empty for a <user>.github.io repository
+repository  : "abrahme/abrahme.github.io"
+
+# -----------------------------------------------------------------------------
+# Author profile (rendered in the sidebar)
+# Leave a field empty to hide it. Social fields marked "username" take just the
+# handle; the others take a full URL.
+# -----------------------------------------------------------------------------
+author:
+  name          : *name
+  avatar        : "profile.svg"                # TODO: put a square photo in /images/ (e.g. profile.jpg) and name it here
+  pronouns      :                              # TODO (optional): e.g. "he/him"
+  position      : "TODO: Position (e.g. PhD Student)"
+  department    : "TODO: Department"
+  employer      : "TODO: University"
+  location      : "TODO: City, State"
+  bio           : "TODO: One or two sentences on what you work on."
+  email         :                              # TODO: e.g. "you@university.edu" (shown publicly)
+  cv            :                              # TODO: e.g. "/files/cv.pdf" once you add the PDF
+  website       :                              # URL
+  googlescholar :                              # TODO: URL, e.g. "https://scholar.google.com/citations?user=XXXX"
+  orcid         :                              # TODO: URL, e.g. "https://orcid.org/0000-0000-0000-0000"
+  semantic      :                              # URL to a Semantic Scholar author page
+  arxiv         :                              # URL to an arXiv author listing
+  github        : "abrahme"                    # username
+  linkedin      :                              # username
+  bluesky       :                              # handle, e.g. "name.bsky.social"
+  twitter       :                              # username for X / Twitter
+  mastodon      :                              # full profile URL
+
+# -----------------------------------------------------------------------------
+# Publications are grouped by their `category` front-matter field, in this order.
+# Keys match the academicpages markdown_generator scripts.
+# -----------------------------------------------------------------------------
+publication_category:
+  manuscripts:
+    title: "Journal Articles"
+  conferences:
+    title: "Conference Papers"
+  preprints:
+    title: "Preprints"
+  books:
+    title: "Books and Chapters"
+
+# How many news items to show on the home page.
+news_limit: 5
+
+# -----------------------------------------------------------------------------
+# Build settings
+# -----------------------------------------------------------------------------
+markdown    : kramdown
+highlighter : rouge
+kramdown:
+  input          : GFM
+  hard_wrap      : false
+  auto_ids       : true
+  smart_quotes   : lsquo,rsquo,ldquo,rdquo
+
+sass:
+  style: compressed
+  sass_dir: _sass
+  sourcemap: never
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+include:
+  - _pages
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - markdown_generator
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - .sass-cache
+  - node_modules
+
+collections:
+  publications:
+    output    : true
+    permalink : /:collection/:path/
+  talks:
+    output    : true
+    permalink : /:collection/:path/
+  teaching:
+    output    : true
+    permalink : /:collection/:path/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: single
+      author_profile: true
+  - scope:
+      path: ""
+      type: publications
+    values:
+      layout: single
+  - scope:
+      path: ""
+      type: talks
+    values:
+      layout: single
+  - scope:
+      path: ""
+      type: teaching
+    values:
+      layout: single

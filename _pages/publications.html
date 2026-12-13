@@ -1,0 +1,44 @@
+---
+layout: archive
+title: "Publications"
+permalink: /publications/
+---
+{%- comment -%}
+  Publications grouped by their `category` (sections and order come from
+  `publication_category` in _config.yml), newest first. Entries whose category
+  is missing or not listed there appear under "Other".
+{%- endcomment -%}
+
+{% if site.author.googlescholar %}
+  <p class="page__intro">A full list is also on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
+{% endif %}
+
+{% assign all_pubs = site.publications | sort: "date" | reverse %}
+
+{% for category in site.publication_category %}
+  {% assign pubs = all_pubs | where: "category", category[0] %}
+  {% if pubs.size > 0 %}
+    <section aria-labelledby="pubs-{{ category[0] }}">
+      <h2 id="pubs-{{ category[0] }}">{{ category[1].title }}</h2>
+      <ul class="item-list">
+        {% for pub in pubs %}
+          {% include pub-item.html pub=pub level=3 %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endfor %}
+
+{% capture other_pubs %}
+  {% for pub in all_pubs %}
+    {% unless site.publication_category[pub.category] %}
+      {% include pub-item.html pub=pub level=3 %}
+    {% endunless %}
+  {% endfor %}
+{% endcapture %}
+{% if other_pubs contains "<li" %}
+  <section aria-labelledby="pubs-other">
+    <h2 id="pubs-other">Other</h2>
+    <ul class="item-list">{{ other_pubs }}</ul>
+  </section>
+{% endif %}

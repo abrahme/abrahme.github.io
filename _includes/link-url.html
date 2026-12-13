@@ -1,0 +1,6 @@
+{%- comment -%}Outputs a URL: full URLs as given, site paths resolved against baseurl.{%- endcomment -%}
+{%- if include.url contains '://' or include.url contains 'mailto:' -%}
+{{- include.url -}}
+{%- else -%}
+{{- include.url | relative_url -}}
+{%- endif -%}
