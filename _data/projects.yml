@@ -25,6 +25,9 @@ projects:
     when: "2021, 2025"
     description: "Models for predicting the NCAA men's basketball tournament. The first version (2021) combined team-rating, Kaggle and betting data; the 2025 rebuild is a Bayesian model of lineup-level scoring from play-by-play data."
     tools: "NumPyro, JAX, Python"
+    links:
+      - label: "Player value explorer"
+        url: "https://abrahme.github.io/cbb-mm-2025-explorer/"
 
 writing:
   - title: "Nylon Calculus"
