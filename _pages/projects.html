@@ -30,6 +30,11 @@ intro: "Side projects and writing, mostly about basketball."
             {% if entry.description %}
               <div class="item__body">{{ entry.description | markdownify }}</div>
             {% endif %}
+            {% if entry.video %}
+              <iframe src="https://www.youtube-nocookie.com/embed/{{ entry.video }}" title="Video: {{ entry.title | escape }}" loading="lazy"
+                allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+                style="display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; margin: 0.75rem 0;"></iframe>
+            {% endif %}
             {% if entry.links %}
               <ul class="item__links">
                 {% for link in entry.links %}
