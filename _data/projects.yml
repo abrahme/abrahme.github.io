@@ -1,5 +1,5 @@
 # Content for the Projects page (/projects/).
-# Each entry: title, when, description (Markdown), optional tools, optional video (a YouTube id), optional links.
+# Each entry: title, when, description (Markdown), optional tools, optional links.
 # Links can be full URLs or site paths like /files/report.pdf.
 
 projects:
@@ -7,11 +7,8 @@ projects:
     when: "2026"
     description: "A language model learns language by predicting the next word; this model learns basketball by predicting the next three seconds of movement for all ten players from tracking data. To forecast well it has to work out who guards whom, what each attacker is doing and who bends the defense, and those can be read back out of it."
     tools: "PyTorch Geometric, graph attention networks, transformers, flow matching"
-    video: "_CJikdguc9s"
-    links:
-      - label: "Video"
-        url: "https://youtu.be/_CJikdguc9s"
-    # Explorer made private on 2026-12-18. To link it again once it is public, add under links:
+    # Explorer made private on 2026-12-18. To link it again once it is public:
+    # links:
     #   - label: "Interactive explorer"
     #     url: "https://abrahme.github.io/large-motion-model-explorer/"
 
