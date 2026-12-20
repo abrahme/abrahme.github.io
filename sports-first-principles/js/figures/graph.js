@@ -1,0 +1,46 @@
+// Figure 13. One agent's side of the graph: who they listen to, how much, and what a node and an edge hold.
+import { boxOf, settings, timeTo } from "../geometry.js";
+import { sharpCanvas, view, drawCourt, arrow, INK, PAPER, ORANGE, BLUE } from "../court.js";
+import { el, slider, choices } from "../ui.js";
+import { START } from "./control.js";
+import { ROOM } from "../place.js";
+
+const ARROW = 0.8, TARGET = 10;                                                                      // beats shown by an arrow; the target is the eleventh node
+export const NAMES = ["1", "2", "3", "4", "5", "A", "B", "C", "D", "E"];
+// Whom a node listens to: everybody else and the target (10), which only speaks. cut: blue (5 to 9) has no edge from orange
+export const hears = (i, cut = false) => (i >= TARGET ? [] : [...Array(11).keys()].filter((j) => j !== i && !(cut && i > 4 && j < 5)));
+// Weights of one listener: Boltzmann weights of the cost of getting to each source
+export function weigh(cost, lambda) { const low = Math.min(...cost), w = cost.map((c) => Math.exp(-lambda * (c - low))), z = w.reduce((a, b) => a + b, 0); return w.map((x) => x / z); }
+// Where what a listener knows came from after some rounds: each round keeps half of what one had and takes half from the messages
+export function sources(W, i, rounds, cut = false) { let x = Array.from({ length: 11 }, (_, j) => (j === i ? 1 : 0)); for (let r = 0; r < rounds; r++) { const y = Array(11).fill(0); x.forEach((m, k) => { if (!m) return; if (k >= TARGET) { y[k] += m; return; } y[k] += m / 2; hears(k, cut).forEach((j, n) => { y[j] += m / 2 * W[k][n]; }); }); x = y; } return x; }
+
+export async function mount(root) {
+  const s = ROOM, box = boxOf(s), c = settings(s), st = { by: "time", lambda: 1.5, rounds: 1, cut: false, L: 1, S: 6, P: START.map(([side, x, y, u, v]) => ({ side, p: [x, y], v: [u * s.vmax, v * s.vmax] })) };
+  const basket = s.target, places = () => [...st.P.map((q) => q.p), basket];
+  const bar = root.appendChild(el(`<div class="fig-bar"></div>`)); bar.append(choices({ name: "weigh", legend: "Weigh by", options: [["time", "Arrival time"], ["distance", "Distance"]], value: "time", onChange: (v) => { st.by = v; draw(); } }));
+  const lam = slider({ label: "Sharpness, λ", min: 0, max: 4, step: 0.05, value: st.lambda, format: (x) => (x ? x.toFixed(1) : "hear all alike"), onInput: (x) => { st.lambda = x; draw(); } }); lam.node.style.width = "170px"; bar.append(lam.node);
+  bar.append(choices({ name: "rounds", legend: "Rounds", options: [[1, "1"], [2, "2"], [3, "3"]], value: 1, onChange: (v) => { st.rounds = v; draw(); } })); const cut = bar.appendChild(el(`<label class="check"><input type="checkbox">Cut the edges from orange to blue</label>`)).firstElementChild; cut.addEventListener("change", () => { st.cut = cut.checked; draw(); });
+  const body = root.appendChild(el(`<div class="picker"><div class="court"><canvas tabindex="0" role="application"></canvas></div><div class="side cards"><section><h4></h4><dl></dl></section><section><h4></h4><dl></dl></section></div></div>`)), canvas = body.querySelector("canvas"), [node, edge] = body.querySelectorAll("section");
+  const cost = (i) => hears(i, st.cut).map((j) => { const at = places()[j]; return st.by === "time" ? timeTo(st.P[i].p, st.P[i].v, at, s, c, box) : Math.hypot(at[0] - st.P[i].p[0], at[1] - st.P[i].p[1]) / s.L0; });
+  const sideOf = (a) => (Math.abs(a) < 8 ? "dead ahead" : Math.abs(a) > 172 ? "right behind" : `${Math.round(Math.abs(a))}° ${a > 0 ? "left" : "right"}`), toRim = (a) => (Math.abs(a) < 8 ? "at the target" : Math.abs(a) > 172 ? "away from it" : `${Math.round(Math.abs(a))}° ${a > 0 ? "left" : "right"} of it`), sec = (t) => `${t.toFixed(1)} beats`;
+  const fill = (card, title, rows) => { card.firstElementChild.textContent = title; const dl = card.querySelector("dl"); dl.textContent = ""; for (const [k, v] of rows) { const d = document.createElement("div"), a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = k; b.textContent = v; d.append(a, b); dl.append(d); } };
+  const draw = sharpCanvas(canvas, 1.0, (ctx, w, h) => {
+    const V = view(s, w, h, 12), at = places(), W = Array.from({ length: 10 }, (_, i) => weigh(cost(i), st.lambda)), share = sources(W, st.L, st.rounds, st.cut), me = st.P[st.L], other = st.P[st.S], direct = hears(st.L, st.cut), peak = Math.max(...share.filter((_, j) => j !== st.L)); ctx.fillStyle = "#faf8f2"; const [x0, y0] = V.to([47, 25]), [x1, y1] = V.to([0, -25]); ctx.fillRect(x0, y0, x1 - x0, y1 - y0); drawCourt(ctx, "room", V.to);
+    ctx.lineCap = "round"; const from = V.to(me.p);
+    if (st.rounds > 1) st.P.forEach((q, k) => { if (k === st.L || !direct.includes(k)) return; hears(k, st.cut).forEach((j, n) => { if (j === st.L || W[k][n] < 0.12) return; ctx.beginPath(); ctx.moveTo(...V.to(at[j])); ctx.lineTo(...V.to(q.p)); ctx.strokeStyle = "#1d272a"; ctx.globalAlpha = 0.16; ctx.lineWidth = 1 + 8 * W[k][n]; ctx.stroke(); }); });       // whom the neighbors are listening to
+    direct.forEach((j, n) => { ctx.beginPath(); ctx.moveTo(...V.to(at[j])); ctx.lineTo(...from); ctx.strokeStyle = j === st.S ? "#8b5cc2" : INK; ctx.globalAlpha = j === st.S ? 0.9 : 0.25 + 0.5 * Math.min(1, 2.5 * W[st.L][n]); ctx.lineWidth = 0.8 + 16 * W[st.L][n]; ctx.stroke(); }); ctx.globalAlpha = 1;
+    const [bx, by] = V.to(basket); ctx.beginPath(); ctx.arc(bx, by, 6, 0, 7); ctx.strokeStyle = ORANGE; ctx.lineWidth = 2.5; ctx.stroke();
+    st.P.forEach((q, i) => { const p = V.to(q.p), tip = V.to([q.p[0] + q.v[0] * ARROW, q.p[1] + q.v[1] * ARROW]); if (Math.hypot(tip[0] - p[0], tip[1] - p[1]) > 12) arrow(ctx, p, tip, "#1d272a90", 1.6, 7);
+      if (i !== st.L && share[i] > 1e-9) { ctx.beginPath(); ctx.arc(...p, 11 + 15 * Math.sqrt(share[i] / peak), 0, 7); ctx.fillStyle = "#8b5cc22e"; ctx.fill(); }
+      ctx.globalAlpha = i === st.L || share[i] > 1e-9 ? 1 : 0.35; ctx.beginPath(); if (q.side) ctx.arc(...p, 10, 0, 7); else ctx.roundRect(p[0] - 9, p[1] - 9, 18, 18, 3); ctx.fillStyle = q.side ? ORANGE : BLUE; ctx.fill(); ctx.strokeStyle = i === st.L ? INK : i === st.S ? "#8b5cc2" : PAPER; ctx.lineWidth = i === st.L || i === st.S ? 3 : 2; ctx.stroke(); ctx.globalAlpha = 1; ctx.font = "600 11px Inter, sans-serif"; ctx.fillStyle = PAPER; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(NAMES[i], p[0], p[1] + 0.5); });
+    const rim = (q) => Math.atan2(basket[1] - q.p[1], basket[0] - q.p[0]), sp = Math.hypot(...other.v), turn = (a) => ((a * 180 / Math.PI + 540) % 360) - 180;
+    fill(node, `Node ${NAMES[st.S]}: what’s theirs alone`, [["Who they are", "a learned vector"], ["Speed", `${Math.round(100 * sp / s.vmax)}% of top`], ["Heading", sp < 0.5 ? "standing" : toRim(turn(Math.atan2(other.v[1], other.v[0]) - rim(other)))], ["Time to the target", sec(timeTo(other.p, other.v, basket, s, c, box))], ["To the nearest wall", `${(Math.min(other.p[0], s.halfLength - other.p[0], s.halfWidth - Math.abs(other.p[1])) / s.L0).toFixed(1)} spacings`]]);
+    const there = timeTo(me.p, me.v, other.p, s, c, box), back = timeTo(other.p, other.v, me.p, s, c, box), d = [other.p[0] - me.p[0], other.p[1] - me.p[1]], gap = Math.hypot(...d), closing = ((me.v[0] - other.v[0]) * d[0] + (me.v[1] - other.v[1]) * d[1]) / gap, ahead = Math.hypot(...me.v) > 0.5 ? Math.atan2(me.v[1], me.v[0]) : rim(me), n = direct.indexOf(st.S);
+    fill(edge, n < 0 ? `No edge: ${NAMES[st.L]} can’t hear ${NAMES[st.S]}` : `Edge ${NAMES[st.S]} → ${NAMES[st.L]}: what’s between them`, n < 0 ? [["Why", "the edges from orange to blue are cut"]] : [[`${NAMES[st.L]} could be there in`, sec(there)], [`${NAMES[st.S]} could be here in`, sec(back)], ["Direction", sideOf(turn(Math.atan2(d[1], d[0]) - ahead))], [closing >= 0 ? "Closing at" : "Parting at", `${Math.round(100 * Math.abs(closing) / s.vmax)}% of top speed`], ["Weight", `${Math.round(100 * W[st.L][n])}%`]]);
+    canvas.setAttribute("aria-label", `A room with ten agents, five orange and five blue. ${NAMES[st.L]} is listening; the edge from ${NAMES[st.S]} is selected${n < 0 ? ", but there is none" : `, with weight ${Math.round(100 * W[st.L][n])} percent`}. N selects the next agent, Enter listens from their side.`); root.share = share;
+  });
+  const pick = (i) => { if (i === st.L) return; if (i === st.S) { st.L = i; const W = weigh(cost(i), st.lambda), h = hears(i, st.cut); st.S = h.filter((j) => j < 10).reduce((a, b) => (W[h.indexOf(b)] > W[h.indexOf(a)] ? b : a)); } else st.S = i; draw(); };
+  const at = (e) => { const r = canvas.getBoundingClientRect(), V = view(s, r.width, r.height, 12), px = [e.clientX - r.left, e.clientY - r.top]; let best = null, d = 24; st.P.forEach((q, i) => { const [a, b] = V.to(q.p), m = Math.hypot(a - px[0], b - px[1]); if (m < d) { d = m; best = i; } }); return best; };
+  canvas.addEventListener("click", (e) => { const i = at(e); if (i !== null) pick(i); }); canvas.addEventListener("pointermove", (e) => { canvas.style.cursor = at(e) === null ? "default" : "pointer"; });
+  canvas.addEventListener("keydown", (e) => { if (e.key === "n" || e.key === "N") { do st.S = (st.S + 1) % 10; while (st.S === st.L); draw(); } else if (e.key === "Enter") { e.preventDefault(); pick(st.S); } });
+}

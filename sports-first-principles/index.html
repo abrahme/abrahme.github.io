@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defining Gravity in Sports through Differential Geometry: A First Principles Approach to Modeling Coordinated Human Motion - Abhijit Brahme</title>
+<meta name="description" content="Modeling sports ultimately means modeling how people move through the world. An interactive post on movement, space, and time from the perspective of differential geometry and physics, applied at the end to sports analytics.">
+<link rel="preload" href="vendor/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/article.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script type="module" src="js/ui.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-hd">
+  <a class="name" href="/">Abhijit Brahme</a>
+  <nav aria-label="Site"><a href="/publications/">Publications</a><a href="/talks/">Talks</a><a href="/projects/">Projects</a></nav>
+</header>
+
+<main id="main">
+<article class="article">
+
+<nav class="toc" aria-label="Contents"><ol>
+  <li><a href="#walk">A Walk Across Town</a></li>
+  <li><a href="#curvature">Metrics, Geodesics, and Manifolds</a></li>
+  <li><a href="#momentum">Bodies Carry Momentum</a></li>
+  <li><a href="#turning">Turning Like a Car</a></li>
+  <li><a href="#language">One Language, Many Worlds</a></li>
+  <li><a href="#units">Measure in Your Own Units</a></li>
+  <li><a href="#reach">What You Can Reach</a></li>
+  <li><a href="#control">Who Controls Space</a></li>
+  <li><a href="#graph">Coordinating Space Control</a></li>
+  <li><a href="#align">Align, Then Compare</a></li>
+  <li><a href="#wells">Wells, Hills and Whirlpools</a></li>
+  <li><a href="#together">Putting It All Together</a></li>
+  <li><a href="#dictionary">Same Words, Three Games</a></li>
+  <li><a href="#court">Onto the Court</a></li>
+  <li><a href="#gravity">Measuring a Player’s Gravity</a></li>
+  <li><a href="#next">What Comes Next</a></li>
+  <li><a href="#references">References</a></li>
+</ol></nav>
+
+<p class="kicker"><a href="/projects/">Projects</a> / December 2026</p>
+<h1>Defining Gravity in Sports through Differential Geometry: A First Principles Approach to Modeling Coordinated Human Motion</h1>
+<p class="dek">Modeling sports ultimately means modeling how people move through the world. This post builds an intuition of how we talk about movement, space, and time from the perspective of differential geometry and physics. At the end, we see how we can provide a unifying application to sports analytics from these first principles.</p>
+
+<dl class="byline">
+  <div><dt>Author</dt><dd>Abhijit Brahme</dd></div>
+  <div><dt>Published</dt><dd>December 19, 2026</dd></div>
+</dl>
+
+<details class="fold" open>
+<summary><h2 id="walk">A Walk Across Town</h2></summary>
+<div class="inside">
+
+<p>We never travel in straight lines in this world, even if we think we do.</p>
+
+<p>Physics has a famous idea about paths, the <strong>principle of least action</strong>. Let go of a ball at the top of a hill. It doesn’t magically jump to the bottom, and it doesn’t get there by some convoluted route. It simply follows the slope of the hill all the way to the bottom. From our perspective, it appears the ball is moving in a curved pattern. However, from the ball’s perspective, it is taking the straightest path to the bottom of the hill. The definition of a “straight” line can be taken to mean the path connecting the ball from the top of the hill to the bottom that minimizes some quantity.</p>
+
+<details class="box" id="box-action">
+  <summary><span class="kind">Formal definition</span><span class="title">The principle of least action</span></summary>
+  <div class="body">
+    <p>In plain words: of all the paths between two places, nature takes one that makes a certain running total, the action, as small as it can.</p>
+    <p>For a particle of mass <span class="m">m</span> in a potential <span class="m">V(x)</span>, the action of a path between fixed ends and fixed times is</p>
+    <div class="M">S[x] = \int_{t_0}^{t_1} \Big(\tfrac{1}{2}m\lVert\dot x\rVert^2 - V(x)\Big)\,dt</div>
+    <p>The path taken makes <span class="m">S</span> <em>stationary</em>: small nudges leave it unchanged to first order. For short enough paths, stationary means smallest. Over long stretches it needn’t, so “least” is a traditional name more than a promise.</p>
+    <p>For the ball on the hill, <span class="m">V</span> is its weight times its height.</p>
+    <p><strong>Back to shortest paths.</strong> The next section defines metrics and geodesics, and this is how they connect to action. With no potential, stationary action gives geodesics at constant speed. With one, fix the energy <span class="m">E</span>, which is conserved along the way, instead of the time, and the path is a geodesic of a new metric, named after Jacobi:</p>
+    <div class="M">ds^2 = 2m\,\big(E - V(x)\big)\,\lVert dx\rVert^2</div>
+    <p>The potential <span class="m">V</span> has disappeared into the metric. Measured with it, the path is as straight as can be. So a pull and a change of metric can describe the very same path.</p>
+    <p class="refs"><a href="#ref-arnold">Arnold (1989)</a>, chapters 3 and 9.</p>
+  </div>
+</details>
+
+<p>People tend to move that way too. Think back to getting to class in college. The university had put in really nice pavement around a beautiful lawn, and <em>everyone</em> cut across the corner. Why? We were late for class, and we were trying to save time! There was a cost to taking the pavement and a cost to cutting across, and we took the shortest path.</p>
+
+<figure class="photo">
+  <img src="assets/shortcut.webp" width="1115" height="670" loading="lazy" alt="A curved concrete sidewalk beside a lawn. A strip of bare earth, worn by feet, cuts straight across the grass to the next sidewalk.">
+  <figcaption><b>The shortest path to class.</b> The pavement goes around, and the students don’t. Ohio State University, Columbus. <em>Photo: dankeck, 2023, <a href="https://commons.wikimedia.org/wiki/File:Desire_path_-_52849400711.jpg">Wikimedia Commons</a>, CC0, cropped.</em></figcaption>
+</figure>
+
+<p>Planners call these <strong>desire paths</strong>, and they can be predicted. <a href="#ref-helbing">Helbing et al. (1997)</a> simulated walkers crossing a green, each weighing a short route against comfortable ground, and got networks of trails much like the real ones. It isn’t always distance or time that we save, either. GPS traces from two American cities show that walkers stray from the shortest route, and stray more the longer the trip (<a href="#ref-bongiorno">Bongiorno et al., 2021</a>). The cost is some private mix of time, effort, habit and what we’d like to pass on the way.</p>
+
+<p>Say I’m walking across town. I can only go where there are streets, so the straight line on the map was never an option. There’s a hill in the park, and I subconsciously go around it. Then a coffee shop catches my eye and I wander over. By the time I arrive, my path has been shaped by the streets, the slope and the smell of coffee, and it looks nothing like the line between the two ends.</p>
+
+<figure id="fig-walk">
+  <div class="fig" data-fig="walk" style="min-height:420px"></div>
+  <figcaption><b>Figure 1. The world shapes the walk.</b> The orange line is the cheapest way from start to end when buildings are closed, steep ground is tiring and the coffee shop is tempting. The dotted line is the way the crow flies. Switch each influence off and the path straightens. Drag the start, the end or the coffee shop. Then hide the map and look only at where I walk. <em>An invented town. The shop’s pull is drawn by making the steps near it feel cheaper.</em></figcaption>
+</figure>
+
+<p>Now turn it around. Suppose you never saw the map and only saw where I went. One walk wouldn’t tell you much. After a hundred, the streets would show up as lines I keep to, the hill as a gap I avoid, and the coffee shop as a corner my paths keep bending toward. You’d have a decent map of the town. More than that, you’d have a map of <em>my</em> town, the one in my head, with its shortcuts and temptations. <strong>You can understand how someone sees the world from how they move through it.</strong> The lines that you’d see aren’t straight at all, but in my mind, they are the most direct route to my destination.</p>
+
+<p>Let’s work towards formalizing the mathematics behind this concept.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="curvature">Metrics, Geodesics, and Manifolds</h2></summary>
+<div class="inside">
+
+<p>First, we need a way to measure. That’s what a <strong>metric</strong> is. The word comes from the Greek for “measure”, and what we’ll be measuring is cost: give a metric a small step, at some place, and it tells you what that step costs. I’ll often call it a <strong>ruler</strong>, because it acts like one. The difference is that this ruler is allowed to change as you carry it around. In my town, a step up the hill costs more than a step along the street.</p>
+
+<p>A metric has to be defined somewhere. The space it’s defined on, all the places where I can stand, is called a <strong>manifold</strong>. A sheet of paper is one. So is my town, and so is the surface of the Earth.</p>
+
+<p>Put the two together and you can say what a shortest path is. A <strong>geodesic</strong> is the shortest path between two points on the manifold, where “shortest” means whatever the metric says it means. It’s the exact name for “the most direct route” in my mind. Change the metric, and the shortest path changes with it.</p>
+
+<details class="box" id="box-metric">
+  <summary><span class="kind">Formal definition</span><span class="title">What is a metric?</span></summary>
+  <div class="body">
+    <p>In plain words: a rule that gives every small step, at every place and in every direction, a length.</p>
+    <p>A metric <span class="m">g</span> takes a point <span class="m">x</span> of a surface <span class="m">M</span> and tangent vectors in its tangent space <span class="m">T_xM</span>, the small steps you could take from there, and returns the cost <span class="m">ds</span> of moving along them. On a <strong>Riemannian</strong> surface that cost comes from an inner product, so it may change from place to place but is the same forward and backward:</p>
+    <div class="M">ds^2 = g_{ab}(x)\,dx^a\,dx^b</div>
+    <p>A flat sheet of paper has <span class="m">g_{ab} = \delta_{ab}</span> everywhere, which is Pythagoras. A circle of radius <span class="m">R</span> has one direction, and one number, <span class="m">g_{\theta\theta} = R^2</span>. In a <strong>Finsler</strong> geometry the cost is a general norm <span class="m">F(x, y)</span> of the step <span class="m">y</span>, and it can also depend on direction: <span class="m">F(x, y) \neq F(x, -y)</span> is allowed.</p>
+    <p class="refs"><a href="#ref-lee">Lee (2018)</a>, chapter 2, for Riemannian metrics; <a href="#ref-bcs">Bao, Chern and Shen (2000)</a> for Finsler ones.</p>
+  </div>
+</details>
+
+<details class="box" id="box-manifold">
+  <summary><span class="kind">Formal definition</span><span class="title">What is a manifold?</span></summary>
+  <div class="body">
+    <p>In plain words: a space you can cover with ordinary flat maps, the way an atlas covers the globe.</p>
+    <p>A smooth surface (a two-dimensional manifold) <span class="m">M</span> is a space in which every point has a neighborhood that can be matched, one to one and smoothly, with a patch of the plane <span class="m">\mathbb{R}^2</span>. Each match is a chart, and where two charts overlap you can translate smoothly between them. No single chart has to cover everything.</p>
+    <p>At each point <span class="m">x</span> sits a <strong>tangent space</strong> <span class="m">T_xM</span>, the flat plane of all directions and speeds you could set off with from there. Two different points have two different tangent spaces, so an arrow at one can’t simply be compared with an arrow at the other. That will matter when people start describing the world to each other.</p>
+    <p class="refs"><a href="#ref-lee">Lee (2018)</a>.</p>
+  </div>
+</details>
+
+<details class="box" id="box-geodesic">
+  <summary><span class="kind">Formal definition</span><span class="title">What is a geodesic?</span></summary>
+  <div class="body">
+    <p>In plain words: a path you can’t shorten by nudging it.</p>
+    <p>When the metric varies from place to place or depends on direction, the path that makes <span class="m">\int ds</span> stationary bends. In a Riemannian metric it obeys the geodesic equation</p>
+    <div class="M">\frac{d^{2}x^{\mu}}{d\lambda^{2}}+\Gamma^{\mu}_{\nu\rho}\,\frac{dx^{\nu}}{d\lambda}\frac{dx^{\rho}}{d\lambda}=0</div>
+    <p>where the connection coefficients <span class="m">\Gamma^{\mu}_{\nu\rho}</span> record how the ruler changes from place to place. They can be non-zero even when the surface isn’t curved, as on the stretched map of a flat field.</p>
+    <p class="refs"><a href="#ref-lee">Lee (2018)</a>; <a href="#ref-sethian">Sethian (1996)</a> for the fast marching method that finds the paths in <a href="#fig-walk">Figure 1</a>.</p>
+  </div>
+</details>
+
+<details class="fold">
+<summary><h3 id="euclid">From Euclid to a Circle</h3></summary>
+<div class="inside">
+
+<p>You already know one metric. On a flat sheet of paper, the distance between two points comes from Pythagoras:</p>
+<div class="M">d = \sqrt{\Delta x^2 + \Delta y^2}</div>
+<p>This is the <strong>Euclidean metric</strong>. A step costs the same wherever you are and whichever way you go, and the geodesics are straight lines.</p>
+
+<p>Now suppose the only places I can stand are on a circle, say a running track of radius <span class="m">R</span> around a pond. The track is my manifold. Euclid’s distance between two points on it cuts straight across the water, through places where I can’t stand, so it’s no use to me. The shortest path I can actually walk follows the track, and its length is the radius times the angle between the two points:</p>
+<div class="M">d = R\,\Delta\theta</div>
+
+<p>Those look like two different rules. They’re the same one. Walk from A to B in straight steps, and measure each step the way Euclid would. A single step goes right through the pond. A few steps cut the corners. The smaller the steps get, the closer they hug the track, and the closer their total comes to <span class="m">R\,\Delta\theta</span>.</p>
+
+<figure id="fig-circle">
+  <div class="fig" data-fig="circle" style="min-height:420px"></div>
+  <figcaption><b>Figure 2. Euclid, one small step at a time.</b> A track around a pond, with a radius of 50 meters. The orange line walks from A to B in straight steps, each measured by Pythagoras. With one step it’s the straight line through the water. Add steps, and the total climbs to the distance along the track. Drag A or B.</figcaption>
+</figure>
+
+<p>So a metric is really a rule for <em>tiny</em> steps, and the length of a path is what you get by adding them up. Written for a tiny step <span class="m">ds</span>, the two rules are</p>
+<div class="M">ds^2 = dx^2 + dy^2 \quad \text{on paper}, \qquad\qquad ds^2 = R^2\,d\theta^2 \quad \text{on the circle.}</div>
+<p>Both are cases of one formula. Put a number <span class="m">g_{ab}</span> in front of every pair of directions, and let those numbers depend on where you are:</p>
+<div class="M">ds^2 = \sum_{a,\,b} g_{ab}(x)\,dx^a\,dx^b</div>
+<p>On paper, the numbers are one for each direction and zero for mixed pairs, everywhere. On the circle there’s only one direction and one number, <span class="m">R^2</span>. In my town, the numbers are bigger where the ground is steep. That’s the generalization: Euclid’s is the metric you get when the numbers are as plain as they can be.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="curved-space">When Space Itself Is Curved</h3></summary>
+<div class="inside">
+
+<p>Is the track curved? Seen from above, of course. But someone who can only walk along it would never find out. To them it’s a line that happens to come back to where it started. So there are two ideas of “curved” to keep apart: how a space looks from outside, and what you can tell from within.</p>
+
+<p>Here’s a test you can do from within, without ever leaving the surface. Two people stand side by side, facing the same way. Each walks straight ahead and never turns. On a flat floor they stay the same distance apart forever. On a globe, two people who set out due north from the equator drift together and meet at the pole, though neither of them turned. On a saddle they drift apart. That drift is what curvature means.</p>
+
+<figure id="fig-curvature">
+  <div class="fig" data-fig="curvature" style="min-height:460px"></div>
+  <figcaption><b>Figure 3. Two walkers who never turn.</b> Both start side by side and go straight ahead. The dotted line is the gap between them, measured along the surface. On the globe it closes and on the saddle it grows. On the bent sheet it doesn’t change, because bending paper doesn’t stretch it. Drag to turn the surface.</figcaption>
+</figure>
+
+<p>The bent sheet is the surprise. It looks curved, but the walkers never drift. Every distance measured within it is the same as before you bent it. It’s flat paper in disguise, just as the track is a line in disguise.</p>
+
+<p>Disguises work the other way too. Print a map of a flat field with some parts stretched and others squeezed. The metric now changes from place to place and straight roads look bent, but the field is as flat as ever, and two walkers crossing it still keep their distance.</p>
+
+<details class="box" id="box-curvature">
+  <summary><span class="kind">Formal definition</span><span class="title">Gaussian curvature, and how to calculate it</span></summary>
+  <div class="body">
+    <p><strong>From outside.</strong> Stand at a point of a surface and slice it straight down, in every direction. Each slice is a curve, and a curve bends like a circle of some radius <span class="m">r</span>, so give it the number <span class="m">1/r</span>, with a minus sign if it bends the other way. The largest and the smallest of these numbers, <span class="m">\kappa_1</span> and <span class="m">\kappa_2</span>, are the principal curvatures. Gaussian curvature is their product:</p>
+    <div class="M">K = \kappa_1\,\kappa_2</div>
+    <p>For a surface given as a height <span class="m">z = f(x, y)</span>, that works out to</p>
+    <div class="M">K = \frac{f_{xx}\,f_{yy} - f_{xy}^2}{\big(1 + f_x^2 + f_y^2\big)^2}</div>
+    <ul>
+      <li><strong>Flat sheet:</strong> no slice bends, so <span class="m">K = 0 \cdot 0 = 0</span>.</li>
+      <li><strong>Sheet bent to radius <span class="m">R</span>:</strong> it bends one way and is straight the other, so <span class="m">K = \tfrac{1}{R} \cdot 0 = 0</span>.</li>
+      <li><strong>Globe of radius <span class="m">R</span>:</strong> every slice bends alike, so <span class="m">K = \tfrac{1}{R} \cdot \tfrac{1}{R} = \tfrac{1}{R^2}</span>.</li>
+      <li><strong>Saddle:</strong> it bends up one way and down the other, so <span class="m">K &lt; 0</span>.</li>
+    </ul>
+    <p><strong>From within.</strong> Gauss discovered that you never have to leave the surface to find <span class="m">K</span>. The metric alone decides it. With coordinates that cross at right angles, <span class="m">ds^2 = E\,du^2 + G\,dv^2</span>,</p>
+    <div class="M">K = -\frac{1}{2\sqrt{EG}}\left[\frac{\partial}{\partial u}\!\left(\frac{G_u}{\sqrt{EG}}\right) + \frac{\partial}{\partial v}\!\left(\frac{E_v}{\sqrt{EG}}\right)\right]</div>
+    <p>where <span class="m">G_u</span> and <span class="m">E_v</span> are partial derivatives. On the globe, with <span class="m">u</span> the angle from the pole and <span class="m">v</span> the longitude, <span class="m">E = R^2</span> and <span class="m">G = R^2\sin^2 u</span>. The second term is zero, and the first gives</p>
+    <div class="M">K = -\frac{1}{2R^2\sin u}\,\frac{\partial}{\partial u}\big(2\cos u\big) = \frac{1}{R^2}</div>
+    <p>the same as from outside. On a map of a flat field that’s stretched along its two axes, <span class="m">E</span> depends only on <span class="m">u</span> and <span class="m">G</span> only on <span class="m">v</span>. Both derivatives vanish, and <span class="m">K = 0</span>, however strong the stretching.</p>
+    <p><strong>What the walkers feel.</strong> Let <span class="m">J(s)</span> be the gap between two neighboring geodesics after each has gone a distance <span class="m">s</span>. It obeys</p>
+    <div class="M">J''(s) = -K\,J(s)</div>
+    <p>so walkers who start in parallel keep their distance if <span class="m">K = 0</span>, converge if <span class="m">K &gt; 0</span>, and separate if <span class="m">K &lt; 0</span>.</p>
+    <p class="refs"><a href="#ref-lee">Lee (2018)</a>, chapters 7, 8 and 10.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="momentum">Bodies Carry Momentum</h2></summary>
+<div class="inside">
+
+<p>A typical Euclidean metric treats the cost of going from point A to point B as the same as going from point B to point A. A metric like that is called <em>symmetric</em>. It can stretch from place to place and still be symmetric. Geometers call metrics of this kind <strong>Riemannian</strong>.</p>
+
+<p>Navigation in the real world isn’t symmetric. The same GPS study (<a href="#ref-bongiorno">Bongiorno et al., 2021</a>) found that walkers tend to choose different routes when start and end are swapped, seemingly because they favor streets that point toward where they’re going. Going there and coming back are different problems.</p>
+
+<p>Let’s consider dynamic human movement. For a body in motion the difference is starker. If I’m running full speed away from you and you call my name from behind, I can’t just turn up there. I have to slow down, turn and build up speed again. A spot ten steps ahead is nearly free once I’ve built up momentum, and a spot ten steps behind is expensive, even though a tape measure says they’re equally far. The faster I’m going, the bigger the gap.</p>
+
+<p>No symmetric ruler can express this. Try it on the left of Figure 4: stretch the ruler along my path as much as you like, and ahead and behind still come out equal.</p>
+
+<figure id="fig-lopsided">
+  <div class="fig" data-fig="lopsided" style="min-height:460px"></div>
+  <figcaption><b>Figure 4. Symmetric and lopsided.</b> A runner heads up the page. Each ring joins places that cost the same to reach: 5, 10 and 15 steps’ worth. <b>Left:</b> a symmetric ruler. Stretching it always helps ahead and behind equally. <b>Right:</b> the same plain ruler plus a correction for momentum. The rings slide forward, and the two costs part ways. <em>Illustration: the strength of the correction is chosen to be easy to see.</em></figcaption>
+</figure>
+
+<p>We need a ruler that can tell forward from backward. Rulers with that freedom are called <strong>Finsler</strong> metrics. The simplest kind starts from a symmetric ruler and adds one term: a discount for steps the way I’m already going, and an equal surcharge for steps against it. It’s named after the physicist Gunnar <a href="#ref-randers">Randers (1941)</a>, who was looking for a geometry of spacetime in which time runs only one way.</p>
+
+<p>A boat on a river follows the same rule. With the current it’s quick, against the current it’s slow, and the discount and surcharge come from the water instead of the legs. My momentum is like a current that I carry around with me.</p>
+
+<details class="box" id="box-finsler">
+  <summary><span class="kind">Formal definition</span><span class="title">Riemannian, Finsler, Randers</span></summary>
+  <div class="body">
+    <p>In plain words: a Riemannian ruler is symmetric, a Finsler ruler needn’t be, and a Randers ruler is the simplest one that isn’t.</p>
+    <p>A <strong>Riemannian</strong> metric measures a small step <span class="m">y</span> at <span class="m">x</span> by the square root of a quadratic form. The square removes the sign, so it’s symmetric:</p>
+    <div class="M">F(x, y) = \sqrt{\alpha_{ab}(x)\,y^a y^b}, \qquad F(x, -y) = F(x, y)</div>
+    <p>A <strong>Finsler</strong> metric is any smooth choice of norm on each tangent space, positive for every non-zero step, strongly convex, and with <span class="m">F(x, \lambda y) = \lambda F(x, y)</span> for <span class="m">\lambda &gt; 0</span> only. It may have <span class="m">F(x, -y) \neq F(x, y)</span>.</p>
+    <p>A <strong>Randers</strong> metric adds a linear term, a one-form <span class="m">\omega</span>:</p>
+    <div class="M">F(x, y) = \sqrt{\alpha_{ab}(x)\,y^a y^b} + \omega_a(x)\,y^a</div>
+    <p>The linear term changes sign with <span class="m">y</span>, so it’s the whole of the asymmetry: <span class="m">F(x, y) - F(x, -y) = 2\,\omega_a y^a</span>. The cost stays positive as long as <span class="m">\lVert\omega\rVert_{\alpha^*} &lt; 1</span>.</p>
+    <p>The boat is <a href="#ref-zermelo">Zermelo’s (1931)</a> navigation problem: what is the quickest course through a moving medium? <a href="#ref-brs">Bao, Robles and Shen (2004)</a> show that a drift slower than the boat always gives a Randers metric, and that every Randers metric comes from such a drift.</p>
+    <p class="refs"><a href="#ref-bcs">Bao, Chern and Shen (2000)</a>, chapters 1 and 11; <a href="#ref-randers">Randers (1941)</a>.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="turning">Turning Like a Car</h2></summary>
+<div class="inside">
+
+<p>Imagine driving, and pick a spot just ahead of you and off to the right. You can’t slide sideways into it. You can’t spin the car to face it and then set off, either. You have to steer, and at 45 mph you need far more road to do it than at 10.</p>
+
+<p>The limit is your tires. Rounding a bend of radius <span class="m">R</span> at speed <span class="m">v</span> takes a sideways push of <span class="m">v^2/R</span>, and tires have only so much grip. So the tightest turn you can make grows with the <em>square</em> of your speed: twice as fast, four times as wide.</p>
+
+<figure id="fig-car">
+  <div class="fig" data-fig="car" style="min-height:460px"></div>
+  <figcaption><b>Figure 5. The faster you go, the wider you turn.</b> Orange is the shortest way to the marked spot for someone heading up the page who can’t turn tighter than the shaded circles. Dots are the straight line. Raise the speed and the circles swell until the spot falls inside one; then the only way is to swing out the other way first. Drag the spot anywhere. <em>The car has the grip of a typical dry road, 0.8 g. For the runner, it’s the 95th percentile of sideways acceleration we measured in athletes.</em></figcaption>
+</figure>
+
+<p>People aren’t cars. When we brake or change direction, our muscles have to produce the force and our joints have to take the stress. A sharp cut at speed is possible, but it costs a lot, and it’s much easier to move in a curved path. At 12 feet per second, a quick run, a turn near the limit of what we measured in athletes has a radius of about nine feet. At half that speed, the same effort makes a turn of a little over two.</p>
+
+<p>The Randers ruler doesn’t know any of this. It makes space ahead cheap and space behind expensive, but it still thinks the quickest way to any one spot is a straight line, as if the runner could snap onto it. Its price depends on where you are and which way you step. To get turning right, it also has to notice when this step points a different way from the last one. <strong>It has to put a price on the bend.</strong></p>
+
+<p>There’s a neat way to think about that. Describe a person’s motion with three numbers instead of two: two for where they are, and one for which way they’re heading. In that larger space, heading north and heading east from the same spot are different points with a distance between them, and “cutting sideways at speed is hard” is a rule about which directions are expensive. Paths there are ordinary geodesics again. The curves we see on the ground are their shadows.</p>
+
+<details class="box" id="box-car">
+  <summary><span class="kind">Formal definition</span><span class="title">Position plus heading: the geometry of steering</span></summary>
+  <div class="body">
+    <p>In plain words: add the way you’re facing to the map, and turning becomes a distance like any other.</p>
+    <p>The state of a car, or a sprinter, is a point <span class="m">(x^1, x^2, \theta)</span> of the three-dimensional space <span class="m">Q = \Omega \times S^1</span>: a position on the floor and a heading. With sideways acceleration limited to <span class="m">a_{\text{lat}}</span>, the heading can only change so fast:</p>
+    <div class="M">|\dot\theta| \le \frac{a_{\text{lat}}}{v} \quad\Longleftrightarrow\quad R_{\text{min}}(v) = \frac{v^2}{a_{\text{lat}}}</div>
+    <p><strong>As a hard limit.</strong> <a href="#ref-dubins">Dubins (1957)</a> showed that the shortest path with bounded curvature is made of circular arcs of radius <span class="m">R_{\text{min}}</span> and straight pieces. <a href="#ref-reeds">Reeds and Shepp (1990)</a> did the same for a car that can also reverse. Figure 5 draws the Dubins path with the arrival direction left free.</p>
+    <p><strong>As a price.</strong> A gentler version lets every turn happen and charges for it:</p>
+    <div class="M">ds^2 = \underbrace{ds_\parallel^2}_{\text{forward}} + \underbrace{\kappa_{\text{slip}}\,ds_\perp^2}_{\text{sliding sideways}} + \underbrace{\Big(\frac{v^2}{a_{\text{lat}}}\Big)^2 d\theta^2}_{\text{turning}}</div>
+    <p>Make <span class="m">\kappa_{\text{slip}}</span> infinite and sideways motion is forbidden outright, which gives a <strong>sub-Riemannian</strong> geometry: at each point only some directions are open. You can still reach everywhere by combining the open ones, which is how parallel parking works. With a price instead of a limit, the paths are smoothly varying curves and no longer arcs joined to straight lines. At low speed the last term vanishes, and you can pivot on the spot.</p>
+    <p class="refs"><a href="#ref-montgomery">Montgomery (2002)</a> on sub-Riemannian geometry; <a href="#ref-moiseev">Moiseev and Sachkov (2010)</a> on the geodesics of this space.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="language">One Language, Many Worlds</h2></summary>
+<div class="inside">
+
+<p>Light crossing into glass, a hiker skirting a hill and a boat crossing a river look nothing alike, and the physics behind them is different. Yet Figure 6 finds all three paths with the same few lines of code. It asks the question from the walk across town, <em>which path costs least?</em>, and the only thing that changes from panel to panel is the ruler.</p>
+
+<figure id="fig-worlds">
+  <div class="fig" data-fig="worlds" style="min-height:360px"></div>
+  <figcaption><b>Figure 6. Three worlds, one question.</b> Orange is the cheapest path and dots are the straight line. Light bends at the glass to spend less of its trip in the slow part. The hiker goes around. The boat lets the fast water in midstream carry it down, and holds its line near the banks. Drag either end up or down, and all three answers change together.</figcaption>
+</figure>
+
+<p>That’s what geometry buys. Once a system is written as a space with a ruler, everything so far applies to it: geodesics, curvature, rings of equal cost. Things that look nothing alike become comparable, because they’re described in the same terms.</p>
+
+<p>Geometry is therefore the fundamental language of the universe. It is invariant to the coordinate system.</p>
+
+<p>A crowd in a train station, gulls over a fishing boat and robots in a warehouse look like separate worlds. Underneath, each is a group of <strong>agents</strong>, things that move by their own choice. They have bodies and momentum, they share a space with edges, they pull on each other, and they’re often after the same spots. If that’s the right description, one set of equations should do for all of them, with a handful of numbers changing from one world to the next. Building those equations is the job of the rest of this post.</p>
+
+<details class="box" id="box-rulers">
+  <summary><span class="kind">In symbols</span><span class="title">Least cost, with four rulers</span></summary>
+  <div class="body">
+    <p>In plain words: add up the cost of every small step, and pick the path with the smallest total.</p>
+    <div class="M">\min_{x(\cdot)} \int F\big(x(t), \dot x(t)\big)\,dt</div>
+    <ul>
+      <li><strong>Light</strong> in a medium with refractive index <span class="m">n(x)</span>, by Fermat’s principle: <span class="m">F = n(x)\,\lVert\dot x\rVert</span>. Symmetric, and different from place to place.</li>
+      <li><strong>The hiker</strong> on ground of height <span class="m">H(x)</span>, measuring distance along the ground: <span class="m">F = \sqrt{\lVert\dot x\rVert^2 + (\nabla H\cdot\dot x)^2}</span>. Symmetric, and more expensive across the contours than along them.</li>
+      <li><strong>The boat</strong> with top speed 1 in a current <span class="m">W(x)</span>, with <span class="m">\lambda = 1 - \lVert W\rVert^2</span>: <span class="m">F = \sqrt{\lVert\dot x\rVert^2/\lambda + (W\cdot\dot x)^2/\lambda^2} - W\cdot\dot x/\lambda</span>. A Randers ruler.</li>
+      <li><strong>An agent on a floor</strong>: <span class="m">F = \sqrt{\alpha_{ab}\,\dot x^a\dot x^b} + \omega_a\dot x^a</span>, with walls in <span class="m">\alpha</span> and momentum in <span class="m">\omega</span>. The next sections fill these in.</li>
+    </ul>
+    <p>A current that is the same everywhere doesn’t curve the quickest crossing. The boat points upstream of the dock, and its track over the ground is straight. It takes a current that varies across the river to bend it.</p>
+    <p class="refs"><a href="#ref-brs">Bao, Robles and Shen (2004)</a> for the boat.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="units">Measure in Your Own Units</h2></summary>
+<div class="inside">
+
+<p>If we want to understand movement behaviors across multiple domains, we have to standardize our units of measurement across the domains. Four meters is plenty of room between two people in a hallway, and far too little between two cars on a highway. Ten seconds is an age in a sprint and nothing at all for a ship.</p>
+
+<p>Physics has an old trick for this: measure everything in units that the world supplies itself. For length, take the <strong>spacing</strong>, <span class="m">L_0</span>: the typical distance from an agent to the nearest other one that matters to them. For speed, take the agents’ own top speed, <span class="m">v_{\text{max}}</span>. That settles the unit of time, too. One <strong>beat</strong> is how long it takes to cover one spacing flat out:</p>
+<div class="M">T_0 = \frac{L_0}{v_{\text{max}}}</div>
+
+<figure id="fig-scale">
+  <div class="fig" data-fig="scale" style="min-height:480px"></div>
+  <figcaption><b>Figure 7. One chase, three worlds.</b> Orange runs for the corner, blue gives chase, and partway through orange throws something to a friend. Press Play in meters and seconds: the worlds differ in size, and they fall out of step. Switch to spacings and beats, and they become one picture, moving together. Then move the slider. How big and how fast a world is makes no difference here. The number that’s left over does. <em>Made-up sizes and speeds.</em></figcaption>
+</figure>
+
+<p id="beta">What survives the division are pure numbers, and they’re what really tells one world from another. One of them will matter a good deal below. Often there’s something around that’s faster than any agent: a thrown ball, a shout, a signal. If its speed is <span class="m">c</span>, the number to know is</p>
+<div class="M">\beta_0 = \frac{v_{\text{max}}}{c}</div>
+<p>Another is how far away the thing everyone wants is, counted in spacings. I’ll call that one <span class="m">R</span>.</p>
+
+<p>From here on, lengths are in spacings, times are in beats, and speeds are shares of the top speed. I won’t tell you what a spacing is in feet until <a href="#constants">near the end</a>, when we choose a place and measure it.</p>
+
+<details class="box" id="box-units">
+  <summary><span class="kind">Formal definition</span><span class="title">Natural units</span></summary>
+  <div class="body">
+    <p>In plain words: divide out every length, speed and time that the world supplies, and compare what’s left.</p>
+    <p>With <span class="m">L_0</span> a typical spacing, <span class="m">v_{\text{max}}</span> the agents’ top speed, <span class="m">c</span> the speed of the fastest thing around and <span class="m">D</span> the distance to the target,</p>
+    <div class="M">\tilde x = \frac{x}{L_0}, \qquad \tilde t = \frac{v_{\text{max}}}{L_0}\,t, \qquad \beta_0 = \frac{v_{\text{max}}}{c}, \qquad R = \frac{D}{L_0}</div>
+    <p>In these units the top speed is 1 and the fastest thing moves at <span class="m">1/\beta_0</span>. <a href="#ref-buckingham">Buckingham (1914)</a> showed that a physical law can always be rewritten using only dimensionless combinations like these. Two systems with the same combinations behave the same, whatever their size.</p>
+    <p>A tilde marks a quantity in natural units. Where no other kind is in sight, I leave it off.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="reach">What You Can Reach</h2></summary>
+<div class="inside">
+
+<p>The fundamental unit of currency that ties together movement comparison across different domains is <strong>time</strong>. Take one agent. Draw a line through every spot they can reach in one beat, another for two beats, and so on. You get something like a contour map, and the ruler decides its shape.</p>
+
+<figure id="fig-metric">
+  <div class="fig" data-fig="metric" style="min-height:480px"></div>
+  <figcaption><b>Figure 8. Pick a ruler, see what changes.</b> A room with four walls and one agent in it. Shading and solid lines show how many beats they need to reach each spot. Dotted lines show the ruler you had selected before, for comparison. Drag the agent, drag the tip of the arrow to change their velocity, and point anywhere to see the quickest way there and its time. <em>The sliders start at the values we’ll measure on people <a href="#measured-ruler">near the end</a>.</em></figcaption>
+</figure>
+
+<details class="box" id="box-arrival">
+  <summary><span class="kind">Formal definition</span><span class="title">Arrival time, and the equation it solves</span></summary>
+  <div class="body">
+    <p>In plain words: the contours are a wave spreading out from the agent, moving at whatever speed the ruler allows.</p>
+    <p>For an agent <span class="m">i</span> on a surface <span class="m">\Omega \subset \mathbb{R}^2</span>, the natural unit of distance is the minimum arrival time <span class="m">\tau_i(x)</span>. Its level sets</p>
+    <div class="M">\Sigma_\tau = \{x \in \Omega : \tau_i(x) = \tau\}</div>
+    <p>slice the floor into nested reachability horizons. With a flat ruler and no limit on acceleration, <span class="m">\tau_i(x) = \lVert x - x_i\rVert / v_{\text{max}}</span> and the horizons are concentric circles. For a general metric, <span class="m">\tau_i</span> solves the eikonal equation <span class="m">H_i(x, \nabla\tau_i) = 1</span>, where <span class="m">H_i</span> is the dual norm of the metric. Fast marching methods solve it numerically by growing the front outward.</p>
+    <p>There’s a shortcut that doesn’t need to solve it: <span class="m">\tau_{i\to j} = F_i(\log_{x_i} x_j)</span>, the agent’s own ruler applied to the initial direction and length of the geodesic to the target. Figure 8 uses it.</p>
+    <p class="refs"><a href="#ref-sethian">Sethian (1996)</a> for fast marching.</p>
+  </div>
+</details>
+
+<details class="fold">
+<summary><h3 id="leaning">Momentum Leans the Circles Forward</h3></summary>
+<div class="inside">
+
+<p>On the flat ruler, every contour is a circle around the agent. That would be right for someone who could start, stop and turn instantly. Real bodies are already going somewhere.</p>
+<p>Switch to <strong>Momentum</strong>. The circles become ellipses, and the agent no longer sits in the middle. They sit at one focus, the off-center point that the Sun occupies in a planet’s orbit. Space ahead gets closer in time and space behind gets farther away. At top speed, with <span class="m">\gamma = 0.4</span>, they reach 2.3 times as far ahead as behind in the same time.</p>
+<p>This is the Randers correction from <a href="#fig-lopsided">Figure 4</a>, on a floor.</p>
+<p>The quickest <em>path</em> stays straight, though. This kind of momentum changes when you arrive, not which way you should go.</p>
+
+<details class="box" id="box-ellipse">
+  <summary><span class="kind">Why it’s true</span><span class="title">Momentum gives an ellipse, and leaves paths straight</span></summary>
+  <div class="body">
+    <p>Away from the walls, <span class="m">F(y) = \lVert y\rVert - \gamma\,\tilde v\cdot y</span>. Write <span class="m">y</span> in polar form, with <span class="m">r</span> its length and <span class="m">\theta</span> its angle from the velocity, and set <span class="m">F = \tau</span>:</p>
+    <div class="M">r(\theta) = \frac{\tau}{1 - e\cos\theta}, \qquad e = \gamma\,\lVert\tilde v\rVert</div>
+    <p>This is the polar equation of an ellipse with the origin, the agent, at one focus and eccentricity <span class="m">e</span>. The agent reaches <span class="m">\tau/(1-e)</span> ahead and <span class="m">\tau/(1+e)</span> behind. At top speed with <span class="m">\gamma = 0.4</span> the ratio is <span class="m">1.4/0.6 \approx 2.3</span>.</p>
+    <p>The path stays straight because <span class="m">\omega</span> is the same at every place. Along any route from <span class="m">p</span> to <span class="m">q</span> it adds the same amount, <span class="m">\omega\cdot(q-p)</span>, so it can’t favor one route over another.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="walls">Walls Squeeze the Space Beside Them</h3></summary>
+<div class="inside">
+
+<p>Now try <strong>Walls</strong> and drag the agent toward an edge. A boundary costs you something before you touch it, because you have to keep enough control not to run into it. It can be an actual wall, a curb, a cliff or a line you’ve agreed not to cross. In this ruler, moving straight at it or straight away from it gets more expensive the closer you are. Moving along it costs the same as ever. Contours crowd together at the edges, and the small ruler below the floor flattens as your pointer approaches one.</p>
+<p>The effect is modest. With <span class="m">\kappa = 0.1</span>, a step straight at a wall costs about 20% extra from 0.4 spacings away and 73% extra right at it. The quickest path across five spacings of floor bows by about a tenth of a spacing. Turn <span class="m">\kappa</span> far up to see the bending clearly.</p>
+
+<details class="box" id="box-randers">
+  <summary><span class="kind">Formal definition</span><span class="title">Momentum and walls: a Randers metric</span></summary>
+  <div class="body">
+    <p>In plain words: one symmetric part for the place, one lopsided part for the momentum, added together.</p>
+    <p>The cost of a displacement <span class="m">y</span> for agent <span class="m">i</span> is</p>
+    <div class="M">F_i(y) = \underbrace{\sqrt{\alpha^{(i)}_{ab}\,y^a y^b}}_{\text{places: the walls}} + \underbrace{\omega^{(i)}_a\,y^a}_{\text{directions: momentum}}</div>
+    <p><strong>The symmetric part.</strong> For each piece of boundary <span class="m">c</span> at distance <span class="m">d_{ic}</span> with unit normal <span class="m">\hat n_{ic}</span>,</p>
+    <div class="M">\alpha^{(i)}_{ab} = \delta_{ab} + \sum_c \frac{\kappa}{d_{ic}^2 + \epsilon}\,\hat n_{ic,a}\,\hat n_{ic,b}</div>
+    <p>Because <span class="m">(\hat n_{ic}\cdot y)^2</span> is quadratic, approaching a wall and leaving it cost the same. The cost grows near a wall but stays finite, so the wall can be reached. It is just slow.</p>
+    <p><strong>The lopsided part.</strong> With <span class="m">\tilde v_i</span> the agent’s velocity over top speed,</p>
+    <div class="M">\omega^{(i)}_a = -\gamma\,\tilde v_{i,a}, \qquad 0 \le \gamma &lt; 1</div>
+    <p>Moving along <span class="m">\tilde v_i</span> makes <span class="m">\omega_a y^a</span> negative and shortens the time; turning back makes it positive. Since <span class="m">\alpha \succeq \delta</span> and <span class="m">\gamma\lVert\tilde v_i\rVert &lt; 1</span>, we have <span class="m">\lVert\omega\rVert_{\alpha^*} &lt; 1</span>, which keeps <span class="m">F_i</span> positive in every direction. For an agent standing still, <span class="m">\omega</span> vanishes and the ruler is an ordinary Riemannian one.</p>
+    <p>In natural units, <span class="m">F</span> is a time in beats.</p>
+    <p class="refs"><a href="#ref-randers">Randers (1941)</a> introduced metrics of this form for general relativity; <a href="#ref-bcs">Bao, Chern and Shen (2000)</a>, chapter 11.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="bending">Turning Bends the Paths Themselves</h3></summary>
+<div class="inside">
+
+<p>Every path so far has been straight, or nearly. Choose <strong>Turning</strong> and they sweep. This is the car’s ruler, scaled to whoever is moving: the path has to leave the way they’re already going, and bending it costs more the faster they are and the sharper the bend. Drag the arrow short to slow the agent down, and the curves relax into straight lines.</p>
+<p>One oddity shows what is still missing. Look at the thin spur straight behind the agent. The path to those spots stops and doubles straight back. That isn’t a turn, so this ruler doesn’t charge for it, but a body still has to brake.</p>
+
+<details class="box" id="box-turning">
+  <summary><span class="kind">Formal definition</span><span class="title">The turning ruler</span></summary>
+  <div class="body">
+    <p>In plain words: draw the natural curve that leaves along the agent’s velocity and reaches the target, then charge for its length and its bending.</p>
+    <p>A Randers metric prices a path by position and direction. Turning needs the second derivative as well:</p>
+    <div class="M">\mathcal{E}[\gamma] = \int \Big( F(x, \dot x) + \mu\,\frac{\lVert \dot x \times \ddot x\rVert^2}{\lVert\dot x\rVert^3} \Big)\,dt</div>
+    <p>The fraction equals <span class="m">\lVert a_\perp\rVert^2/v</span>, the square of the sideways acceleration over the speed, and <span class="m">\mu</span> is the agent’s stiffness in turns. A sharp corner at speed costs a fortune. Curves that minimize an energy like this are called elastica, the shapes of a bent strip of steel.</p>
+    <p><strong>No solver needed.</strong> Instead of searching for the best curve, take a cubic that is close to it: it starts at the agent with tangent <span class="m">m_0</span> along their velocity, ends at the target and arrives without bending, <span class="m">\ddot\gamma(1) = 0</span>. With <span class="m">\Delta</span> the displacement to the target, those conditions leave only one:</p>
+    <div class="M">\gamma(u) = x_i + m_0\,u + \tfrac{3}{2}(\Delta - m_0)\,u^2 - \tfrac{1}{2}(\Delta - m_0)\,u^3</div>
+    <p>An agent standing still has <span class="m">m_0 = 0</span>, and the curve is the straight line. The charge for bending is also switched off smoothly at rest, by the factor <span class="m">\lVert\tilde v\rVert^2 / (\lVert\tilde v\rVert^2 + \epsilon_v^2)</span>.</p>
+    <p><strong>Two ways to charge.</strong> Figure 8 adds up the fraction above along the cubic, with <span class="m">m_0 = \rho\,\tilde v\,T</span>, where <span class="m">T</span> is the Randers time to the target. A cheaper version takes <span class="m">m_0 = \rho\,\tilde v</span> and charges <span class="m">\mu\,\lVert\Delta - \rho\,\tilde v\rVert^2</span>, which needs no sum at all. It’s less faithful, because it also charges for running straight on and grows with the square of the distance. <a href="#measured-ruler">The Ruler, Measured</a> shows by how much.</p>
+    <p class="refs"><a href="#ref-mumford">Mumford (1994)</a> on elastica.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="same-ruler">Everyone Gets the Same Ruler</h3></summary>
+<div class="inside">
+
+<p>Some agents are faster than others, so why not give each their own? Because then we couldn’t tell two explanations apart. If someone is late to the door, is it slow feet, or a weak wish to be there? Free to adjust both, you can always trade one for the other. With a single shared ruler, whatever makes one agent different from another has to show up in what they want. We’ll get to wanting near the end.</p>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="control">Who Controls Space</h2></summary>
+<div class="inside">
+
+<p>So far there’s been one agent and nobody to bother them. Now let there be two <strong>sides</strong>, orange and blue, who want the same spots and don’t want each other to have them. Two flocks of gulls after the same bread will do, or two taxi companies, or predators and prey. Being quick isn’t enough anymore. You have to be quicker than <em>them</em>.</p>
+
+<p>Take one agent first, <span class="m">i</span>. Their arrival-time function <span class="m">\tau_i</span> gives every point of the floor a number: the soonest they can be there. The contours we’ve been drawing are its level sets,</p>
+<div class="M">\Sigma_\tau^{(i)} = \{\,x \in \Omega : \tau_i(x) = \tau\,\}</div>
+<p>and they have a property that deserves a name. They never cross. Together they fill the floor. Every point lies on exactly one of them. Splitting a space into thinner layers this way is called a <strong>foliation</strong>, and the layers are its <strong>leaves</strong>, as in the pages of a book or the skins of an onion. Our leaves are curves on a two-dimensional floor, one dimension down, so geometers would say the foliation has <em>codimension one</em>. The label on a leaf is a time. You can read the whole family as a single wave of possibility, leaving the agent and passing through leaf <span class="m">\tau</span> at time <span class="m">\tau</span>.</p>
+
+<p>This is everything the ruler has to say about an agent, in one picture. Where the leaves are packed together, ground is slow. Where they spread out, it’s fast. Momentum slides them forward, and walls press them flat.</p>
+
+<details class="box" id="box-foliation">
+  <summary><span class="kind">Formal definition</span><span class="title">Foliations, and why arrival times make one</span></summary>
+  <div class="body">
+    <p>In plain words: a foliation is a way of slicing a space into layers so that, up close, they always look like a stack of paper.</p>
+    <p>A foliation of codimension one of an <span class="m">n</span>-dimensional manifold is a partition of it into connected, immersed submanifolds of dimension <span class="m">n-1</span>, the leaves, such that around every point there are coordinates <span class="m">(x^1, \dots, x^n)</span> in which the leaves are the slices <span class="m">x^n = \text{const}</span>. A smooth function whose derivative never vanishes always gives one: its level sets are the leaves, and the function itself can serve as the last coordinate.</p>
+    <p>So we need <span class="m">d\tau_i \neq 0</span>. For the first four rulers, the eikonal equation <span class="m">H_i(x, d\tau_i) = 1</span> guarantees it: the derivative always has length one, as the ruler’s dual norm measures it. The only exception is the point where the agent stands. There <span class="m">\tau_i = 0</span>, the leaves shrink to a point, and the foliation is singular. It is a foliation of <span class="m">\Omega \setminus \{x_i\}</span>.</p>
+    <p><strong>Leaves and paths.</strong> The quickest paths out of <span class="m">x_i</span> cut across the leaves, one leaf per instant. On the flat ruler they cross at right angles, like spokes through circles. Under a Randers ruler they generally don’t look perpendicular, as you can see in <a href="#fig-metric">Figure 8</a>, but they are, if you measure the angle with the fundamental tensor in the direction of travel. That is the Finsler version of the Gauss lemma.</p>
+    <p class="refs"><a href="#ref-leesmooth">Lee (2013)</a>, chapter 19, on foliations; <a href="#ref-bcs">Bao, Chern and Shen (2000)</a>, chapter 6, for the Gauss lemma.</p>
+  </div>
+</details>
+
+<details class="fold">
+<summary><h3 id="frontier">Where Two Foliations Meet</h3></summary>
+<div class="inside">
+
+<p>Add a rival, and the floor carries two foliations at once. Every point now has two labels, its leaf in orange’s family and its leaf in blue’s, and the smaller label wins the race. Grow both families together. At each moment <span class="m">\tau</span>, the two leaves cross at points that both can reach in exactly that time. Those crossings sweep out a curve,</p>
+<div class="M">\{\,x : \tau_{\text{orange}}(x) = \tau_{\text{blue}}(x)\,\},</div>
+<p>and that curve is the <strong>frontier</strong> between them. The mathematics of chasing and fleeing was worked out this way in the 1950s, by asking for each point who can force their way to it first (<a href="#ref-isaacs">Isaacs, 1965</a>).</p>
+
+<figure id="fig-foliation">
+  <div class="fig" data-fig="foliation" style="min-height:560px"></div>
+  <figcaption><b>Figure 9. Leaves, and the frontier they trace.</b> Thin curves are leaves a quarter of a beat apart, for an orange agent and a blue one. Press Grow to run the two thick leaves outward together. The black dots where they cross draw the frontier as they go. Drag either agent, or click a spot to read its two labels and see each one’s way there (dashed). Then switch to the turning ruler: the paths bend, and the leaves change shape close to each agent.</figcaption>
+</figure>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="steering">Leaves for a Body That Has to Steer</h3></summary>
+<div class="inside">
+
+<p>Switch <a href="#fig-foliation">Figure 9</a> to <strong>Turning and walls</strong> and something odd happens near each agent. The leaves pinch. Figure 10 goes in close on one of them.</p>
+
+<figure id="fig-steer">
+  <div class="fig" data-fig="steer" style="min-height:520px"></div>
+  <figcaption><b>Figure 10. A foliation that crosses itself.</b> One agent runs up the page on open floor. The shaded area is everywhere they can be within the thick leaf’s time. At speed, two pockets just behind their shoulders stay out of reach. The crosses mark the saddle points, where one leaf (dashed) crosses itself. The blue arrow is where the agent’s own momentum would carry them on the way to the marked spot, and the purple arrow is the rest: what they have to change. Drag the spot, slow the agent down, or compare with the momentum ruler, where one arrow does the whole job.</figcaption>
+</figure>
+
+<p>On every ruler until now, nearer meant sooner. For a body that has to steer, that fails. A spot right beside a sprinter is close in distance and far in time, because they’d have to loop around to get there. It’s the car’s “can’t turn this tight” circle again, seen from inside the arrival times. Come in along almost any direction and the time falls, reaches a minimum a short way out, and then climbs without limit.</p>
+
+<p>The floor is still sliced into leaves, but no longer perfectly. There’s one exceptional point behind each shoulder where a leaf crosses itself. Geometers call them saddle points, and a foliation with a few such points <strong>singular</strong>. At 80% of top speed the saddles sit about 0.4 spacings away. Standing still, they vanish and the leaves are circles again.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="two-arrows">An Address with Two Arrows</h3></summary>
+<div class="inside">
+
+<p>Something else breaks. On the straight rulers, you can point to any spot with one arrow: set off this way, go this far. Geometers call that arrow the <strong>logarithmic map</strong>, and it makes a good address for anything you see. But a body that has to steer sets off the same way wherever it’s going, along the velocity it already has. The first arrow points the same way for every spot on the floor, so it can’t say which spot you mean.</p>
+
+<p>The difference between one destination and another shows up a moment later, in how the path starts to <em>bend</em>. So the address needs a second arrow. The first is the velocity the path starts with, and the second is a third of the acceleration it starts with. Add the two and you land exactly on the spot:</p>
+<div class="M">\underbrace{x_j - x_i}_{\text{where it is}} \;=\; \underbrace{\dot\gamma(0)}_{\text{where you’re already going}} \;+\; \underbrace{\tfrac{1}{3}\,\ddot\gamma(0)}_{\text{what you have to change}}</div>
+
+<p>I like this version of the map better than the one we started with. It doesn’t tell you where things are. It tells you what it would take to get there.</p>
+
+<details class="box" id="box-steer">
+  <summary><span class="kind">Formal definition</span><span class="title">The steering foliation, and the second-order log map</span></summary>
+  <div class="body">
+    <p>In plain words: length grows with distance and the cost of bending shrinks with it, so there’s a best distance in every direction.</p>
+    <p><strong>The leaves.</strong> Put the agent at the origin of an open floor, and let the spot be <span class="m">\Delta = r(\cos\theta, \sin\theta)</span>, with <span class="m">\theta</span> measured from the agent’s velocity <span class="m">\tilde v</span>. Scale the whole path up and its length scales with it, while its bending cost, like the energy of any bent strip, goes as one over its size. So the arrival time has an exact form:</p>
+    <div class="M">\tau(r, \theta) = A(\theta)\,r + \frac{\mu\,B(\theta)}{r}, \qquad A(\theta) = \ell(\theta) - \gamma\,\lVert\tilde v\rVert\cos\theta</div>
+    <p>where <span class="m">\ell \ge 1</span> is the length of the path to a spot at distance one and <span class="m">B \ge 0</span> its bending cost, zero straight ahead, straight behind and for an agent at rest. In each direction the leaf <span class="m">\tau</span> has two radii, or none:</p>
+    <div class="M">r_\pm(\theta) = \frac{\tau \pm \sqrt{\tau^2 - 4\mu\,A(\theta)\,B(\theta)}}{2A(\theta)}</div>
+    <p>The outer one is the advancing front. The inner one bounds the pocket close to the agent. The derivative of <span class="m">\tau</span> vanishes where <span class="m">r^* = \sqrt{\mu B/A}</span> and <span class="m">(AB)' = 0</span>, which happens at one angle on each side. There <span class="m">\tau</span> is smallest along the ray and largest across it: a saddle, on the leaf <span class="m">\tau^* = 2\sqrt{\mu A B}</span>. Away from those two points and the agent, the leaves form an ordinary foliation.</p>
+    <p><strong>One floor up.</strong> In the space of positions and headings from the box on steering, this is sub-Riemannian geometry, and the wavefronts leaving <span class="m">(x_i, \theta_i)</span> are surfaces in three dimensions. The leaves on the floor are their shadow: at each spot, the soonest arrival over all final headings, <span class="m">\tau(x) = \min_{\theta'} d\big((x_i, \theta_i), (x, \theta')\big)</span>. Sub-Riemannian wavefronts are known for singularities arbitrarily close to where they start, so a crossing near the agent is what one should expect. Our cubic is a fast stand-in for that shadow, not an exact solution.</p>
+    <p><strong>The second-order log map.</strong> For the cubic of the turning ruler, the usual logarithm is its starting velocity, <span class="m">\dot\gamma(0) = m_0 = \rho\,\tilde v\,T</span>, which has the direction of <span class="m">\tilde v</span> for every target. Differentiate once more:</p>
+    <div class="M">\ddot\gamma(0) = 3\,(\Delta - m_0) \quad\Longrightarrow\quad \Delta = m_0 + \tfrac{1}{3}\,\ddot\gamma(0)</div>
+    <p>So the pair <span class="m">\big(\dot\gamma(0), \ddot\gamma(0)\big)</span>, the path’s 2-jet at the start, identifies the target. In practice it pays to keep the straight-line arrow beside it, because the second one vanishes for a spot straight ahead when <span class="m">\rho\lVert\tilde v\rVert(1 - \gamma\lVert\tilde v\rVert) = 1</span>: with the numbers used here, at 93% of top speed, momentum alone delivers you.</p>
+    <p class="refs"><a href="#ref-montgomery">Montgomery (2002)</a> on sub-Riemannian wavefronts.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="head-start">Something Faster Than Everyone</h3></summary>
+<div class="inside">
+
+<p>Often two sides aren’t racing for the ground itself. They’re racing for something on its way there: bread tossed to the gulls, a parcel thrown to a friend, a ball. Call it the <strong>prize</strong>. It has a top speed of its own, <span class="m">c</span>, so there’s an earliest moment <span class="m">\tau_0</span> at which it can be anywhere. Plot that moment for every spot and you get a cone opening out from the thrower, much like the light cone in relativity. Below the cone there’s nothing to win yet.</p>
+
+<figure id="fig-cone">
+  <div class="fig" data-fig="cone" style="min-height:560px"></div>
+  <figcaption><b>Figure 11. Where can this throw go?</b> Top: a lane seen from above, with the thrower on the left. Bottom: how soon each of them can be at each spot along it, in beats. The gray wedge is too soon for the throw. The friend can have it at a spot once both have arrived, and the lane is orange where that happens before the rival can be there. Gray stretches are a tie: both are there early, waiting. Drag the friend and the rival, or change how fast the thing flies. <em>Both start from rest, on the flat ruler.</em></figcaption>
+</figure>
+
+<p>In natural units the slope of the cone is <span class="m">\beta_0</span> (<a href="#beta">Measure in Your Own Units</a>).</p>
+
+<details class="box" id="box-cone">
+  <summary><span class="kind">Formal definition</span><span class="title">The possession cone</span></summary>
+  <div class="body">
+    <p>In plain words: a throw works where the friend and the prize are both there before any rival.</p>
+    <p>The prize can’t be at <span class="m">x</span> before <span class="m">\tau_0(x) = \beta_0\lVert\tilde x - \tilde x_0\rVert</span>, with <span class="m">x_0</span> where it starts. An agent <span class="m">i</span> can have it there from <span class="m">\max(\tau_i, \tau_0)</span> on. So a throw to <span class="m">x</span> beats the other side when</p>
+    <div class="M">\max\big(\tau_{\text{friend}}(x),\, \tau_0(x)\big) \;&lt;\; \min_{k \in \text{rivals}} \tau_k(x)</div>
+    <p>The friend doesn’t need to beat the prize. A thrower can wait, or throw it softer.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="ten-to-one">From Many Foliations to One Map</h3></summary>
+<div class="inside">
+
+<p>With five agents on each side there are ten labels at every point, and an eleventh for the prize. Being early only helps so much, because an agent who gets there before the prize has to wait for it. What counts is how <em>late</em> each of them is,</p>
+<div class="M">\Delta\tau_i(x) = \max\big(\tau_i(x) - \tau_0(x),\; 0\big)</div>
+
+<p>We could hand the point to whoever has the smallest label, but that’s too sure of itself. Agents react late, slip and guess wrong, so a tenth of a beat shouldn’t settle a race. Statistical mechanics has had the right tool for this since Boltzmann. Treat “who ends up with the prize at <span class="m">x</span>?” as a system with ten possible states, one for each agent, and treat lateness as the energy of a state. The probability of a state then falls off exponentially with its energy:</p>
+<div class="M">P_i(x) = \frac{e^{-\lambda\,\Delta\tau_i(x)}}{Z(x)}, \qquad Z(x) = \sum_{m} e^{-\lambda\,\Delta\tau_m(x)}</div>
+
+<p>The sum <span class="m">Z</span> is the <strong>partition function</strong>. It adds up the weight of every state, so that the shares at each point come to one. Orange’s share minus blue’s gives one number per point, from 1 for a spot orange owns to −1 for one it has no chance at:</p>
+<div class="M">\Phi(x) = \sum_{j\in\text{orange}} P_j(x) \;-\; \sum_{k\in\text{blue}} P_k(x)</div>
+
+<figure id="fig-control">
+  <div class="fig" data-fig="control" style="min-height:520px"></div>
+  <figcaption><b>Figure 12. Ten foliations, one partition function.</b> Color is <span class="m">\Phi</span>: orange where orange has the better claim, blue where blue does, pale where it’s open. The black line is the frontier, <span class="m">\Phi = 0</span>, and the brown dot is the prize. Slide the temperature down and the floor freezes into territories with hard borders. Slide it up and everyone’s claim melts into everyone else’s. Drag anyone, or change the ruler and watch the frontier move while the agents stay put. The last ruler has everything in it: momentum, walls and a price on turning. <em>The two turning rulers undercharge for doubling straight back, so look out for thin streaks behind anyone running hard.</em></figcaption>
+</figure>
+
+<p>The parameter <span class="m">\lambda</span> plays the part of an inverse temperature. In the cold limit the agent with the smallest label takes everything, and the floor splits into ten territories, a Voronoi diagram measured in time. In the hot limit labels stop mattering, all shares are equal, and the map turns gray. Figure 12 starts in between, at <span class="m">1/\lambda</span> of half a beat. At that temperature a head start of about a third of a beat doubles your odds. (The value is a choice. Nothing above fixes it.)</p>
+
+<p>The partition function also handles numbers in a way that a simple race can’t. Two rivals who are equally late carry twice the weight of one. Work it through, and the pair counts exactly like a single rival who gets there <span class="m">\ln 2/\lambda</span> sooner, which is again about a third of a beat. A physicist would call that entropy. Anyone who’s been outnumbered has other words for it.</p>
+
+<p>Set everyone’s speed to zero and all five rulers draw nearly the same frontier. Speed them up and they part ways, because the flat ruler’s leaves are circles around a rival who may be running the wrong way. A lot of what looks like open space in a still photograph belongs to whoever is already moving toward it.</p>
+
+<p>That makes the frontier something to attack. Move well, and it bends.</p>
+
+<details class="box" id="box-control">
+  <summary><span class="kind">Formal definition</span><span class="title">The partition function, and a side’s free energy</span></summary>
+  <div class="body">
+    <p>In plain words: a whole side can be replaced by one imaginary agent, a little quicker than its best.</p>
+    <p>Split the partition function by side, <span class="m">Z = Z_A + Z_D</span>, and give each side its free energy</p>
+    <div class="M">T_A(x) = -\frac{1}{\lambda}\,\ln \sum_{j\in A} e^{-\lambda\,\Delta\tau_j(x)}, \qquad T_D(x) = -\frac{1}{\lambda}\,\ln \sum_{k\in D} e^{-\lambda\,\Delta\tau_k(x)}</div>
+    <p>It has units of time, and it’s a soft version of the minimum:</p>
+    <div class="M">\min_{j} \Delta\tau_j - \frac{\ln |A|}{\lambda} \;\le\; T_A \;\le\; \min_{j} \Delta\tau_j</div>
+    <p>So it’s the lateness of the side as a whole. The map depends on the agents only through these two numbers:</p>
+    <div class="M">\Phi = \frac{Z_A - Z_D}{Z_A + Z_D} = \tanh\!\Big(\frac{\lambda}{2}\,(T_D - T_A)\Big)</div>
+    <p>The frontier <span class="m">\Phi = 0</span> is where the sides are equally late, <span class="m">T_A = T_D</span>. As <span class="m">\lambda \to \infty</span> the free energies become plain minimums and <span class="m">\Phi</span> becomes the sign of their difference. As <span class="m">\lambda \to 0</span>, <span class="m">\Phi \to (|A| - |D|)/(|A| + |D|)</span>, which is zero for five against five.</p>
+    <p>The maximum with zero in <span class="m">\Delta\tau_i</span> matters. With the plain difference <span class="m">\tau_i - \tau_0</span>, the factor <span class="m">e^{\lambda\tau_0}</span> would cancel from every share, and the prize would have no say.</p>
+  </div>
+</details>
+
+<details class="box" id="box-bundle">
+  <summary><span class="kind">Formal definition</span><span class="title">The N-dimensional space behind the map</span></summary>
+  <div class="body">
+    <p>In plain words: the floor has two dimensions, but a ruler reads more than a place, and every extra thing it reads adds two more.</p>
+    <p>A ruler is a function, and the question is what it’s a function <em>of</em>.</p>
+    <ul>
+      <li><strong>Place and velocity.</strong> The flat, walled and momentum rulers price a step by where it starts and which way it goes, <span class="m">F(x, \dot x)</span>. Pairing every place <span class="m">x</span> with its tangent space <span class="m">T_x\Omega</span> of possible velocities gives the <strong>tangent bundle</strong> <span class="m">T\Omega \cong \Omega \times \mathbb{R}^2</span>, with <span class="m">2 + 2 = 4</span> dimensions.</li>
+      <li><strong>Place, velocity and acceleration.</strong> The turning rulers also have to see the bend, <span class="m">F(x, \dot x, \ddot x)</span>. That takes the <strong>second-order tangent bundle</strong> <span class="m">T^2\Omega \cong \Omega \times \mathbb{R}^2 \times \mathbb{R}^2</span>, with <span class="m">2 + 2 + 2 = 6</span>.</li>
+    </ul>
+    <p>In general, a ruler that reads <span class="m">k</span> derivatives on a floor of <span class="m">n</span> dimensions lives on <span class="m">T^k\Omega</span>, and</p>
+    <div class="M">N = \dim T^k\Omega = n\,(k + 1)</div>
+    <p><strong>How the map flattens it.</strong> Agent <span class="m">i</span> is at one place with one velocity, <span class="m">(x_i, v_i)</span>. The quickest path to each spot on the floor then starts in its own way. On the first rulers, what tells one spot from another is the starting velocity of the path, the logarithmic map, so each spot has its address in <span class="m">T\Omega</span>. On the turning rulers it’s the pair <span class="m">\big(\dot\gamma(0), \ddot\gamma(0)\big)</span>, the address with two arrows, and it lives in <span class="m">T^2\Omega</span>. Either way, all the addresses on a floor make up a two-dimensional sheet inside the <span class="m">N</span>-dimensional space. Each agent has a sheet of their own, and on it every spot has a time, <span class="m">\tau_i(x)</span>. The map combines ten of them into one number per spot.</p>
+    <p><strong>Angles and lengths under a lopsided ruler.</strong> A Randers metric isn’t built from a single inner product, but it has one for every direction <span class="m">y</span>, the fundamental tensor</p>
+    <div class="M">g_{ab}(y) = \tfrac{1}{2}\,\frac{\partial^2 F^2}{\partial y^a\,\partial y^b}</div>
+    <p>It’s what you need for an angle or a projection, such as how directly an agent is moving toward a target. For an agent standing still it’s just <span class="m">\alpha_{ab}</span>.</p>
+    <p class="refs"><a href="#ref-bcs">Bao, Chern and Shen (2000)</a>, chapter 1, for the tangent bundle; <a href="#ref-miron">Miron (1997)</a> for geometry with higher derivatives.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="graph">Coordinating Space Control</h2></summary>
+<div class="inside">
+
+<p>If you’re a seagull fighting for food, or an orca hunting a seal in a pack, individually you want to coordinate with your teammates to control the valuable space. In order to do so, you have to communicate with them. You have to also keep in your mind how they are all moving, where they are going, etc. They are either transmitting this information to you directly, or through your observation of them. In turn, you are also communicating to them. A standard way to model this coordination network is through a <strong>graph</strong>.</p>
+
+<p>Every agent is a node, and there’s an edge wherever one of them is keeping track of another. Rivals are in it too, since they’re watching you as closely as your teammates are.</p>
+
+<p><a href="#ten-to-one">The control map</a> shows what there is to gain. Say you and a rival would get to a spot at the same moment. You each have half of it. A teammate who arrives along with you only brings your side up to two thirds. Send that teammate to a spot the rival had all to themselves, and your side goes from nothing to a half there. The map can score both choices, but it can’t make one. For that, each of you has to know where the other is going.</p>
+
+<details class="fold">
+<summary><h3 id="spreadsheet">Why Not a Spreadsheet?</h3></summary>
+<div class="inside">
+
+<p>Say we want a neural network to learn how a group coordinates. The simple way is to hand it one long row of numbers, a position and a velocity for each agent, and let it sort things out. Three things go wrong.</p>
+<ul>
+  <li><strong>Order.</strong> A spreadsheet has a first column. A crowd doesn’t have a first person. Ten agents can be listed in 3,628,800 different orders, and the network would have to learn that they all describe the same moment. In a graph there’s no order to unlearn.</li>
+  <li><strong>Number.</strong> People come and go. A row has a fixed length. A graph takes whoever is there.</li>
+  <li><strong>Relations.</strong> How soon I could get to you isn’t a fact about me, and it isn’t a fact about you. It belongs to the two of us. A spreadsheet has no cell for it. In a graph, that’s what an edge is for.</li>
+</ul>
+<p><a href="#ref-battaglia">Battaglia et al. (2018)</a> make this case for intelligent systems in general: if the world is made of things and the relations between them, build the network out of the same. <a href="#ref-kipf">Kipf et al. (2018)</a> go one step further and have a network work out, from motion alone, who is affecting whom.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="nodes-edges">What a Node Holds, and What an Edge Holds</h3></summary>
+<div class="inside">
+
+<p>What you keep in mind about everyone comes in two kinds. A <strong>node</strong> holds what’s true of an agent whoever else is around: who they are, how fast they’re going and which way relative to their target, how soon they could be there. Who they are can be a short list of numbers that the network learns for each agent, because two people in the same spot at the same speed may still do different things.</p>
+<p>An <strong>edge</strong> holds what’s only true between two agents, seen from the listener’s side: how soon I could be where you are, how soon you could be where I am, which way you lie, whether we’re closing or drifting apart. The first two are different numbers, because rulers are lopsided. This is what all the earlier geometry was for. The arrival times that drew the control map, and angles measured with the ruler, are what’s written on the edges.</p>
+
+<figure id="fig-graph">
+  <div class="fig" data-fig="graph" style="min-height:620px"></div>
+  <figcaption><b>Figure 13. What one agent hears.</b> The agent with the dark outline is listening. Thicker lines count for more. Click another agent to read their node and the edge between them, and click them again to listen from their side. Compare weighing by arrival time with weighing by distance. With more rounds, the purple halos show where the listener’s knowledge ultimately came from. <em>Here the weights depend only on reach. In a trained network they also depend on what each message says.</em></figcaption>
+</figure>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="messages">Passing Messages</h3></summary>
+<div class="inside">
+
+<p>News gets from one agent to another in two ways. Some of it is sent on purpose: a call, a wave, a pointed finger. The rest is simply seen, because the way someone moves gives away where they’re going. Orcas hunting seals on Antarctic pack ice use both (<a href="#ref-pitman">Pitman, 2011</a>). One of them finds a seal resting on a floe and dives for half a minute, apparently to call the others. Within a minute or two the group is there, heads out of the water, sizing up the seal together. If they decide to attack, they line up side by side and charge as if on cue, and their wave washes the seal off the ice.</p>
+<p>In a graph, told and seen are the same thing: a <strong>message</strong> along an edge. Every pair has one running each way, so you’re always speaking as well as listening. The computation is called <strong>message passing</strong> (<a href="#ref-scarselli">Scarselli et al., 2009</a>; <a href="#ref-gilmer">Gilmer et al., 2017</a>), and it’s a simple loop:</p>
+<ol>
+  <li>Along every edge, a message is written from three things: who’s listening, who’s speaking, and what’s between them.</li>
+  <li>Each listener adds up the messages arriving, giving some more weight than others.</li>
+  <li>Each listener updates what they know. Then everyone does it again.</li>
+</ol>
+<p>The same small network writes every message between the same kinds of agents, so whatever it learns from one pair it knows for all of them. After one round you know about the people you’re watching. After two you know something about the people <em>they’re</em> watching, which is how you can sense someone you haven’t looked at.</p>
+<p>This is surprisingly close to how people seem to do it. <a href="#ref-rio">Rio et al. (2018)</a> had people walk inside a virtual crowd and quietly changed how the neighbors moved. Each walker followed a weighted sum of their neighbors, with weights that fell off exponentially with distance and reached nothing by about five meters. That’s step two, measured in humans. The same group then compared two models of the walker (<a href="#ref-dachner">Dachner et al., 2022</a>). One was given everyone’s true position from above. The other had only what the walker could see from where they stood. The second one won.</p>
+
+<details class="box" id="box-graph">
+  <summary><span class="kind">Formal definition</span><span class="title">The graph, its features and its update</span></summary>
+  <div class="body">
+    <p>In plain words: a rule for pairs, a sum over pairs, and a rule for individuals, with the same rules used everywhere.</p>
+    <p>In the general form of <a href="#ref-gilmer">Gilmer et al. (2017)</a>, node <span class="m">i</span> with state <span class="m">h_i</span> and neighbors <span class="m">\mathcal{N}(i)</span> is updated by</p>
+    <div class="M">m_{j\to i} = \phi\big(h_i, h_j, e_{ij}\big), \qquad h_i \leftarrow \psi\Big(h_i, \sum_{j\in\mathcal{N}(i)} w_{j\to i}\; m_{j\to i}\Big)</div>
+    <p>with <span class="m">\phi</span> and <span class="m">\psi</span> small networks. Learned weights <span class="m">w</span> that sum to one are the <strong>attention</strong> of <a href="#ref-velickovic">Veličković et al. (2018)</a>. Since a sum doesn’t care about order, relabeling the nodes relabels the output in the same way and changes nothing else. That is <strong>permutation equivariance</strong>.</p>
+    <p>For a crowd on a floor, the geometry suggests what to write where:</p>
+    <table><thead><tr><th scope="col">Where</th><th scope="col">What</th></tr></thead><tbody>
+      <tr><th scope="row">Agent node</th><td>identity <span class="m">z_i</span>; speed; velocity in the agent’s own axes; arrival time at the target; <span class="m">\beta_0</span></td></tr>
+      <tr><th scope="row">Prize node</th><td>its speed over <span class="m">c</span>; whether someone holds it</td></tr>
+      <tr><th scope="row">Target node</th><td>how far away it typically is, <span class="m">R</span></td></tr>
+      <tr><th scope="row">Edge <span class="m">j \to i</span></th><td>arrival times <span class="m">\tau_{i\to j}</span> and <span class="m">\tau_{j\to i}</span>; the angle from the line between them to each one’s velocity; the bearing of <span class="m">j</span>, measured from the direction of the target; the margin over the prize, <span class="m">\tau_{i\to j} - \tau_0</span></td></tr>
+    </tbody></table>
+    <p>No node holds a position. What the floor adds comes in as distances and directions from each agent (<a href="#floor">The Floor Speaks First</a>).</p>
+    <p class="refs"><a href="#ref-battaglia">Battaglia et al. (2018)</a> survey the whole family.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="listening">Listen to the Ones You Can Reach</h3></summary>
+<div class="inside">
+
+<p>Nobody takes in the whole floor evenly. You attend to the people who could matter to you soon, and let the rest blur. But “near” is the wrong word for it. <a href="#ref-karamouzas">Karamouzas et al. (2014)</a> looked at a large collection of recorded crowds and found that how strongly two pedestrians react to each other doesn’t depend on how far apart they are. It depends on how soon they would collide. People weigh each other in time.</p>
+<p>When the goal is to control space, there’s a good reason to. If I can be where you are in half a beat, then I can be anywhere you can be, roughly half a beat after you. The spots you could take are nearly the same ones I could take. So the agents I can reach soonest are the ones whose plans I most need to know: to stay out of their way if we’re on the same side, and to get there first if we aren’t.</p>
+<p>We can give the network the same habit. Let listener <span class="m">i</span> give speaker <span class="m">j</span> the weight</p>
+<div class="M">w_{j \to i} = \frac{e^{\,s_{ij} - \lambda\,\tau_{i\to j}}}{\sum_m e^{\,s_{im} - \lambda\,\tau_{i\to m}}}</div>
+<p>where <span class="m">s_{ij}</span> scores how relevant the message looks and <span class="m">\tau_{i\to j}</span> is how soon the listener could be where the speaker is. You’ve seen this before. It’s the Boltzmann weight from <a href="#ten-to-one">the control map</a>, with arrival time as the energy once more. Someone three steps behind you while you run counts for less than someone five steps ahead.</p>
+<p>It’s a discount, not a wall. A message that matters enough can get through from anywhere. It has to be able to. The friend waving from the far corner of the room is about as hard to reach as anyone, and you want to see them anyway.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="floor">The Floor Speaks First</h3></summary>
+<div class="inside">
+
+<p>Agents aren’t the only things worth listening to. A floor has doorways, benches, curbs, lawns and walls, and people steer by all of them. We call the things that stay put <strong>landmarks</strong>, and they come into the graph by three doors:</p>
+<ul>
+  <li><strong>Through the edges.</strong> Walls bend the ruler, and every arrival time written on an edge is measured with that ruler. From a standstill, it takes 2.0 beats to reach a friend two spacings away in the middle of the floor, and 2.2 if they’re standing close to a wall. It’s a small nudge, but it reaches every edge near a boundary.</li>
+  <li><strong>Through the nodes.</strong> Most landmarks slow nobody down. What they do is tell you where you are. Each one sends a short message, and the agent folds it into what they know.</li>
+  <li><strong>As a node.</strong> The <strong>target</strong>, the place everyone is trying to get to or to guard, matters to all of them all the time. It sits in the graph as a full member, next to the agents, and gets heard in every round.</li>
+</ul>
+<p>What does a landmark have to say? A curb is long, and most of it has nothing to do with you. So only its <strong>nearest point</strong> speaks. It says how far away it is and in which direction, how soon you could be there, and how fast you’re heading for it. That works equally well for a spot like a doorway, a line like the curb and an area like a pond. Areas get one extra touch: step inside, and the distance turns negative. Mathematicians call that a <strong>signed distance</strong>. One foot in the water and one foot out of it are the difference between minus and plus, which is worth knowing.</p>
+
+<figure id="fig-floor">
+  <div class="fig" data-fig="floor" style="min-height:520px"></div>
+  <figcaption><b>Figure 14. What a floor tells you.</b> Every landmark speaks through its nearest point, the small dot at the end of its line. Drag the agent: the dots slide along the curb and around the pond, and a distance turns negative when you step inside an area. Point at a landmark or its row to read more of its message. The walls are an area too, one that you’re always inside.</figcaption>
+</figure>
+
+<p>Notice that no landmark tells an agent their coordinates. The nearest point of the curb is the same point whichever way you face, and its direction turns with you, like everything else you keep track of. Brains seem to do something similar. Rats have cells that fire when a wall is at a certain distance and in a certain direction <em>from the animal itself</em> (<a href="#ref-alexander">Alexander et al., 2020</a>). And self-driving cars are often taught the road this way, with lanes and traffic lights in the same graph as the cars (<a href="#ref-gao">Gao et al., 2020</a>).</p>
+<p>The floor goes first. Before anyone hears from anyone else, each agent takes a weighted sum of what the landmarks said, just as they’ll do with each other a moment later. So when the rounds begin, a message from someone in the doorway comes from someone who already knows they’re in the doorway. The weights depend on who’s listening, too, so two agents on the same spot are free to care about different parts of the floor.</p>
+
+<details class="box" id="box-landmarks">
+  <summary><span class="kind">Formal definition</span><span class="title">Landmark nodes: nearest points and signed distances</span></summary>
+  <div class="body">
+    <p>In plain words: shrink every landmark to its closest point, and keep a minus sign for being inside.</p>
+    <p>Continuous curves on the floor are represented by a closest-point projection. For a landmark <span class="m">\mathcal{C}</span> and an agent at <span class="m">\tilde x_i</span>,</p>
+    <div class="M">c_i = \arg\min_{y \in \mathcal{C}} \lVert \tilde x_i - y\rVert, \qquad d_{i\mathcal{C}} = \pm\,\lVert \tilde x_i - c_i\rVert</div>
+    <p>with the minus sign when the agent is inside the area that <span class="m">\mathcal{C}</span> encloses. A spot is its own closest point. Turn or slide the floor and the agents together and <span class="m">c_i</span> moves along, so nothing below changes. The distance changes continuously, but the closest point can jump: in the middle of a pond, one step decides which shore is nearer.</p>
+    <p>The distances to the boundary also build <span class="m">\alpha</span>, the symmetric part of the ruler. Other landmarks don’t enter it.</p>
+    <p><strong>The step before the first round.</strong> Each landmark <span class="m">o</span> has a vector <span class="m">e_o</span> for its kind, so that two doorways are alike, and the agent collects</p>
+    <div class="M">h_i \leftarrow h_i + \sigma\Big(\sum_{o} a_{io}\,\phi(e_o, g_{io})\Big), \qquad a_{io} = \operatorname*{softmax}_{o}\; s(h_i, e_o, g_{io})</div>
+    <p>where <span class="m">g_{io}</span> holds the signed distance, the arrival time at <span class="m">c_i</span>, the agent’s speed toward it under their own ruler, and its direction, as an angle from the direction of the target. <span class="m">\phi</span> and <span class="m">s</span> are small networks, and <span class="m">\sigma</span> is a normalization and a smooth bend. Only the agent’s own state goes in, so nothing passes between agents yet.</p>
+    <p class="refs"><a href="#ref-gao">Gao et al. (2020)</a> put road maps into a graph in a related way, with every lane marking cut into short vectors.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="silence">An Edge You Leave Out</h3></summary>
+<div class="inside">
+
+<p>A graph also lets you say who <em>doesn’t</em> hear whom, and the rule holds however many rounds you run. Tick the box in <a href="#fig-graph">Figure 13</a> to cut the edges from orange to blue, then listen from a blue agent’s side. Nothing that orange knows or does can reach blue anymore, not even by way of a third party.</p>
+<p>That’s useful when two sides are at odds. If news of orange can get to blue by every route at once, you’ll never be able to say who moved whom. Cut the edges, and you can let the news back in through a single door, and watch that door.</p>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="align">Align, Then Compare</h2></summary>
+<div class="inside">
+
+<p>There’s a catch. The messages in the last section contain arrows, and every agent writes arrows in their own axes. A network that adds them up as they come is adding apples to oranges.</p>
+
+<p>We want more than tidiness here. An agent’s axes usually come from their motion: <em>ahead</em> is the way they’re going. So when someone turns, their velocity changes, and the scene has changed with it. The network had better notice. But in their own axes nothing seems to have happened. They’re still going straight ahead, as always. The turn only shows once their axes are lined up with somebody else’s.</p>
+
+<p>What shouldn’t matter is which axes we picked to write things down in. Take the same moment, with everyone moving just as before, and write it down with a different north, or with somebody’s <em>ahead</em> pointing at the target instead of along their path. The numbers change, but the scene the network sees shouldn’t. There are two ways to get there. You can show it every scene from a thousand angles and hope it catches on. Or you can build the network so that it can’t do anything else.</p>
+
+<p>The second idea has a history, much of it from Max Welling’s group in Amsterdam. <a href="#ref-cohenwelling">Cohen and Welling (2016)</a> built networks whose layers respect a whole group of symmetries, such as rotations. <a href="#ref-cohen">Cohen et al. (2019)</a> took the next step, to surfaces on which every point may pick its own axes. <a href="#ref-satorras">Satorras et al. (2021)</a> found a light version for points in space, close in spirit to what we need here. <a href="#ref-bronstein">Bronstein et al. (2021)</a> tell the whole story as one of geometry.</p>
+
+<p>A recent framework from Sakana AI and several universities, called HilbNets (<a href="#ref-tandon">Tandon et al., 2026</a>), recovers networks like these as special cases of a single construction. Its summary is the best I’ve seen: <strong>align, then compare</strong>. Every point has a private space in which its data lives. Data from two points can’t be compared until one has been carried over into the other’s space.</p>
+
+<p>That’s our situation exactly. Each agent’s list lives in that agent’s own space: their spot, their axes. Before two lists can be combined, they have to be aligned. The rest of this section is about how.</p>
+
+<details class="box" id="box-align">
+  <summary><span class="kind">Formal definition</span><span class="title">Fibres, bundles, and where our agents fit</span></summary>
+  <div class="body">
+    <p>In plain words: give every point its own private space for data, plus a rule for moving data between them.</p>
+    <p>A <strong>bundle</strong> <span class="m">\pi : \mathcal{E} \to M</span> attaches to every point <span class="m">x</span> of a space <span class="m">M</span> a space of its own, the <strong>fibre</strong> <span class="m">\mathcal{E}_x</span>. A signal picks one element <span class="m">s(x) \in \mathcal{E}_x</span> at each point. Since <span class="m">\mathcal{E}_x</span> and <span class="m">\mathcal{E}_y</span> are different spaces, the difference <span class="m">s(x) - s(y)</span> has no meaning. A <strong>connection</strong> supplies what’s missing: parallel transport <span class="m">P_{xy} : \mathcal{E}_y \to \mathcal{E}_x</span> along the path between them. Then neighbors can be compared, as in the connection Laplacian</p>
+    <div class="M">(\Delta s)(x_i) = \sum_j w_{ij}\,\big(s(x_i) - P_{ij}\,s(x_j)\big)</div>
+    <p>which HilbNets use as their convolution. They allow each fibre to be a <strong>Hilbert space</strong>, possibly infinite-dimensional, so that a point can hold a whole function.</p>
+    <p><strong>Our case.</strong> The points are the agents. The fibre over agent <span class="m">i</span> is the tangent space <span class="m">T_{x_i}\Omega</span>, where arrows at <span class="m">x_i</span> live, and a gauge is a choice of axes in it. When the data is a whole path, an agent’s last few beats or next few, the fibre is a space of functions of time with values in <span class="m">T_{x_i}\Omega</span>, and transport acts on every instant alike. A network that weighs its messages with attention isn’t itself a HilbNet. But it takes the same step first: align, then compare.</p>
+    <p class="refs"><a href="#ref-tandon">Tandon et al. (2026)</a>; <a href="#ref-bronstein">Bronstein et al. (2021)</a>.</p>
+  </div>
+</details>
+
+<details class="fold">
+<summary><h3 id="gauge">The World from Where You Stand</h3></summary>
+<div class="inside">
+
+<p>To see what has to be aligned, come down from the ceiling. So far we’ve been looking at the floor from above. Now stand on it. You’re standing still, and five people are out there with you, each going their own way. Turn around on the spot and have a look.</p>
+
+<figure id="fig-look">
+  <div class="fig" data-fig="look" style="min-height:760px"></div>
+  <figcaption><b>Figure 15. Turn on the spot, and everything moves.</b> Drag the view, or press Look around, to turn. The arrows on the floor show where each person will be in one second. <b>Below left:</b> what you know, drawn around you. <b>Below right:</b> the same moment on a fixed map. The table lists what you could say about each person. Two columns change with every turn, and three never do. Then paint the floor any way you like, and see what happens to the numbers.</figcaption>
+</figure>
+
+<p>As you turn, the whole scene swings. Someone who was ahead of you slides off to one side. Someone who was crossing to your left is suddenly coming straight at you. Yet nobody out there did anything. They kept their places and their headings the whole time. And since you were standing still, your own motion didn’t change either. Only your axes turned, and your description of everyone turned with them.</p>
+
+<p>That’s how every one of us holds the world in our head. It isn’t a map. It’s a running list of where everyone is and how they’re moving, <strong>relative to me, facing this way</strong>. Psychologists call a description like that <strong>egocentric</strong>. The view from the ceiling, with one set of axes shared by everyone, they call <strong>allocentric</strong>. Someone in the crowd only ever has the first kind.</p>
+
+<p>But look at the last three columns. How far away someone is, how fast they’re going, whether they’re closing in on you: those don’t care how your axes are turned. Anyone standing where you stand would agree on them. Your list is egocentric, and the situation it describes isn’t.</p>
+
+<p>It’s different once you’re moving. Now the way you face is the way you’re going, and turning means changing your velocity. Your axes swing as before, but how fast you and the others are closing in on each other changes too. That’s no longer a new description of the same situation. It’s a new situation.</p>
+
+<p>Notice what that scene didn’t need: a place. Paint the floor as a plaza, a crossing or a garden, and not one number in the table changes. Keeping track of where things are and how they’re moving relative to you is older than any of those. You do it every time you cross a street.</p>
+
+<p>That makes it the right level to build at, if we want one description for every kind of crowd. Whatever a place adds joins the same list. A wall is one more thing with a distance and a direction: four steps off, to my left. So is a doorway, and so is the spot you’re trying to get to.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="whose-left">Whose Left Is It?</h3></summary>
+<div class="inside">
+
+<p>Start with the simplest failure. Someone shouts, “They’re going left!” Whose left? If you’re facing the shouter, it’s your right. The shout was perfectly true, in someone else’s space.</p>
+
+<p>The axes somebody happens to be using are called a <strong>gauge</strong>. The word comes from measuring: a gauge is a standard you measure against. Hermann Weyl brought it into physics a century ago (<a href="#ref-weyl">Weyl, 1929</a>), along with the thought that the standard can be chosen separately at every point. For an agent on a floor, a natural choice is to let <em>ahead</em> be the way they’re moving, or toward the target if they’re standing still, and <em>left</em> be left of that. Any other choice would do. Turn somebody’s axes without touching their motion, rewrite their numbers to match, and nothing on the floor has changed. That freedom is <strong>gauge symmetry</strong>, and it’s what you were exercising when you stood still and looked around.</p>
+
+<figure id="fig-compass">
+  <div class="fig" data-fig="compass" style="min-height:480px"></div>
+  <figcaption><b>Figure 16. One arrow, two descriptions.</b> Two people stand and watch the same walker. A describes where the walker is going using A’s own axes, and B hears the numbers. If B takes them at face value, B pictures the dashed arrow. Tick the box and B first rotates the message from A’s axes to B’s. Turn either of them: the numbers change and the walker doesn’t.</figcaption>
+</figure>
+
+<details class="box" id="box-gauge">
+  <summary><span class="kind">Formal definition</span><span class="title">Gauges and gauge transformations</span></summary>
+  <div class="body">
+    <p>In plain words: a gauge is a choice of axes at every point, and a gauge transformation is changing your mind about it.</p>
+    <p>Each agent <span class="m">i</span> stands at their own point <span class="m">x_i</span> and carries an orthonormal frame</p>
+    <div class="M">R_i = [\hat e_{i,1},\, \hat e_{i,2}] \in SO(2)</div>
+    <p>with the first axis along their velocity, sliding smoothly to the direction of the target as they come to rest. A vector <span class="m">v</span> at <span class="m">x_i</span> has components <span class="m">R_i^\top v</span> in that frame. Replace <span class="m">R_i</span> by <span class="m">R_i S_i</span>, with any rotation <span class="m">S_i</span> chosen separately for each agent, and the components become <span class="m">S_i^\top R_i^\top v</span>, while <span class="m">v</span> itself stays put.</p>
+    <p>An agent who really turns is another matter. Their velocity goes from <span class="m">v_i</span> to <span class="m">S v_i</span> and, since the first axis follows it, <span class="m">R_i</span> goes to <span class="m">S R_i</span>. Their own components <span class="m">R_i^\top v_i = (\lVert v_i\rVert, 0)</span> don’t change at all. The turn shows up only between agents, in the rotation <span class="m">R_k^\top R_i</span> from their axes to a listener’s.</p>
+    <p>A quantity is <strong>gauge invariant</strong> if it doesn’t change at all, like a length or an angle between two vectors at the same point, and <strong>gauge equivariant</strong> if its components change by exactly <span class="m">S_i^\top</span>. Turning the whole room is the special case in which everyone’s axes turn together. Gauge symmetry asks for more: everyone may turn by a different amount.</p>
+    <p class="refs"><a href="#ref-weyl">Weyl (1929)</a>; <a href="#ref-cohen">Cohen et al. (2019)</a>.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="carrying">Carrying an Arrow from Here to There</h3></summary>
+<div class="inside">
+
+<p>Translation has a second half. A and B aren’t only facing different ways, they’re standing in different places. To compare my arrow with yours, one of us has to carry theirs across the floor without turning it on the way. Geometers call that <strong>parallel transport</strong>, and on a curved surface it goes wrong in an interesting way. The answer depends on the route.</p>
+
+<figure id="fig-carry">
+  <div class="fig" data-fig="carry" style="min-height:480px"></div>
+  <figcaption><b>Figure 17. Two routes, one arrow.</b> <b>Left:</b> an arrow pointing north is carried from the equator to the pole, straight up (orange) and by way of a detour along the equator (blue). Neither is ever turned, yet they arrive pointing different ways, by exactly the angle between the routes. <b>Right:</b> on a floor with walls, both routes give the same arrow. Carrying it only stretches or shrinks it a little near the walls. <em>The walls are twelve times as strong here as in the other figures, so that you can see their effect. The grid lines are equal steps apart by the floor’s own ruler.</em></figcaption>
+</figure>
+
+<p>This is the payoff from <a href="#fig-curvature">the two walkers</a>. The floor’s ruler stretches near the walls, but the space underneath is flat, so there’s only one answer to “what’s your arrow, over here?” Translating between two agents comes down to one rotation, from the sender’s axes to the listener’s, plus a small rescaling near the edges. If the floor were truly curved, every message would have to say which way it came.</p>
+
+<details class="box" id="box-transport">
+  <summary><span class="kind">Why it’s true</span><span class="title">The floor is flat, so the route doesn’t matter</span></summary>
+  <div class="body">
+    <p>In plain words: there’s a redrawing of the floor on which the ruler is ordinary, and arrows can be slid around that drawing freely.</p>
+    <p>Each wall’s term in <span class="m">\alpha</span> depends only on the distance to that wall, so with axes along the walls</p>
+    <div class="M">\alpha = a(x)\,dx^2 + b(y)\,dy^2</div>
+    <p>Define stretched coordinates <span class="m">X = \int\!\sqrt{a(x)}\,dx</span> and <span class="m">Y = \int\!\sqrt{b(y)}\,dy</span>. Then <span class="m">\alpha = dX^2 + dY^2</span>, the ruler of a flat sheet, and the curvature is zero everywhere.</p>
+    <p>On that sheet, geodesics are straight lines and transport leaves components alone. Back on the floor, an arrow carried from <span class="m">p</span> to <span class="m">q</span> becomes</p>
+    <div class="M">v^x \;\to\; v^x\sqrt{\frac{a(p)}{a(q)}}, \qquad v^y \;\to\; v^y\sqrt{\frac{b(p)}{b(q)}}</div>
+    <p>with no mention of the route. On a surface with curvature <span class="m">K</span>, carrying an arrow around a closed loop turns it by <span class="m">\iint K\,dA</span> over the area enclosed. That total is zero here. For the triangle on the globe in Figure 17 it’s the angle between the two routes.</p>
+    <p>This holds because the walls are straight and nothing inside them bends the ruler. An obstacle in the middle, like a pillar, would break it.</p>
+    <p class="refs"><a href="#ref-lee">Lee (2018)</a>, chapters 4, 7 and 9.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="untranslated">What Happens Without It</h3></summary>
+<div class="inside">
+
+<p>Figure 18 shows what happens if you ignore it. Three tiny networks look at the same five people and predict a movement for each. We then do two things. We turn the whole room, which shouldn’t matter. And we have one person turn and go another way, which should.</p>
+
+<figure id="fig-gym">
+  <div class="fig" data-fig="gym" style="min-height:560px"></div>
+  <figcaption><b>Figure 18. One turn that shouldn’t matter, and one that should.</b> The small dots show which way people are going. Black arrows are a network’s predictions. Dotted arrows are what it predicted before you touched anything. With <b>one shared map</b>, turning the room changes the predictions. With <b>own axes</b>, turning the room is harmless, but when the circled person turns, the other four don’t notice, because that person still reports going straight ahead. With <b>own axes, translated</b>, the room makes no difference and the person’s turn does. <em>The networks are tiny and untrained, with random weights. That’s the point: the second never hears about a turn, and the third can’t be fooled by the room, whatever they learn.</em></figcaption>
+</figure>
+
+<p>The first network would have to see every scene from every angle to learn that angles don’t matter. The third never has to learn it, because it aligns before it compares. This property is called <strong>gauge equivariance</strong>. On a floor it has a homely meaning: the network understands a crowd the way its members do, from inside, and it can’t tell which way the building faces.</p>
+
+<details class="box" id="box-messages">
+  <summary><span class="kind">Formal definition</span><span class="title">Message passing that respects the gauge</span></summary>
+  <div class="body">
+    <p>In plain words: numbers travel as they are, arrows get translated, and only lengths and angles are allowed into the thinking.</p>
+    <p>Every node <span class="m">i</span> keeps two kinds of state: an invariant list of numbers <span class="m">h_i</span>, started from who the agent is and where the landmarks are, and a set of arrows <span class="m">\vec v_i</span> written in the frame <span class="m">R_i</span>. An arrow crossing from <span class="m">j</span> to <span class="m">i</span> is carried along the geodesic by <span class="m">\mathcal{P}_{ji}</span> and rewritten in the listener’s axes:</p>
+    <div class="M">\Omega_{j\to i} = R_i^\top\, \mathcal{P}_{ji}\, R_j \in SO(2)</div>
+    <p>For agent <span class="m">i</span> listening to neighbors <span class="m">j</span>, one round is</p>
+    <div class="M">m_{j\to i} = \phi\Big(h_i,\, h_j,\, e_{j\to i},\, \big\langle \vec v_i,\, \Omega_{j\to i}\vec v_j\big\rangle_{g^{(i)}}\Big)</div>
+    <div class="M">h_i \leftarrow \psi\Big(h_i, \sum_j m_{j\to i}\Big), \qquad \vec v_i \leftarrow \vec v_i + \sum_j \Big( w_{j\to i}\,\Omega_{j\to i}\vec v_j + \eta_{j\to i}\,R_i^\top y_{ij}\Big)</div>
+    <p>Here <span class="m">y_{ij}</span> points along the geodesic from <span class="m">i</span> to <span class="m">j</span>, and <span class="m">w</span> and <span class="m">\eta</span> are numbers computed from the message. The edge features <span class="m">e_{j\to i}</span> are invariant as well: arrival times under the listener’s ruler, and angles from the fundamental tensor.</p>
+    <p>The arrows only ever meet through inner products, so a change of anyone’s axes cancels out. When there are two sides, each kind of pair can have its own <span class="m">\phi</span>: one for friends, another for rivals.</p>
+    <p class="refs">Related designs: <a href="#ref-satorras">Satorras et al. (2021)</a>, <a href="#ref-jing">Jing et al. (2021)</a> and, with frames that vary over a surface, <a href="#ref-dehaan">de Haan et al. (2021)</a>.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="wells">Wells, Hills and Whirlpools</h2></summary>
+<div class="inside">
+
+<p>Rulers say what a step costs. The network says what’s around you. Neither says where anyone wants to go. For that, think back to the coffee shop. It didn’t make walking any harder or easier. It made me want to be there. A place that draws you in like that is a <strong>well</strong>.</p>
+
+<p>Start with a landscape: a height <span class="m">U</span> at every spot on the floor, and a rule that says agents drift downhill. We could hand the whole thing to a neural network and let it draw whatever landscape it likes. The trouble is that nobody feels a height. What moves you is the <em>slope</em>, and two landscapes can look the same from above while one of them is covered in tiny ripples that shove people every which way. So we don’t draw landscapes freehand. We build them out of parts.</p>
+
+<figure id="fig-build">
+  <div class="fig" data-fig="build" style="min-height:640px"></div>
+  <figcaption><b>Figure 19. A landscape from parts.</b> Dark is low and gold is high. The short strokes show which way someone would drift, and how fast. Put down wells, hills, leaning wells and whirlpools, drag them around, and change their strength and width. Then let five walkers go.</figcaption>
+</figure>
+
+<p>There are only four kinds of part. A <strong>well</strong> pulls from all sides. A <strong>hill</strong> pushes. A <strong>leaning well</strong> has its bottom shifted to one side, which is how you’d draw someone in a hurry: what matters isn’t where they are, it’s a step ahead of them. And a <strong>whirlpool</strong> neither pulls nor pushes. It carries you around.</p>
+
+<details class="box" id="box-potential">
+  <summary><span class="kind">Formal definition</span><span class="title">The potentials, and the flow they drive</span></summary>
+  <div class="body">
+    <p>In plain words: a sum over everyone on the floor, each with a few numbers of their own.</p>
+    <p>With <span class="m">K_\alpha</span> the bump of the next part, the potential that an agent feels at <span class="m">\tilde x</span> is</p>
+    <div class="M">U(\tilde x) = V_{\text{base}}(\tilde x) + \sum_{j} c_j\,K_\alpha(\tilde x, \tilde x_j; \sigma_j) + \sum_{j} \big[R_j\, d_j\big]\cdot\nabla_{\tilde x_j} K_\alpha(\tilde x, \tilde x_j; \sigma_j)</div>
+    <p>and a second function carries the rotation:</p>
+    <div class="M">\Psi(\tilde x) = \sum_{j} b_j\,K_\alpha(\tilde x, \tilde x_j; \sigma_j)</div>
+    <ul>
+      <li><strong>Monopole charge <span class="m">c_j</span>.</strong> Negative makes a smooth sink, positive a smooth mountain.</li>
+      <li><strong>Dipole <span class="m">d_j</span>.</strong> Given in agent <span class="m">j</span>’s own axes and turned into the floor’s by <span class="m">R_j</span>, so it turns with the scene. It makes the well lean.</li>
+      <li><strong>Curl charge <span class="m">b_j</span>.</strong> Local circulation.</li>
+      <li><strong>Width <span class="m">\sigma_j &gt; 0</span>.</strong> How far the agent is felt.</li>
+    </ul>
+    <p><span class="m">V_{\text{base}}</span> is a landscape that’s there without anyone, such as a wide well around the target. The charges can be set by hand, measured, or given by a network as functions of what it knows about agent <span class="m">j</span>. The motion is</p>
+    <div class="M">u^a = -\,g^{ab}\,\partial_b U + J^{ab}\,\partial_b \Psi</div>
+    <p>downhill as the ruler <span class="m">g</span> measures it, plus a push along the contours of <span class="m">\Psi</span>.</p>
+  </div>
+</details>
+
+<details class="fold">
+<summary><h3 id="bump">One Bump per Agent</h3></summary>
+<div class="inside">
+
+<p>Every part is made from the same shape, a smooth bump centered on whatever does the pulling, a place or an agent:</p>
+<div class="M">K(x, x_j) = \exp\!\Big(-\frac{d(x, x_j)^2}{2\sigma_j^2}\Big)</div>
+<p>Here <span class="m">d</span> is the distance along the geodesic, measured with the floor’s own ruler, and <span class="m">\sigma_j</span> is the width. Turn the bump upside down and it’s a well. For an agent, how deep and how wide can depend on everything we know about them: who they are, what they’re doing, whether they’re holding the prize.</p>
+<p>The pull you feel has a simple form. It points along the geodesic towards another location (or agent at a location), the same arrow that your list already holds. Its strength is zero at the very center, greatest exactly one width away, and then it fades. A spring does the opposite and pulls harder the farther away you get.</p>
+
+<details class="box" id="box-pull">
+  <summary><span class="kind">Why it’s true</span><span class="title">The slope of a bump is the log map</span></summary>
+  <div class="body">
+    <p>In plain words: to know how a well pulls on you, all you need is the arrow to its center.</p>
+    <p>The gradient of a squared geodesic distance points straight away from the other end, <span class="m">\partial_b\, \tfrac12 d(x, x_j)^2 = -\alpha_{bc}(x)\,[\log_x x_j]^c</span>. So the slope of the monopole part at agent <span class="m">k</span> has a closed form:</p>
+    <div class="M">\partial_b U(\tilde x_k) = \partial_b V_{\text{base}}(\tilde x_k) + \sum_{j\ne k} \frac{c_j}{\sigma_j^2}\,K_\alpha(\tilde x_k, \tilde x_j; \sigma_j)\,\alpha_{bc}(\tilde x_k)\,\big[\log_{\tilde x_k}(\tilde x_j)\big]^c + \partial_b U_{\text{dipole}}(\tilde x_k)</div>
+    <p>With a negative charge, downhill is toward <span class="m">\tilde x_j</span>. The strength <span class="m">\tfrac{|c|\,d}{\sigma^2}\,e^{-d^2/2\sigma^2}</span> peaks at <span class="m">d = \sigma</span>, where it is <span class="m">0.61\,|c|/\sigma</span>.</p>
+    <p>In the coordinates where the floor is flat, let <span class="m">E</span> be the displacement to the center and <span class="m">D</span> the dipole. Its part of the slope is</p>
+    <div class="M">\frac{K}{\sigma^2}\Big(D - E\,\frac{D\cdot E}{\sigma^2}\Big)</div>
+    <p>This is handy if the charges are to be learned. Learning needs the slope of the landscape at every step, and a network’s slope would have to be differentiated a second time. Here the slopes are formulas.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="whirlpools">Going Around</h3></summary>
+<div class="inside">
+
+<p>Sliding downhill can’t explain everything. A landscape can bring you to its bottom, but it can’t keep you circling. And agents do go around things: people circle a street performer, and a hawk circles a field. For that there’s the second function, <span class="m">\Psi</span>, built from the same bumps. It pushes you <em>along</em> its contour lines instead of down them. In <a href="#fig-build">Figure 19</a>, put a whirlpool on top of a hill and let the walkers go.</p>
+<p>Two functions are enough. Any smooth flow on the floor that dies away at a distance splits into a downhill part and a going-around part, which is known as the <strong>Helmholtz–Hodge decomposition</strong> (<a href="#ref-bhatia">Bhatia et al., 2013</a>). Since whirlpools are so flexible, it pays to keep them on a short leash: explain movement with wells and hills when you can, and reach for a whirlpool when you have to.</p>
+
+<details class="box" id="box-hodge">
+  <summary><span class="kind">Formal definition</span><span class="title">Downhill plus around</span></summary>
+  <div class="body">
+    <p>In plain words: a flow is a landscape’s slope plus a swirl, and each part can be told from the other.</p>
+    <p>With <span class="m">J^{ab} = \epsilon^{ab}/\sqrt{\det g}</span>, the quarter turn that the ruler <span class="m">g</span> defines,</p>
+    <div class="M">u^a = -\,g^{ab}\,\partial_b U + J^{ab}\,\partial_b\Psi</div>
+    <p>The first part has no circulation, and the second neither gathers nor spreads: its divergence is zero. For fields that fade out at a distance the split is unique.</p>
+    <p class="refs"><a href="#ref-bhatia">Bhatia et al. (2013)</a>, a survey.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="together">Putting It All Together</h2></summary>
+<div class="inside">
+
+<p>We can now use all of these pieces together to predict motion. The setting is an <strong>invasion game</strong>. Two sides share a floor. One of them has the prize and wants to bring it to the target, and the other wants to stop them. We know how everyone has moved up to now. Where will they go next?</p>
+
+<p>Each part of this post takes care of one step.</p>
+<ol>
+  <li><strong><a href="#units">Units</a>.</strong> Write every length in spacings and every time in beats, so that games of different sizes and speeds can be described in the same way.</li>
+  <li><strong><a href="#reach">Rulers</a>.</strong> Give every agent a ruler, shaped by their momentum, the walls and how hard it is to turn. It says how soon they can be anywhere on the floor. Comparing everyone’s times says <a href="#control">who controls which part of it</a>.</li>
+  <li><strong><a href="#graph">Graph</a>.</strong> Connect the agents, the prize, the target and the landmarks, with arrival times on the edges. Each agent gathers what they need to know about the others, and listens most to the ones they could reach soonest.</li>
+  <li><strong><a href="#align">Alignment</a>.</strong> Turn every message into the listener’s axes before it’s used, so that the prediction depends on the game and not on how we wrote it down.</li>
+  <li><strong><a href="#wells">Landscape</a>.</strong> From what each agent has gathered, work out the wells, hills and whirlpools they feel: how strong, how wide, and which way they lean.</li>
+</ol>
+
+<p>The prediction is the motion on that landscape. Each agent <span class="m">i</span> goes downhill, as their own ruler measures it, and around wherever there’s a whirlpool:</p>
+<div class="M">u_i = \underbrace{-\,g_i^{-1}\,\nabla U_i}_{\text{downhill}} \;+\; \underbrace{J\,\nabla \Psi_i}_{\text{around}}</div>
+
+<p>The ruler and the landscape have different jobs. The ruler says what a body can do, and the rule for making it is the same for everyone. The landscape says what an agent wants, and it’s different for each of them. The two sides share one floor, but they don’t share one landscape. For the side with the prize, the target is a well and the rivals in the way are hills. For the other side, the wells are the agents they have to stop. When one side moves, the other side’s landscape moves with it, and they have to answer. Their answer then changes the landscape of the first side.</p>
+
+<p>Nobody has to tell the model how deep the wells are. It learns that from watching many games, by adjusting the landscape until the motion it predicts matches the motion that happened. And since an agent in the same spot could do more than one thing, it predicts a range of possible futures, not just one.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="dictionary">Same Words, Three Games</h2></summary>
+<div class="inside">
+
+<p>Basketball, soccer and hockey have everything this post has been about: two sides, a prize that gets thrown around, walls, landmarks and a target. All that’s left is to say which is which.</p>
+
+<p>Here is the dictionary. The theory stays in the left-hand column. Everything to the right of it is a name.</p>
+<div class="table-scroll"><table class="units"><thead><tr><th scope="col">In this post</th><th scope="col">Basketball</th><th scope="col">Soccer</th><th scope="col">Hockey</th></tr></thead><tbody>
+  <tr><th scope="row">Agents, on two sides</th><td>five on five</td><td>eleven on eleven</td><td>six on six</td></tr>
+  <tr><th scope="row">The prize</th><td>ball</td><td>ball</td><td>puck</td></tr>
+  <tr><th scope="row">The target</th><td>basket</td><td>goal</td><td>net</td></tr>
+  <tr><th scope="row">Walls</th><td>sidelines, baseline</td><td>touchlines, goal line</td><td>boards</td></tr>
+  <tr><th scope="row">A spot</th><td>elbow</td><td>penalty spot</td><td>face-off dot</td></tr>
+  <tr><th scope="row">A line</th><td>foul line</td><td>18-yard line</td><td>tops of the circles</td></tr>
+  <tr><th scope="row">An area</th><td>paint</td><td>penalty area</td><td>slot</td></tr>
+</tbody></table></div>
+
+<figure id="fig-floor-court">
+  <div class="fig" data-fig="floor" data-place="court" style="min-height:520px"></div>
+  <figcaption><b>Figure 20. Fifteen landmarks on three floors.</b> The same figure as the one with the pond. Drag the player, point at a landmark to read its message, and change the sport: the same fifteen places are filled with different paint. <em>The pairings are mine, chosen by the part each marking plays in an attack. The rink’s rounded corners are squared off, which is why two of hockey’s dots sit just outside the boards.</em></figcaption>
+</figure>
+
+<p>The three-point line is where signed distance earns its keep. A foot behind it and a foot in front of it are different shots, and here they’re the difference between plus one and minus one. Soccer also has a line that nobody painted, offside. It moves with the defense, so each player carries their own distance to it.</p>
+
+<details class="box" id="box-slots">
+  <summary><span class="kind">In full</span><span class="title">Which marking plays which part</span></summary>
+  <div class="body">
+    <div class="table-scroll"><table><thead><tr><th scope="col">Basketball</th><th scope="col">Soccer</th><th scope="col">Hockey</th></tr></thead><tbody>
+      <tr><th scope="row">Elbows</th><td>top corners of the penalty area</td><td>face-off dots</td></tr>
+      <tr><th scope="row">Nail</th><td>penalty spot</td><td>high slot</td></tr>
+      <tr><th scope="row">Blocks</th><td>top corners of the six-yard box</td><td>corners of the crease</td></tr>
+      <tr><th scope="row">Wings</th><td>wide channels, level with the 18-yard line</td><td>half-walls</td></tr>
+      <tr><th scope="row">Top of the key</th><td>top of the penalty arc</td><td>middle of the blue line</td></tr>
+      <tr><th scope="row">Corners</th><td>corner flags</td><td>corners behind the goal line</td></tr>
+      <tr><th scope="row">Three-point line</th><td>edge of the final third</td><td>blue line</td></tr>
+      <tr><th scope="row">Paint</th><td>penalty area</td><td>slot</td></tr>
+      <tr><th scope="row">Restricted area</th><td>six-yard box</td><td>crease</td></tr>
+      <tr><th scope="row">Foul line</th><td>18-yard line</td><td>tops of the circles</td></tr>
+      <tr><th scope="row">Boundary of the half</th><td>touchlines, goal line, halfway line</td><td>boards, red line</td></tr>
+    </tbody></table></div>
+  </div>
+</details>
+
+<details class="fold">
+<summary><h3 id="constants">Filling In the Constants</h3></summary>
+<div class="inside">
+
+<p>We left four letters open in <a href="#units">the section on units</a>: <span class="m">L_0</span>, <span class="m">v_{\text{max}}</span>, <span class="m">\beta_0</span> and <span class="m">R</span>. Tracking data fills them in. For the spacing we use the median distance from an attacker to the nearest defender. For speeds we take the 95th percentile, of the players and of the ball.</p>
+
+<figure id="fig-sports">
+  <div class="fig" data-fig="sports" style="min-height:480px"></div>
+  <figcaption><b>Figure 21. The same duel, three sizes.</b> Each panel shows the attacking half, with one attacker, the nearest defender and the target. Drawn in meters, the three look nothing alike. Drawn in spacings, the duel is the same everywhere, and what remains is the real difference between the sports: how far away the target is. <em>Medians from tracking data. Hockey comes from a small public sample, the Big Data Cup.</em></figcaption>
+</figure>
+
+<p>So a spacing is 7.2 feet in basketball, or 2.2 meters, and a beat is six tenths of a second. In soccer they’re 5.3 meters and nine tenths.</p>
+<p>One number in that table surprised me. I expected <span class="m">\beta_0</span> to set the sports apart, since a hockey pass looks so much quicker than a bounce pass. But skaters are quicker too. Divide the players’ top speed by the ball’s and you get nearly the same ratio in all three: 0.25 in basketball, 0.27 in soccer and 0.25 in hockey. In every one of these games the ball is roughly four times as fast as the fastest people chasing it. What separates them is <span class="m">R</span>. The basket and the net are a little over three spacings away. The goal is more than seven.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="measured-ruler">The Ruler, Measured</h3></summary>
+<div class="inside">
+
+<p>The ruler has numbers of its own: <span class="m">\gamma</span> for momentum, <span class="m">\kappa</span> for walls, <span class="m">\mu</span> for stiffness in turns. They can be measured too, from the quickest movements that players actually make. If the ruler says a spot is two seconds away, hardly anyone should get there sooner.</p>
+
+<figure id="fig-metric-court">
+  <div class="fig" data-fig="metric" data-place="court" style="min-height:480px"></div>
+  <figcaption><b>Figure 22. The rulers on a real court.</b> The same figure as Figure 8, now in feet or meters and in seconds. “Fitted” marks the values we measured from tracking data. The first four rulers share one clock, so only their shapes differ; it was fitted on movements of up to three seconds, and longer runs come out too slow. Turning has a clock of its own. <em>Top speed means the 95th percentile of tracked speed: 12.1 ft/s for half-court basketball, 5.8 m/s for soccer.</em></figcaption>
+</figure>
+
+<p>In theory a ruler’s length is a time in beats, and there’s nothing more to fit. Real players turn out to be slower than that. With momentum and sidelines alone, every time has to be stretched by a factor we call the clock: 1.47 in basketball and 1.71 in soccer. Charge for turning as well, and the factor all but disappears, to 1.10 and 1.00. It had mostly been standing in for turns.</p>
+<p>That makes turning the most faithful of the five rulers. Against the quickest real movements, it cuts the error by about 40% in basketball and 70% in soccer. (Those are the same games it was fitted on, so expect a little less on new ones.) The cheaper version from the <a href="#box-turning">box on turning</a> keeps little of that:</p>
+<div class="table-scroll"><table class="units"><thead><tr><th scope="col">How far each misses real movement times</th><th scope="col">No turning</th><th scope="col">Cheaper version</th><th scope="col">Figure 22</th></tr></thead><tbody><tr><th scope="row">Basketball</th><td>0.068</td><td>0.066</td><td>0.041</td></tr><tr><th scope="row">Soccer</th><td>0.052</td><td>0.045</td><td>0.015</td></tr></tbody></table></div>
+<p>Zero would be perfect. The score is how far the 95th percentile of the ruler’s time over the real time is from 1, averaged over kinds of movement, on 120,000 movements per sport.</p>
+<p>Skaters have a trick that none of these rulers knows about. They can stop hard by swinging their blades across the direction they’re traveling.</p>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="court">Onto the Court</h2></summary>
+<div class="inside">
+
+<p>There’s one place where people talk about gravity out loud, all the time, and they don’t mean physics: a basketball broadcast. Steph Curry has a lot of it. If you watch basketball you know roughly what that means. He jogs to a corner without the ball, and defenders lean toward him anyway.</p>
+
+<p>Statisticians got close to an answer without using the word. In 2015, Alexander Franks, Andrew Miller, Luke Bornn and Kirk Goldsberry described a defender as anchored by three things: their man, the ball and the basket (<a href="#ref-franks">Franks et al., 2015</a>). On average the defender stands at a weighted blend of the three, and tracking data gives the weights: about 62% man, 11% ball and 27% basket. Nobody records who is guarding whom, so they treated that as a hidden state that can switch during the possession, in what’s called a hidden Markov model. Read the weights as pulls, and you’re looking at something like gravity: three bodies tugging on a fourth.</p>
+
+<p>Two years later Justin Jacobs, who writes as squared2020, made the gravity explicit in an interesting way (<a href="#ref-jacobs">Jacobs, 2017</a>). He gave the same three anchors mass and placed the defender at their center of mass. A player like Curry is heavier than most, so the defender has to stand closer. Estimate the masses and you’ve measured the gravity. The league now has an official number too: the <a href="#ref-nba">NBA’s Gravity stat</a> estimates how much more attention a player draws than the spacing on the floor would predict.</p>
+
+<details class="box" id="box-anchors">
+  <summary><span class="kind">In symbols</span><span class="title">Three anchors, read as forces</span></summary>
+  <div class="body">
+    <p>In plain words: a weighted average is where three springs would leave you.</p>
+    <p>Franks and colleagues write the average position of a defender guarding attacker <span class="m">k</span> at time <span class="m">t</span> as</p>
+    <div class="M">\mu_{tk} = \gamma_o\,O_{tk} + \gamma_b\,B_t + \gamma_h\,H, \qquad \gamma_o + \gamma_b + \gamma_h = 1</div>
+    <p>with <span class="m">O_{tk}</span> the attacker, <span class="m">B_t</span> the ball and <span class="m">H</span> the hoop. The defender’s actual position is normally distributed around it, and the attacker they guard is the hidden state of a Markov chain. The fit gives <span class="m">(\gamma_o, \gamma_b, \gamma_h) = (0.62, 0.11, 0.27)</span>.</p>
+    <p>The same point is the bottom of an energy well:</p>
+    <div class="M">\mu_{tk} = \arg\min_x\; \tfrac{1}{2}\Big(\gamma_o\lVert x - O_{tk}\rVert^2 + \gamma_b\lVert x - B_t\rVert^2 + \gamma_h\lVert x - H\rVert^2\Big)</div>
+    <p>Each term is the energy of a spring with stiffness <span class="m">\gamma</span>, pulling with force <span class="m">\gamma_o\,(O_{tk} - x)</span> and so on. Jacobs’s center of mass is the same formula with masses in place of weights. So the force is really there, but it’s the force of a spring: it gets <em>stronger</em> with distance. The pull we mean when we say gravity should do the opposite, and fade. The <a href="#bump">wells</a> in this post do.</p>
+    <p class="refs"><a href="#ref-franks">Franks et al. (2015)</a>, section 2; <a href="#ref-jacobs">Jacobs (2017)</a>.</p>
+  </div>
+</details>
+
+<details class="fold">
+<summary><h3 id="pitch-control">Who Owns the Floor</h3></summary>
+<div class="inside">
+
+<p>Make orange the offense and blue the defense, and the map from <a href="#ten-to-one">the section on control</a> becomes a map of a basketball possession. It says which team would get to each spot on the court first, and how sure that is. The idea is better known from soccer, where analysts call it <strong>pitch control</strong> (<a href="#ref-spearman17">Spearman et al., 2017</a>; <a href="#ref-spearman18">Spearman, 2018</a>; <a href="#ref-fernandez">Fernández and Bornn, 2018</a>). Its cold limit, where the first to arrive takes everything, is older still. <a href="#ref-taki">Taki and Hasegawa (2000)</a> called those territories dominant regions.</p>
+
+<figure id="fig-control-court">
+  <div class="fig" data-fig="control" data-place="court" style="min-height:520px"></div>
+  <figcaption><b>Figure 23. Who controls a basketball court.</b> A half court with five attackers and five defenders, and the basket at the top. The player with the ball is driving from the right. Orange is floor the offense would reach first, and blue is the defense’s. Drag anyone. Change the ruler and watch the frontier move while the players stay put. <em>An invented moment.</em></figcaption>
+</figure>
+
+<p>The sport’s own vocabulary fits. Open space is where <span class="m">\Phi</span> is orange. A good cut bends the frontier. Two defenders who are equally late count as one who gets there a fifth of a second sooner, and a coach has a word for that extra weight: help.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h3 id="a-drive">A Drive</h3></summary>
+<div class="inside">
+
+<p>A guard beats their defender off the dribble. Before anyone has shouted, the other defenders are already leaning toward the rim. Nobody assigned them to this. Ask later and they’ll say they <em>had</em> to go.</p>
+
+<p>This is the coffee shop again, except that now it moves, and it has the ball. In Figure 24 the floor is a stretched sheet and the driver is a weight rolling across it. The closer and faster they get to the rim, the deeper the dent. The defenders are blocks resting on the same sheet.</p>
+
+<figure id="fig-well">
+  <div class="fig" data-fig="well" style="min-height:420px"></div>
+  <figcaption><b>Figure 24. Defenders falling into a well.</b> The floor is drawn as a sheet. Each attacker dents it a little, and the driver’s dent deepens as they speed toward the rim. The blue defenders follow one rule: slide downhill. Untick the box to keep the driver’s dent shallow, and help never comes. Drag to turn the view. <em>Illustration: the drive is scripted and the depths are set by hand, not learned from data. A small push that keeps defenders apart isn’t drawn.</em></figcaption>
+</figure>
+
+<p>The three anchors of Franks and colleagues are still here. Each attacker’s well sits a little toward the basket, which is where they found that defenders like to stand, and the well on the ball is the one that deepens. But nothing in the figure tells the defenders to help. They slide. The one in the far corner stays home, because the well doesn’t reach that far. And when the ball is kicked out, the well shrinks, a new one opens in the corner, and someone has to get back.</p>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="gravity">Measuring a Player’s Gravity</h2></summary>
+<div class="inside">
+
+<p>So here is what the broadcaster could mean. A player’s <strong>gravity</strong> is the well they dig in everyone else’s map: how deep it is, how wide, and what makes it deeper.</p>
+
+<p>The word comes from physics. In Einstein’s account, a heavy object deforms spacetime, and everything else follows the straightest path it can through the result. For slow things in weak gravity, the part of that deformation that matters comes down to a single function, the gravitational potential. On a court, the floor and its ruler are what spacetime looks like before anyone else is on it. Every player then deforms it for all the others, and their potential says by how much, spot by spot.</p>
+
+<p>So to measure a player’s gravity, we get their potential out of the model. The landscape is a sum, which makes that easy. What player <span class="m">k</span> feels at a spot <span class="m">x</span> is</p>
+<div class="M">U_k(x) = V_k(x) + \sum_{i \neq k} U_{i\to k}(x)</div>
+<p>where <span class="m">V_k</span> holds everything that doesn’t come from another player, such as the well around the basket, and <span class="m">U_{i\to k}</span> is the part that player <span class="m">i</span> puts into player <span class="m">k</span>’s landscape. Keep only the parts that come from player <span class="m">i</span>, average them over the other team, and call the result <span class="m">\bar U_i</span>. Adding it up over the whole floor gives one number for how much player <span class="m">i</span> deforms spacetime:</p>
+<div class="M">G_i = -\int \bar U_i(x)\, dA</div>
+<p>It’s positive for a player who pulls, like a scorer who draws defenders in, and negative for one who pushes, like a shot-blocker who keeps drivers away from the rim.</p>
+
+<p>Take the drive in <a href="#fig-well">Figure 24</a>. Here is the same play from above, with one player’s well taken out of the sheet.</p>
+
+<figure id="fig-gravity">
+  <div class="fig" data-fig="gravity" style="min-height:900px"></div>
+  <figcaption><b>Figure 25. One player’s gravity during a drive.</b> The play of Figure 24, seen from above. Dark is low. Switch between everyone’s wells and one player’s, and move through the play. The lines show gravity next to that of a teammate standing at the arc, whose well has a depth of 1. <em>Illustration: these are the hand-set wells of Figure 24, not measured ones.</em></figcaption>
+</figure>
+
+<p>The driver starts with 1.7 times the gravity of a teammate at the arc. Three seconds later, close to the rim, it’s 4.7 times. The defender guarding the corner shooter began four and a half feet from them, and has been pulled almost 15 feet away by the time the ball gets there. Then the two trade places. The driver falls back to 1.6, the shooter in the corner goes from 0.9 to 1.5, and the defender has to run back out.</p>
+
+<p>That’s the gravity of a moment. Anyone driving to the rim with the ball would have some of it. To find out what belongs to the player, run the model twice: once on the moment as it was, and once with a typical player in their place. The difference is what this particular player adds:</p>
+<div class="M">\Delta \bar U_i(x) = \bar U_i(x \mid z_i) - \bar U_i(x \mid \bar z)</div>
+<p>Here <span class="m">z_i</span> is the list of numbers that tells the model who player <span class="m">i</span> is, and <span class="m">\bar z</span> is the average of everyone’s. Put Curry in the corner of that same play, and then a typical shooter. If his defender helps less on the drive when it’s Curry, that difference is his gravity at work. His claim to fame would be a deep well that he carries around even when he’s standing still.</p>
+
+<p>Two choices we made earlier let us compare one player’s gravity with another’s. Every bump fades to nothing far away, so all depths are measured from the same zero. And the ruler is measured first, and is the same for everyone. From footprints alone, a deeper well on costlier ground looks just like a shallow well on cheap ground. Without that choice, a difference between two players could hide in the ruler.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="next">What Comes Next</h2></summary>
+<div class="inside">
+
+<p>Everything here is theory with a few constants measured. The wells in Figure 24 are drawn by hand. How deep are the real ones, who has them, and do defenders really slide into them? Answering that means training the model from <a href="#together">Putting It All Together</a> on tracking data. That’s the subject of a second post.</p>
+
+</div>
+</details>
+
+<details class="fold references">
+<summary><h2 id="references">References</h2></summary>
+<div class="inside">
+  <ul>
+    <li id="ref-alexander">Alexander, A. S., Carstensen, L. C., Hinman, J. R., Raudies, F., Chapman, G. W. and Hasselmo, M. E. (2020). Egocentric boundary vector tuning of the retrosplenial cortex. <em>Science Advances</em> 6(8), eaaz2322. <a href="https://doi.org/10.1126/sciadv.aaz2322">doi:10.1126/sciadv.aaz2322</a></li>
+    <li id="ref-arnold">Arnold, V. I. (1989). <em>Mathematical Methods of Classical Mechanics</em>, second edition. Graduate Texts in Mathematics 60, Springer. <a href="https://doi.org/10.1007/978-1-4757-2063-1">doi:10.1007/978-1-4757-2063-1</a></li>
+    <li id="ref-bcs">Bao, D., Chern, S.-S. and Shen, Z. (2000). <em>An Introduction to Riemann-Finsler Geometry</em>. Graduate Texts in Mathematics 200, Springer. <a href="https://doi.org/10.1007/978-1-4612-1268-3">doi:10.1007/978-1-4612-1268-3</a></li>
+    <li id="ref-brs">Bao, D., Robles, C. and Shen, Z. (2004). Zermelo navigation on Riemannian manifolds. <em>Journal of Differential Geometry</em> 66(3), 377–435. <a href="https://doi.org/10.4310/jdg/1098137838">doi:10.4310/jdg/1098137838</a></li>
+    <li id="ref-battaglia">Battaglia, P. W. et al. (2018). Relational inductive biases, deep learning, and graph networks. <a href="https://arxiv.org/abs/1806.01261">arXiv:1806.01261</a></li>
+    <li id="ref-bhatia">Bhatia, H., Norgard, G., Pascucci, V. and Bremer, P.-T. (2013). The Helmholtz-Hodge decomposition: A survey. <em>IEEE Transactions on Visualization and Computer Graphics</em> 19(8), 1386–1404. <a href="https://doi.org/10.1109/TVCG.2012.316">doi:10.1109/TVCG.2012.316</a></li>
+    <li id="ref-bongiorno">Bongiorno, C., Zhou, Y., Kryven, M., Theurel, D., Rizzo, A., Santi, P., Tenenbaum, J. and Ratti, C. (2021). Vector-based pedestrian navigation in cities. <em>Nature Computational Science</em> 1(10), 678–685. <a href="https://doi.org/10.1038/s43588-021-00130-y">doi:10.1038/s43588-021-00130-y</a></li>
+    <li id="ref-bronstein">Bronstein, M. M., Bruna, J., Cohen, T. and Veličković, P. (2021). Geometric deep learning: Grids, groups, graphs, geodesics, and gauges. <a href="https://arxiv.org/abs/2104.13478">arXiv:2104.13478</a></li>
+    <li id="ref-buckingham">Buckingham, E. (1914). On physically similar systems; illustrations of the use of dimensional equations. <em>Physical Review</em> 4(4), 345–376. <a href="https://doi.org/10.1103/PhysRev.4.345">doi:10.1103/PhysRev.4.345</a></li>
+    <li id="ref-cohenwelling">Cohen, T. S. and Welling, M. (2016). Group equivariant convolutional networks. <em>International Conference on Machine Learning</em>. <a href="https://arxiv.org/abs/1602.07576">arXiv:1602.07576</a></li>
+    <li id="ref-cohen">Cohen, T. S., Weiler, M., Kicanaoglu, B. and Welling, M. (2019). Gauge equivariant convolutional networks and the icosahedral CNN. <em>International Conference on Machine Learning</em>. <a href="https://arxiv.org/abs/1902.04615">arXiv:1902.04615</a></li>
+    <li id="ref-dachner">Dachner, G. C., Wirth, T. D., Richmond, E. and Warren, W. H. (2022). The visual coupling between neighbours explains local interactions underlying human ‘flocking’. <em>Proceedings of the Royal Society B</em> 289, 20212089. <a href="https://doi.org/10.1098/rspb.2021.2089">doi:10.1098/rspb.2021.2089</a></li>
+    <li id="ref-dehaan">de Haan, P., Weiler, M., Cohen, T. and Welling, M. (2021). Gauge equivariant mesh CNNs: Anisotropic convolutions on geometric graphs. <em>International Conference on Learning Representations</em>. <a href="https://arxiv.org/abs/2003.05425">arXiv:2003.05425</a></li>
+    <li id="ref-dubins">Dubins, L. E. (1957). On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents. <em>American Journal of Mathematics</em> 79(3), 497–516. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></li>
+    <li id="ref-fernandez">Fernández, J. and Bornn, L. (2018). Wide open spaces: A statistical technique for measuring space creation in professional soccer. <em>MIT Sloan Sports Analytics Conference</em>.</li>
+    <li id="ref-franks">Franks, A., Miller, A., Bornn, L. and Goldsberry, K. (2015). Characterizing the spatial structure of defensive skill in professional basketball. <em>The Annals of Applied Statistics</em> 9(1), 94–121. <a href="https://doi.org/10.1214/14-AOAS799">doi:10.1214/14-AOAS799</a></li>
+    <li id="ref-gao">Gao, J., Sun, C., Zhao, H., Shen, Y., Anguelov, D., Li, C. and Schmid, C. (2020). VectorNet: Encoding HD maps and agent dynamics from vectorized representation. <em>Conference on Computer Vision and Pattern Recognition</em>. <a href="https://arxiv.org/abs/2005.04259">arXiv:2005.04259</a></li>
+    <li id="ref-gilmer">Gilmer, J., Schoenholz, S. S., Riley, P. F., Vinyals, O. and Dahl, G. E. (2017). Neural message passing for quantum chemistry. <em>International Conference on Machine Learning</em>. <a href="https://arxiv.org/abs/1704.01212">arXiv:1704.01212</a></li>
+    <li id="ref-helbing">Helbing, D., Keltsch, J. and Molnár, P. (1997). Modelling the evolution of human trail systems. <em>Nature</em> 388, 47–50. <a href="https://doi.org/10.1038/40353">doi:10.1038/40353</a></li>
+    <li id="ref-isaacs">Isaacs, R. (1965). <em>Differential Games: A Mathematical Theory with Applications to Warfare and Pursuit, Control and Optimization</em>. Wiley.</li>
+    <li id="ref-jacobs">Jacobs, J. (2017). Gravity: Introduction to bodies. <em>Squared Statistics: Understanding Basketball Analytics</em>, 21 December. <a href="https://squared2020.com/2017/12/21/gravity-introduction-to-bodies/">squared2020.com</a></li>
+    <li id="ref-jing">Jing, B., Eismann, S., Suriana, P., Townshend, R. J. L. and Dror, R. (2021). Learning from protein structure with geometric vector perceptrons. <em>International Conference on Learning Representations</em>. <a href="https://arxiv.org/abs/2009.01411">arXiv:2009.01411</a></li>
+    <li id="ref-karamouzas">Karamouzas, I., Skinner, B. and Guy, S. J. (2014). Universal power law governing pedestrian interactions. <em>Physical Review Letters</em> 113, 238701. <a href="https://doi.org/10.1103/PhysRevLett.113.238701">doi:10.1103/PhysRevLett.113.238701</a></li>
+    <li id="ref-kipf">Kipf, T., Fetaya, E., Wang, K.-C., Welling, M. and Zemel, R. (2018). Neural relational inference for interacting systems. <em>International Conference on Machine Learning</em>. <a href="https://arxiv.org/abs/1802.04687">arXiv:1802.04687</a></li>
+    <li id="ref-leesmooth">Lee, J. M. (2013). <em>Introduction to Smooth Manifolds</em>, second edition. Graduate Texts in Mathematics 218, Springer. <a href="https://doi.org/10.1007/978-1-4419-9982-5">doi:10.1007/978-1-4419-9982-5</a></li>
+    <li id="ref-lee">Lee, J. M. (2018). <em>Introduction to Riemannian Manifolds</em>, second edition. Graduate Texts in Mathematics 176, Springer. <a href="https://doi.org/10.1007/978-3-319-91755-9">doi:10.1007/978-3-319-91755-9</a></li>
+    <li id="ref-miron">Miron, R. (1997). <em>The Geometry of Higher-Order Lagrange Spaces: Applications to Mechanics and Physics</em>. Fundamental Theories of Physics 82, Kluwer. <a href="https://doi.org/10.1007/978-94-017-3338-0">doi:10.1007/978-94-017-3338-0</a></li>
+    <li id="ref-moiseev">Moiseev, I. and Sachkov, Y. L. (2010). Maxwell strata in sub-Riemannian problem on the group of motions of a plane. <em>ESAIM: Control, Optimisation and Calculus of Variations</em> 16(2), 380–399. <a href="https://doi.org/10.1051/cocv/2009004">doi:10.1051/cocv/2009004</a></li>
+    <li id="ref-montgomery">Montgomery, R. (2002). <em>A Tour of Subriemannian Geometries, Their Geodesics and Applications</em>. Mathematical Surveys and Monographs 91, American Mathematical Society. <a href="https://doi.org/10.1090/surv/091">doi:10.1090/surv/091</a></li>
+    <li id="ref-mumford">Mumford, D. (1994). Elastica and computer vision. In <em>Algebraic Geometry and its Applications</em>, Springer, 491–506. <a href="https://doi.org/10.1007/978-1-4612-2628-4_31">doi:10.1007/978-1-4612-2628-4_31</a></li>
+    <li id="ref-nba">NBA.com (2026). Intro to Gravity. <a href="https://www.nba.com/news/intro-to-gravity-stat-nba-2025">nba.com</a></li>
+    <li id="ref-pitman">Pitman, R. L. (2011). Antarctic killer whales: top of the food chain at the bottom of the world. <em>Whalewatcher</em> 40(1), 39–45. <a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/2011/2011Pitman4.pdf">NOAA Fisheries</a></li>
+    <li id="ref-randers">Randers, G. (1941). On an asymmetrical metric in the four-space of general relativity. <em>Physical Review</em> 59(2), 195–199. <a href="https://doi.org/10.1103/PhysRev.59.195">doi:10.1103/PhysRev.59.195</a></li>
+    <li id="ref-reeds">Reeds, J. and Shepp, L. (1990). Optimal paths for a car that goes both forwards and backwards. <em>Pacific Journal of Mathematics</em> 145(2), 367–393. <a href="https://doi.org/10.2140/pjm.1990.145.367">doi:10.2140/pjm.1990.145.367</a></li>
+    <li id="ref-rio">Rio, K. W., Dachner, G. C. and Warren, W. H. (2018). Local interactions underlying collective motion in human crowds. <em>Proceedings of the Royal Society B</em> 285, 20180611. <a href="https://doi.org/10.1098/rspb.2018.0611">doi:10.1098/rspb.2018.0611</a></li>
+    <li id="ref-satorras">Satorras, V. G., Hoogeboom, E. and Welling, M. (2021). E(n) equivariant graph neural networks. <em>International Conference on Machine Learning</em>. <a href="https://arxiv.org/abs/2102.09844">arXiv:2102.09844</a></li>
+    <li id="ref-scarselli">Scarselli, F., Gori, M., Tsoi, A. C., Hagenbuchner, M. and Monfardini, G. (2009). The graph neural network model. <em>IEEE Transactions on Neural Networks</em> 20(1), 61–80. <a href="https://doi.org/10.1109/TNN.2008.2005605">doi:10.1109/TNN.2008.2005605</a></li>
+    <li id="ref-sethian">Sethian, J. A. (1996). A fast marching level set method for monotonically advancing fronts. <em>Proceedings of the National Academy of Sciences</em> 93(4), 1591–1595. <a href="https://doi.org/10.1073/pnas.93.4.1591">doi:10.1073/pnas.93.4.1591</a></li>
+    <li id="ref-spearman18">Spearman, W. (2018). Beyond expected goals. <em>MIT Sloan Sports Analytics Conference</em>.</li>
+    <li id="ref-spearman17">Spearman, W., Basye, A., Dick, G., Hotovy, R. and Pop, P. (2017). Physics-based modeling of pass probabilities in soccer. <em>MIT Sloan Sports Analytics Conference</em>.</li>
+    <li id="ref-taki">Taki, T. and Hasegawa, J. (2000). Visualization of dominant region in team games and its application to teamwork analysis. <em>Proceedings of Computer Graphics International 2000</em>, 227–235. <a href="https://doi.org/10.1109/CGI.2000.852338">doi:10.1109/CGI.2000.852338</a></li>
+    <li id="ref-tandon">Tandon, K., Gould, J., Bhatia, T., Dominici, F., Ribeiro, A. and Battiloro, C. (2026). Consistent geometric deep learning via Hilbert bundles and cellular sheaves. <em>Advances in Neural Information Processing Systems</em>. <a href="https://arxiv.org/abs/2605.06395">arXiv:2605.06395</a>, and an <a href="https://pub.sakana.ai/hilbnets/">introduction</a></li>
+    <li id="ref-velickovic">Veličković, P., Cucurull, G., Casanova, A., Romero, A., Liò, P. and Bengio, Y. (2018). Graph attention networks. <em>International Conference on Learning Representations</em>. <a href="https://arxiv.org/abs/1710.10903">arXiv:1710.10903</a></li>
+    <li id="ref-weyl">Weyl, H. (1929). Elektron und Gravitation. I. <em>Zeitschrift für Physik</em> 56, 330–352. <a href="https://doi.org/10.1007/BF01339504">doi:10.1007/BF01339504</a></li>
+    <li id="ref-zermelo">Zermelo, E. (1931). Über das Navigationsproblem bei ruhender oder veränderlicher Windverteilung. <em>Zeitschrift für Angewandte Mathematik und Mechanik</em> 11(2), 114–124. <a href="https://doi.org/10.1002/zamm.19310110205">doi:10.1002/zamm.19310110205</a></li>
+  </ul>
+</div>
+</details>
+
+</article>
+</main>
+</body>
+</html>

@@ -3,6 +3,13 @@
 # Links can be full URLs or site paths like /files/report.pdf.
 
 projects:
+  - title: "Defining Gravity in Sports through Differential Geometry: A First Principles Approach to Modeling Coordinated Human Motion"
+    when: "2026"
+    description: "Modeling sports ultimately means modeling how people move through the world. This interactive post builds an intuition of how we talk about movement, space, and time from the perspective of differential geometry and physics, and ends with an application to sports analytics."
+    links:
+      - label: "Read the post"
+        url: "/sports-first-principles/"
+
   - title: "Large Motion Model for Basketball"
     when: "2026"
     description: "A language model learns language by predicting the next word; this model learns basketball by predicting the next three seconds of movement for all ten players from tracking data. To forecast well it has to work out who guards whom, what each attacker is doing and who bends the defense, and those can be read back out of it."

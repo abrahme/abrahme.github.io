@@ -1,0 +1,62 @@
+{
+ "basketball": {
+  "unit": "ft",
+  "halfLength": 47.0,
+  "halfWidth": 25.0,
+  "target": [
+   41.75,
+   0.0
+  ],
+  "L0": 7.238,
+  "vmax": 12.089895013123359,
+  "vball": 48.326771653543304,
+  "gamma": 0.4,
+  "kappa": 0.1,
+  "eps": 0.05,
+  "clock": 1.47,
+  "turning": {
+   "curvature": {
+    "gamma": 0.15,
+    "clock": 1.1,
+    "mu": 0.05,
+    "rho": 1.25
+   },
+   "energy": {
+    "gamma": 0.3,
+    "clock": 1.28,
+    "mu": 0.05,
+    "rho": 1.0
+   }
+  }
+ },
+ "soccer": {
+  "unit": "m",
+  "halfLength": 52.5,
+  "halfWidth": 34.0,
+  "target": [
+   52.5,
+   0.0
+  ],
+  "L0": 5.347606461724137,
+  "vmax": 5.802,
+  "vball": 21.4,
+  "gamma": 0.5,
+  "kappa": 0.3,
+  "eps": 1.0,
+  "clock": 1.71,
+  "turning": {
+   "curvature": {
+    "gamma": 0.1,
+    "clock": 1.0,
+    "mu": 0.1,
+    "rho": 1.5
+   },
+   "energy": {
+    "gamma": 0.5,
+    "clock": 1.66,
+    "mu": 0.0,
+    "rho": 1.5
+   }
+  }
+ }
+}
