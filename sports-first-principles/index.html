@@ -95,16 +95,16 @@
   <figcaption><b>The shortest path to class.</b> The pavement goes around, and the students don’t. Ohio State University, Columbus. <em>Photo: dankeck, 2023, <a href="https://commons.wikimedia.org/wiki/File:Desire_path_-_52849400711.jpg">Wikimedia Commons</a>, CC0, cropped.</em></figcaption>
 </figure>
 
-<p>Planners call these <strong>desire paths</strong>, and they can be predicted. <a href="#ref-helbing">Helbing et al. (1997)</a> simulated walkers crossing a green, each weighing a short route against comfortable ground, and got networks of trails much like the real ones. It isn’t always distance or time that we save, either. GPS traces from two American cities show that walkers stray from the shortest route, and stray more the longer the trip (<a href="#ref-bongiorno">Bongiorno et al., 2021</a>). The cost is some private mix of time, effort, habit and what we’d like to pass on the way.</p>
+<p>Planners call these <strong>desire paths</strong>. <a href="#ref-helbing">Helbing et al. (1997)</a> simulated walkers crossing a green, each weighing a short route against comfortable ground, and got networks of trails much like the real ones. It isn’t always distance or time that we save, either. GPS traces from two American cities show that walkers stray from the shortest route (<a href="#ref-bongiorno">Bongiorno et al., 2021</a>). The cost is some private mix of time, effort, habit and what we’d like to pass on the way.</p>
 
-<p>Say I’m walking across town. I can only go where there are streets, so the straight line on the map was never an option. There’s a hill in the park, and I subconsciously go around it. Then a coffee shop catches my eye and I wander over. By the time I arrive, my path has been shaped by the streets, the slope and the smell of coffee, and it looks nothing like the line between the two ends.</p>
+<p>Say I’m walking across town. I can only go where there are streets, so the straight line on the map was never an option. There’s a hill in the park, and I subconsciously go around it. Then a coffee shop catches my eye and I wander over. By the time I arrive, my path has been shaped by the streets, the slope and the smell of coffee.</p>
 
 <figure id="fig-walk">
   <div class="fig" data-fig="walk" style="min-height:420px"></div>
   <figcaption><b>Figure 1. The world shapes the walk.</b> The orange line is the cheapest way from start to end when buildings are closed, steep ground is tiring and the coffee shop is tempting. The dotted line is the way the crow flies. Switch each influence off and the path straightens. Drag the start, the end or the coffee shop. Then hide the map and look only at where I walk. <em>An invented town. The shop’s pull is drawn by making the steps near it feel cheaper.</em></figcaption>
 </figure>
 
-<p>Now turn it around. Suppose you never saw the map and only saw where I went. One walk wouldn’t tell you much. After a hundred, the streets would show up as lines I keep to, the hill as a gap I avoid, and the coffee shop as a corner my paths keep bending toward. You’d have a decent map of the town. More than that, you’d have a map of <em>my</em> town, the one in my head, with its shortcuts and temptations. <strong>You can understand how someone sees the world from how they move through it.</strong> The lines that you’d see aren’t straight at all, but in my mind, they are the most direct route to my destination.</p>
+<p>Suppose you never saw the map and only saw where I went. One walk wouldn’t tell you much. After a hundred, the streets would show up as lines I keep to, the hill as a gap I avoid, and the coffee shop as a corner my paths keep bending toward. You’d have a decent map of the town. More than that, you’d have a map of <em>my</em> town, the one in my head, with its shortcuts and temptations. <strong>You can understand how someone sees the world from how they move through it.</strong> The lines that you’d see aren’t straight at all, but in my mind, they are the most direct route to my destination.</p>
 
 <p>Let’s work towards formalizing the mathematics behind this concept.</p>
 
@@ -115,11 +115,11 @@
 <summary><h2 id="curvature">Metrics, Geodesics, and Manifolds</h2></summary>
 <div class="inside">
 
-<p>First, we need a way to measure. That’s what a <strong>metric</strong> is. The word comes from the Greek for “measure”, and what we’ll be measuring is cost: give a metric a small step, at some place, and it tells you what that step costs. I’ll often call it a <strong>ruler</strong>, because it acts like one. The difference is that this ruler is allowed to change as you carry it around. In my town, a step up the hill costs more than a step along the street.</p>
+<p>First, we need a way to measure. That’s what a <strong>metric</strong> is. The word comes from the Greek for “measure”, and what we’ll be measuring is cost: give a metric a small step, at some place, and it tells you what that step costs. We can also think of it as a <strong>ruler</strong>. The difference is that this ruler is allowed to change as you carry it around.</p>
 
-<p>A metric has to be defined somewhere. The space it’s defined on, all the places where I can stand, is called a <strong>manifold</strong>. A sheet of paper is one. So is my town, and so is the surface of the Earth.</p>
+<p>A metric has to be defined somewhere. The space it’s defined on, all the places where I can stand, is called a <strong>manifold</strong>. A simple one we are all familiar with is the surface of the Earth.</p>
 
-<p>Put the two together and you can say what a shortest path is. A <strong>geodesic</strong> is the shortest path between two points on the manifold, where “shortest” means whatever the metric says it means. It’s the exact name for “the most direct route” in my mind. Change the metric, and the shortest path changes with it.</p>
+<p>Put the two together and you can say what a shortest path is. A <strong>geodesic</strong> is the shortest path between two points on the manifold, where “shortest” means whatever the metric says it means. It’s the exact name for “the most direct route”. Change the metric, and the shortest path changes with it.</p>
 
 <details class="box" id="box-metric">
   <summary><span class="kind">Formal definition</span><span class="title">What is a metric?</span></summary>
@@ -280,7 +280,7 @@
   <figcaption><b>Figure 5. The faster you go, the wider you turn.</b> Orange is the shortest way to the marked spot for someone heading up the page who can’t turn tighter than the shaded circles. Dots are the straight line. Raise the speed and the circles swell until the spot falls inside one; then the only way is to swing out the other way first. Drag the spot anywhere. <em>The car has the grip of a typical dry road, 0.8 g. For the runner, it’s the 95th percentile of sideways acceleration we measured in athletes.</em></figcaption>
 </figure>
 
-<p>People aren’t cars. When we brake or change direction, our muscles have to produce the force and our joints have to take the stress. A sharp cut at speed is possible, but it costs a lot, and it’s much easier to move in a curved path. At 12 feet per second, a quick run, a turn near the limit of what we measured in athletes has a radius of about nine feet. At half that speed, the same effort makes a turn of a little over two.</p>
+<p>People are like cars in that way. When we brake or change direction, our muscles have to produce the force and our joints have to take the stress. A sharp cut at speed is possible, but it costs a lot, and it’s much easier to move in a curved path. At 12 feet per second, a quick run, a turn near the limit of what we measured in athletes has a radius of about nine feet. At half that speed, the same effort makes a turn of a little over two.</p>
 
 <p>The Randers ruler doesn’t know any of this. It makes space ahead cheap and space behind expensive, but it still thinks the quickest way to any one spot is a straight line, as if the runner could snap onto it. Its price depends on where you are and which way you step. To get turning right, it also has to notice when this step points a different way from the last one. <strong>It has to put a price on the bend.</strong></p>
 
@@ -315,8 +315,6 @@
 </figure>
 
 <p>That’s what geometry buys. Once a system is written as a space with a ruler, everything so far applies to it: geodesics, curvature, rings of equal cost. Things that look nothing alike become comparable, because they’re described in the same terms.</p>
-
-<p>Geometry is therefore the fundamental language of the universe. It is invariant to the coordinate system.</p>
 
 <p>A crowd in a train station, gulls over a fishing boat and robots in a warehouse look like separate worlds. Underneath, each is a group of <strong>agents</strong>, things that move by their own choice. They have bodies and momentum, they share a space with edges, they pull on each other, and they’re often after the same spots. If that’s the right description, one set of equations should do for all of them, with a handful of numbers changing from one world to the next. Building those equations is the job of the rest of this post.</p>
 
@@ -547,8 +545,6 @@
 
 <p>The difference between one destination and another shows up a moment later, in how the path starts to <em>bend</em>. So the address needs a second arrow. The first is the velocity the path starts with, and the second is a third of the acceleration it starts with. Add the two and you land exactly on the spot:</p>
 <div class="M">\underbrace{x_j - x_i}_{\text{where it is}} \;=\; \underbrace{\dot\gamma(0)}_{\text{where you’re already going}} \;+\; \underbrace{\tfrac{1}{3}\,\ddot\gamma(0)}_{\text{what you have to change}}</div>
-
-<p>I like this version of the map better than the one we started with. It doesn’t tell you where things are. It tells you what it would take to get there.</p>
 
 <details class="box" id="box-steer">
   <summary><span class="kind">Formal definition</span><span class="title">The steering foliation, and the second-order log map</span></summary>
@@ -957,14 +953,14 @@
 
 <p>Rulers say what a step costs. The network says what’s around you. Neither says where anyone wants to go. For that, think back to the coffee shop. It didn’t make walking any harder or easier. It made me want to be there. A place that draws you in like that is a <strong>well</strong>.</p>
 
-<p>Start with a landscape: a height <span class="m">U</span> at every spot on the floor, and a rule that says agents drift downhill. We could hand the whole thing to a neural network and let it draw whatever landscape it likes. The trouble is that nobody feels a height. What moves you is the <em>slope</em>, and two landscapes can look the same from above while one of them is covered in tiny ripples that shove people every which way. So we don’t draw landscapes freehand. We build them out of parts.</p>
+<p>Start with a landscape: a height <span class="m">U</span> at every spot on the floor, and a rule that says agents drift downhill. We could hand the whole thing to a neural network and let it draw whatever landscape it likes. However, we do not want an arbitrary potential function. We can define several “building blocks” of a landscape, and add them together. With a weighted sum of these parts, we can construct most landscapes, while respecting underlying smoothness properties.</p>
 
 <figure id="fig-build">
   <div class="fig" data-fig="build" style="min-height:640px"></div>
   <figcaption><b>Figure 19. A landscape from parts.</b> Dark is low and gold is high. The short strokes show which way someone would drift, and how fast. Put down wells, hills, leaning wells and whirlpools, drag them around, and change their strength and width. Then let five walkers go.</figcaption>
 </figure>
 
-<p>There are only four kinds of part. A <strong>well</strong> pulls from all sides. A <strong>hill</strong> pushes. A <strong>leaning well</strong> has its bottom shifted to one side, which is how you’d draw someone in a hurry: what matters isn’t where they are, it’s a step ahead of them. And a <strong>whirlpool</strong> neither pulls nor pushes. It carries you around.</p>
+<p>There are only four kinds of parts. A <strong>well</strong> pulls from all sides. A <strong>hill</strong> pushes. A <strong>leaning well</strong> has its bottom shifted to one side, which is how you’d draw someone in a hurry: what matters isn’t where they are, it’s a step ahead of them. And a <strong>whirlpool</strong> neither pulls nor pushes. It carries you around.</p>
 
 <details class="box" id="box-potential">
   <summary><span class="kind">Formal definition</span><span class="title">The potentials, and the flow they drive</span></summary>
