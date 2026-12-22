@@ -3,6 +3,13 @@
 # Links can be full URLs or site paths like /files/report.pdf.
 
 projects:
+  - title: "Vector? Hardly know 'er: Differential Geometry in Sports, Part 2"
+    when: "2026"
+    description: "The second part of the interactive post on modeling sports with differential geometry: how to build the potential each player feels, how to train it on tracking data, and what it says about Steph Curry's gravity."
+    links:
+      - label: "Read the post"
+        url: "/sports-first-principles-part-2/"
+
   - title: "Defining Gravity in Sports through Differential Geometry: A First Principles Approach to Modeling Coordinated Human Motion"
     when: "2026"
     description: "Modeling sports ultimately means modeling how people move through the world. This interactive post builds an intuition of how we talk about movement, space, and time from the perspective of differential geometry and physics, and ends with an application to sports analytics."
