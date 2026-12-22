@@ -1,0 +1,506 @@
+{
+"gravity": {
+"off": {
+"top": [
+{
+"name": "Stephen Curry",
+"v": 11.54,
+"halves": [
+11.12,
+11.78
+],
+"se": 0.46,
+"minutes": 19,
+"games": 8,
+"measured_s": 454
+},
+{
+"name": "Anthony Edwards",
+"v": 11.15,
+"halves": [
+10.65,
+11.69
+],
+"se": 0.22,
+"minutes": 54,
+"games": 29,
+"measured_s": 941
+},
+{
+"name": "Kawhi Leonard",
+"v": 10.84,
+"halves": [
+11.02,
+10.7
+],
+"se": 0.26,
+"minutes": 52,
+"games": 30,
+"measured_s": 1068
+},
+{
+"name": "Tyrese Maxey",
+"v": 10.77,
+"halves": [
+10.61,
+10.94
+],
+"se": 0.27,
+"minutes": 95,
+"games": 40,
+"measured_s": 1690
+},
+{
+"name": "Norman Powell",
+"v": 10.76,
+"halves": [
+10.27,
+11.16
+],
+"se": 0.33,
+"minutes": 33,
+"games": 19,
+"measured_s": 823
+},
+{
+"name": "Klay Thompson",
+"v": 10.74,
+"halves": [
+10.68,
+10.82
+],
+"se": 0.42,
+"minutes": 30,
+"games": 25,
+"measured_s": 761
+},
+{
+"name": "LaMelo Ball",
+"v": 10.64,
+"halves": [
+10.88,
+10.36
+],
+"se": 0.21,
+"minutes": 73,
+"games": 35,
+"measured_s": 1335
+},
+{
+"name": "Jamal Murray",
+"v": 10.62,
+"halves": [
+10.31,
+10.99
+],
+"se": 0.44,
+"minutes": 72,
+"games": 40,
+"measured_s": 1400
+},
+{
+"name": "Jalen Brunson",
+"v": 10.62,
+"halves": [
+10.62,
+10.62
+],
+"se": 0.16,
+"minutes": 164,
+"games": 54,
+"measured_s": 2755
+},
+{
+"name": "Duncan Robinson",
+"v": 10.54,
+"halves": [
+10.37,
+10.71
+],
+"se": 0.11,
+"minutes": 137,
+"games": 51,
+"measured_s": 3780
+}
+],
+"bottom": [
+{
+"name": "Moussa Diabate",
+"v": 6.25,
+"halves": [
+6.12,
+6.43
+],
+"se": 0.11,
+"minutes": 57,
+"games": 35,
+"measured_s": 1513
+},
+{
+"name": "Khaman Maluach",
+"v": 6.22,
+"halves": [
+6.69,
+5.9
+],
+"se": 0.22,
+"minutes": 31,
+"games": 28,
+"measured_s": 897
+},
+{
+"name": "Robert Williams III",
+"v": 6.22,
+"halves": [
+6.3,
+6.14
+],
+"se": 0.2,
+"minutes": 43,
+"games": 31,
+"measured_s": 1247
+},
+{
+"name": "Deandre Ayton",
+"v": 6.14,
+"halves": [
+6.02,
+6.22
+],
+"se": 0.11,
+"minutes": 64,
+"games": 39,
+"measured_s": 1759
+},
+{
+"name": "Clint Capela",
+"v": 6.1,
+"halves": [
+6.12,
+6.07
+],
+"se": 0.18,
+"minutes": 29,
+"games": 36,
+"measured_s": 758
+},
+{
+"name": "Luke Kornet",
+"v": 6.06,
+"halves": [
+6.08,
+6.03
+],
+"se": 0.14,
+"minutes": 60,
+"games": 53,
+"measured_s": 1561
+},
+{
+"name": "Yves Missi",
+"v": 5.98,
+"halves": [
+5.98,
+5.99
+],
+"se": 0.19,
+"minutes": 33,
+"games": 24,
+"measured_s": 934
+},
+{
+"name": "Dyson Daniels",
+"v": 5.86,
+"halves": [
+5.86,
+5.86
+],
+"se": 0.09,
+"minutes": 81,
+"games": 28,
+"measured_s": 2019
+},
+{
+"name": "Ausar Thompson",
+"v": 5.8,
+"halves": [
+5.96,
+5.65
+],
+"se": 0.11,
+"minutes": 144,
+"games": 50,
+"measured_s": 3789
+},
+{
+"name": "Oscar Tshiebwe",
+"v": 5.31,
+"halves": [
+5.23,
+5.38
+],
+"se": 0.29,
+"minutes": 30,
+"games": 22,
+"measured_s": 822
+}
+],
+"players": 372,
+"games": 642,
+"min_minutes": 15,
+"split_half": 0.93,
+"unit": "Feet the five defenders would be elsewhere 3 s later without this player\u2019s pull."
+},
+"on": {
+"top": [
+{
+"name": "Stephen Curry",
+"v": 16.89,
+"halves": [
+17.52,
+16.27
+],
+"se": 0.96,
+"minutes": 19,
+"games": 5,
+"measured_s": 146
+},
+{
+"name": "Luka Doncic",
+"v": 16.81,
+"halves": [
+17.01,
+16.54
+],
+"se": 0.53,
+"minutes": 28,
+"games": 23,
+"measured_s": 334
+},
+{
+"name": "Shai Gilgeous-Alexander",
+"v": 16.79,
+"halves": [
+16.89,
+16.65
+],
+"se": 0.31,
+"minutes": 102,
+"games": 39,
+"measured_s": 1328
+},
+{
+"name": "Kawhi Leonard",
+"v": 16.09,
+"halves": [
+16.35,
+15.83
+],
+"se": 0.53,
+"minutes": 52,
+"games": 28,
+"measured_s": 429
+},
+{
+"name": "Donovan Mitchell",
+"v": 15.94,
+"halves": [
+16.09,
+15.8
+],
+"se": 0.22,
+"minutes": 128,
+"games": 42,
+"measured_s": 1113
+},
+{
+"name": "Klay Thompson",
+"v": 15.91,
+"halves": [
+16.13,
+15.7
+],
+"se": 1.09,
+"minutes": 30,
+"games": 15,
+"measured_s": 75
+},
+{
+"name": "James Harden",
+"v": 15.74,
+"halves": [
+15.71,
+15.77
+],
+"se": 0.2,
+"minutes": 138,
+"games": 44,
+"measured_s": 1576
+},
+{
+"name": "Paul George",
+"v": 15.38,
+"halves": [
+14.79,
+15.9
+],
+"se": 0.55,
+"minutes": 66,
+"games": 22,
+"measured_s": 406
+},
+{
+"name": "Jalen Brunson",
+"v": 15.27,
+"halves": [
+15.04,
+15.56
+],
+"se": 0.24,
+"minutes": 164,
+"games": 53,
+"measured_s": 2048
+},
+{
+"name": "Devin Booker",
+"v": 15.18,
+"halves": [
+14.93,
+15.47
+],
+"se": 0.31,
+"minutes": 102,
+"games": 29,
+"measured_s": 1094
+}
+],
+"bottom": [
+{
+"name": "Clint Capela",
+"v": 8.11,
+"halves": [
+6.46,
+8.7
+],
+"se": 0.6,
+"minutes": 29,
+"games": 14,
+"measured_s": 49
+},
+{
+"name": "Deandre Ayton",
+"v": 7.99,
+"halves": [
+8.18,
+7.68
+],
+"se": 0.36,
+"minutes": 64,
+"games": 17,
+"measured_s": 98
+},
+{
+"name": "Daniel Gafford",
+"v": 7.84,
+"halves": [
+6.47,
+9.51
+],
+"se": 1.08,
+"minutes": 21,
+"games": 11,
+"measured_s": 29
+},
+{
+"name": "Moussa Diabate",
+"v": 7.67,
+"halves": [
+7.81,
+7.58
+],
+"se": 0.21,
+"minutes": 57,
+"games": 23,
+"measured_s": 144
+},
+{
+"name": "Spencer Jones",
+"v": 7.65,
+"halves": [
+7.45,
+7.82
+],
+"se": 1.35,
+"minutes": 28,
+"games": 7,
+"measured_s": 16
+},
+{
+"name": "Dorian Finney-Smith",
+"v": 7.64,
+"halves": [
+7.88,
+7.36
+],
+"se": 0.82,
+"minutes": 19,
+"games": 9,
+"measured_s": 17
+},
+{
+"name": "Mark Williams",
+"v": 7.61,
+"halves": [
+8.24,
+6.29
+],
+"se": 0.81,
+"minutes": 36,
+"games": 13,
+"measured_s": 68
+},
+{
+"name": "Luke Kornet",
+"v": 7.44,
+"halves": [
+7.14,
+7.88
+],
+"se": 0.35,
+"minutes": 60,
+"games": 24,
+"measured_s": 138
+},
+{
+"name": "Robert Williams III",
+"v": 7.41,
+"halves": [
+7.15,
+7.59
+],
+"se": 0.57,
+"minutes": 43,
+"games": 18,
+"measured_s": 55
+},
+{
+"name": "Yves Missi",
+"v": 6.68,
+"halves": [
+6.73,
+6.6
+],
+"se": 0.48,
+"minutes": 33,
+"games": 13,
+"measured_s": 64
+}
+],
+"players": 372,
+"games": 642,
+"min_minutes": 15,
+"split_half": 0.83,
+"unit": "Feet the five defenders would be elsewhere 3 s later without this player\u2019s pull."
+}
+}
+}

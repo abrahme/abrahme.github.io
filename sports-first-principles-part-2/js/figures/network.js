@@ -1,0 +1,37 @@
+// Figure 3. The scripted drive of part one as a graph: every pair an edge, messages running along them, weighed by how soon the listener
+// could be where the speaker is. The weights are part one's with its lambda, 1.5 per beat, and arrival time alone.
+import { boxOf, settings, timeTo } from "../../../sports-first-principles/js/geometry.js";
+import { sharpCanvas, drawCourt, INK, PAPER, ORANGE, BLUE } from "../../../sports-first-principles/js/court.js";
+import { build, driver, atFrame, ATTACK, CORNER, LENGTH } from "../../../sports-first-principles/js/figures/well.js";
+import { weigh } from "../../../sports-first-principles/js/figures/graph.js";
+import { el } from "../../../sports-first-principles/js/ui.js";
+import { player, clamp } from "../player.js";
+
+const RIM = [41.75, 0], PASS = [3.75, 0.6], WAIT = 0.6, VIOLET = "#8b5cc2", H = 0.12, WHO = ["the driver", "the shooter on the right wing", "the shooter in the right corner", "the shooter on the left wing", "the shooter in the left corner"];       // when the ball leaves and how long it flies
+
+export async function mount(root) {
+  const s = { ...(await (await fetch(new URL("../../../sports-first-principles/data/constants.json", import.meta.url))).json()).basketball, name: "basketball" }, M = build(s), track = M.simulate(true), c = settings(s), box = boxOf(s), lambda = 1.5 * s.vmax / s.L0, st = { me: 5 + CORNER, t: 0, z: 0, now: null };
+  const offense = (z) => ATTACK.map((p, j) => (j ? p : driver(z))), defense = (z) => atFrame(track, z), speed = (f, z) => { const a = Math.max(z - H, 0), b = Math.min(z + H, LENGTH), A = f(a), B = f(b); return A.map((p, i) => [0, 1].map((k) => (B[i][k] - p[k]) / (b - a))); };
+  const state = (z) => { const P = [...offense(z), ...defense(z), RIM], V = [...speed(offense, z), ...speed(defense, z)], W = Array.from({ length: 10 }, (_, i) => { const from = P.map((_, j) => j).filter((j) => j !== i), q = weigh(from.map((j) => timeTo(P[i], V[i], P[j], s, c, box)), lambda), row = Array(11).fill(0); from.forEach((j, n) => { row[j] = q[n]; }); return row; }); return { P, W }; };       // eleven nodes: offense, defense and the rim, which only speaks
+  const canvas = root.appendChild(el(`<canvas tabindex="0" role="application"></canvas>`)), panel = root.appendChild(el(`<div style="padding:12px 16px 14px;border-top:1px solid var(--rule)"><p class="note" style="font-size:14px;color:var(--ink)"></p><div class="bars"></div></div>`)), title = panel.firstElementChild, rows = [0, 1].map(() => panel.lastElementChild.appendChild(el(`<div style="grid-template-columns:112px 1fr 38px"><span></span><i><b></b></i><em></em></div>`)));
+  const two = () => { const i = st.me; return i === 0 ? [["Their defender", 5, BLUE], ["The rim", 10, VIOLET]] : i < 5 ? [["Their defender", i + 5, BLUE], ["The driver", 0, ORANGE]] : i === 5 ? [["The driver", 0, ORANGE], ["The rim", 10, VIOLET]] : [["Their own man", i - 5, VIOLET], ["The driver", 0, ORANGE]]; };
+  const lens = (w) => { const k = (w - 16) / 50; return ([x, y]) => [w / 2 - k * y, 8 + k * (47 - x)]; };
+  const paint = sharpCanvas(canvas, 1.49, (ctx, w) => {                                              // the attacking end only
+    if (!st.now) return; const { P, W } = st.now, to = lens(w), at = P.map(to), me = st.me, R = clamp(w / 62, 7.5, 10.5), [x0, y0] = to([47, 25]), [x1, y1] = to([0, -25]); ctx.fillStyle = "#faf8f2"; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); drawCourt(ctx, "basketball", to, { line: "#1d272a38", width: 1.2 }); ctx.lineCap = "round";
+    const line = (a, b, color, alpha, width) => { ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.stroke(); }, disc = (p, r, color, alpha) => { ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.fill(); };
+    for (let i = 0; i < 10; i++) for (let j = i + 1; j < 11; j++) { if (i === me || j === me) continue; const q = Math.max(W[i][j], j < 10 ? W[j][i] : 0); line(at[i], at[j], INK, 0.07 + 0.2 * q, 0.8 + 4 * q); }
+    for (let j = 0; j < 11; j++) { if (j === me) continue; const q = W[me][j]; line(at[j], at[me], VIOLET, 0.25 + 0.65 * Math.min(1, 2 * q), 1 + 14 * q); } for (let j = 0; j < 11; j++) if (j !== me && W[me][j] > 0.015) disc(at[j], R + 1 + 20 * Math.sqrt(W[me][j]), VIOLET, 0.3);
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 11; j++) { const q = W[i][j]; if (i === j || q < 0.04) continue; for (let n = 0; n < 2; n++) { const u = (st.t * 0.7 + 0.5 * n + 0.37 * i + 0.21 * j) % 1, a = Math.min(1, 6 * u, 6 * (1 - u)), p = [0, 1].map((k) => at[j][k] + u * (at[i][k] - at[j][k])); if (i === me) { disc(p, 3.4 + 4.4 * Math.sqrt(q), PAPER, a); disc(p, 2.4 + 4.4 * Math.sqrt(q), "#5b2f95", a); } else disc(p, 1.2 + 2.2 * Math.sqrt(q), INK, 0.35 * a); } }       // messages, from the speaker to the listener
+    ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(...at[10], 7, 0, 7); ctx.strokeStyle = ORANGE; ctx.lineWidth = 2.6; ctx.stroke();
+    for (let i = 0; i < 10; i++) { const [a, b] = at[i]; ctx.beginPath(); if (i < 5) ctx.arc(a, b, R, 0, 7); else ctx.roundRect(a - R + 1, b - R + 1, 2 * R - 2, 2 * R - 2, 3); ctx.fillStyle = i < 5 ? ORANGE : BLUE; ctx.fill(); ctx.strokeStyle = PAPER; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(...at[me], R + 6, 0, 7); ctx.strokeStyle = INK; ctx.lineWidth = 2.4; ctx.stroke(); const fly = clamp((st.z - PASS[0]) / PASS[1]), ball = [0, 1].map((k) => at[0][k] + fly * (at[CORNER][k] - at[0][k])); disc([ball[0] + R - 1, ball[1] + R - 2], 5, "#3a2417", 1); ctx.strokeStyle = PAPER; ctx.lineWidth = 1.4; ctx.stroke();
+    if (st.z < 2.4) { ctx.font = "600 12px Inter, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; const [x, y] = at[0], d = R + 16; ctx.fillStyle = "#fffefbe0"; ctx.fillRect(x - 24, y + d - 8, 48, 16); ctx.fillStyle = INK; ctx.fillText("Driver", x, y + d + 0.5); }
+  });
+  const draw = (t) => {
+    st.t = t; st.z = clamp(t - WAIT, 0, LENGTH); st.now = state(st.z); paint(); const who = st.me < 5 ? WHO[st.me] : `the defender guarding ${WHO[st.me - 5]}`, say = `Who ${who} is listening to`; if (title.textContent !== say) { title.textContent = say; canvas.setAttribute("aria-label", `A half court with ten players and the rim, joined by lines. ${say} is marked. N selects the next player.`); }
+    two().forEach(([name, j, color], i) => { const q = st.now.W[st.me][j], [a, b, e] = rows[i].children; a.textContent = name; b.firstElementChild.style.cssText = `width:${(100 * q).toFixed(1)}%;background:${color}`; e.textContent = `${Math.round(100 * q)}%`; });
+  };
+  const play = player(root, { length: LENGTH + 2 * WAIT + 0.6, still: 4.1, draw, label: "Time in the drive" }); play.bar.append(el(`<span class="key"><i class="a"></i>Offense</span>`), el(`<span class="key"><i class="d"></i>Defense</span>`));
+  const near = (e) => { const r = canvas.getBoundingClientRect(), to = lens(r.width); let best = null, d = 26; st.now.P.slice(0, 10).forEach((p, i) => { const [a, b] = to(p), m = Math.hypot(a - e.clientX + r.left, b - e.clientY + r.top); if (m < d) { d = m; best = i; } }); return best; };
+  canvas.addEventListener("click", (e) => { const i = near(e); if (i !== null) { st.me = i; play.show(); } }); canvas.addEventListener("pointermove", (e) => { canvas.style.cursor = near(e) === null ? "default" : "pointer"; }); canvas.addEventListener("keydown", (e) => { if (e.key === "n" || e.key === "N") { st.me = (st.me + 1) % 10; play.show(); } });
+}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector? Hardly know 'er: Differential Geometry in Sports, Part 2 - Abhijit Brahme</title>
+<meta name="description" content="Part 2 of an interactive post on modeling sports with differential geometry: how to build the potential each player feels, how to train it on tracking data, and what it says about Steph Curry’s gravity.">
+<link rel="canonical" href="https://abrahme.github.io/sports-first-principles-part-2/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://abrahme.github.io/sports-first-principles-part-2/">
+<meta property="og:title" content="Vector? Hardly know 'er: Differential Geometry in Sports, Part 2">
+<meta property="og:description" content="Part 2 of an interactive post on modeling sports with differential geometry: how to build the potential each player feels, how to train it on tracking data, and what it says about Steph Curry’s gravity.">
+<meta property="og:image" content="https://abrahme.github.io/sports-first-principles/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A basketball half court drawn as a stretched sheet, with a deep well under the driver and defenders sliding into it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vector? Hardly know 'er: Differential Geometry in Sports, Part 2">
+<meta name="twitter:description" content="Part 2 of an interactive post on modeling sports with differential geometry: how to build the potential each player feels, how to train it on tracking data, and what it says about Steph Curry’s gravity.">
+<meta name="twitter:image" content="https://abrahme.github.io/sports-first-principles/assets/preview.png">
+<meta name="twitter:image:alt" content="A basketball half court drawn as a stretched sheet, with a deep well under the driver and defenders sliding into it.">
+<link rel="preload" href="/sports-first-principles/vendor/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sports-first-principles/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/sports-first-principles/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/sports-first-principles/css/article.css">
+<script defer src="/sports-first-principles/vendor/katex/katex.min.js"></script>
+<script type="module" src="/sports-first-principles/js/ui.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-hd">
+  <a class="name" href="/">Abhijit Brahme</a>
+  <nav aria-label="Site"><a href="/publications/">Publications</a><a href="/talks/">Talks</a><a href="/projects/">Projects</a></nav>
+</header>
+
+<main id="main">
+<article class="article">
+
+<nav class="toc" aria-label="Contents"><ol>
+  <li><a href="#foreword">Foreword</a></li>
+  <li><a href="#recap">Why Model Sports With a Physical System?</a></li>
+  <li><a href="#cmon-mama-lets-recap">C’mon Mama, Let’s Recap</a></li>
+  <li><a href="#constructing-our-potential-field">Constructing our Potential Field</a></li>
+  <li><a href="#how-do-we-actually-train-this">How Do We Actually Train This?</a></li>
+  <li><a href="#visualizing-potentials">Visualizing the Gradient Field</a></li>
+  <li><a href="#measuring-gravity-from-the-trained-model">Measuring Gravity from the Trained Model</a></li>
+  <li><a href="#why-trust-the-results">Why Trust the Results?</a></li>
+  <li><a href="#where-does-this-leave-us">Where Does this Leave Us?</a></li>
+</ol></nav>
+
+<p class="kicker"><a href="/projects/">Projects</a> / December 2026</p>
+<h1>Vector? Hardly know 'er: Differential Geometry in Sports, Part 2</h1>
+<p class="dek"></p>
+
+<dl class="byline">
+  <div><dt>Author</dt><dd>Abhijit Brahme</dd></div>
+  <div><dt>Published</dt><dd>December 21, 2026</dd></div>
+</dl>
+
+<details class="fold" open>
+<summary><h2 id="foreword">Foreword</h2></summary>
+<div class="inside">
+
+<p>Okay, I didn't expect the first <a href="https://abrahme.github.io/sports-first-principles/">post</a> to blow up like it did. This is going to be like those intros for cooking recipes where they tell you they had a break up for 20 minutes before you find the actual recipe.</p>
+
+<p>First and foremost, about me. I'm a PhD student who's looking to graduate, and potentially get a job in academia. Although I do post about sports since I think it is a good way to get people to engage with math that they wouldn't normally have, I am quite interested in interpretable machine learning, dynamical systems, and overall mechanistic interpretability. </p>
+
+<p>Many thanks to those who took the time to read and engage with it. I think I could have made the analogy a little more explicit, but it is difficult to do with the tweet limits and I'm not paying for premium. There were a lot of people saying that the analogy wouldn't hold for sports because of the complex interactions, and sometimes these interactions aren't necessarily "gravity" for some sports or situations. I get that, but I mainly used "gravity" as an attraction force example. There are many types of forces in real life physics that aren't attractive. We can think of repulsion between electrons as one of them. The goal is to model the underlying physical system behind sports, and because we play sports in real life, our physical system follows certain rules. It may not be the "world" that we live in, but each sport has their own set of rules that the abstraction of a physical systems model can still be modeled!</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="recap">Why Model Sports With a Physical System?</h2></summary>
+<div class="inside">
+
+<p>I touched on this in the foreword, but a main reason is that because of the tools of differential geometry, we are able to construct and inspect mathematical objects that coincide with real life. Differential geometry, physics, and differential equations have been around for so long that tools and machinery of those fields are well developed and sophisticated. If we can successfully re-cast our problem of the evolving dynamics of<strong> *insert any complicated system*</strong> in these terms, we are able to do so much more.</p>
+
+<p>A second, more specific answer, is that I explicitly know what tools I am working with to build my system. If I'm familiar with mathematics, I know what assumptions I am making and not making by encoding my system in this way. I can also relax or strengthen those assumptions and <strong>know how my output is likely to change.</strong> This is important for sports in a really specific way in that since we play sports in the real world, we are constrained by our bodies. We are constrained by our ability to move in space. Building in these constraints a-priori allows us to have a little bit of a peace of mind when debugging. I won't have to worry about projecting that a player will be running at 65 miles per hour, when my model has built in the machinery to prevent that.</p>
+
+<p>A third answer involves computational and parameter efficiency. If a physical model underpins the underlying dynamics of the system, why waste compute and parameters to try and learn these functions from data? There are inherent symmetries afforded to us by a model that respects the underlying geometry of a problem. In fact, the <a href="https://gi.ece.ucsb.edu/">Geometric Intelligence Lab at UC Santa Barbara</a> works on exactly this idea. They show that these models are less susceptible to learning spurious correlations in the data because they have a strong geometric prior.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="cmon-mama-lets-recap">C’mon Mama, Let’s Recap</h2></summary>
+<div class="inside">
+
+<p>The <a href="https://abrahme.github.io/sports-first-principles/">first post</a> goes through all of this in detail. Here are the three main steps we took, in order.</p>
+
+<p><strong>1. The Finsler metric.</strong> First, we need a ruler that says what a step costs. A body in motion has momentum, so a spot ahead is cheaper to reach than a spot the same distance behind. A Finsler metric can tell the two apart. Ours has a symmetric part for the walls and a lopsided part for momentum, and it gives us how soon a player can get to any spot:</p>
+
+<div class="M">F_i(y) = \underbrace{\sqrt{\alpha^{(i)}_{ab}\,y^a y^b}}_{\text{walls}} + \underbrace{\omega^{(i)}_a\,y^a}_{\text{momentum}}</div>
+
+<figure id="fig-ruler">
+  <div class="fig" data-fig="../../../sports-first-principles-part-2/js/figures/ruler" style="min-height:560px"></div>
+  <figcaption><b>Figure 1. What a step costs, on the move.</b> Each line joins the spots the player could reach at the same time. The lines stretch out ahead, where they’re already going, and flatten along the sideline. The dark line is the quickest way to the marked spot. This ruler also puts a price on turning, as part one does, so the way starts out straight ahead and then bends. Switch to “Walls and momentum” to see the formula above by itself. Drag the marked spot. <em>Measured on basketball players, with the effect of the walls enlarged.</em></figcaption>
+</figure>
+
+<p><strong>2. The potential.</strong> The ruler says what a body can do, but not where it wants to go. For that, we build a landscape out of wells that pull, hills that push and whirlpools that carry you around. Each player moves downhill, as their own ruler measures it, and around wherever there’s a whirlpool:</p>
+
+<div class="M">u_i = \underbrace{-\,g_i^{-1}\,\nabla U_i}_{\text{downhill}} \;+\; \underbrace{J\,\nabla \Psi_i}_{\text{around}}</div>
+
+<figure id="fig-potential">
+  <div class="fig" data-fig="../../../sports-first-principles-part-2/js/figures/potential" style="min-height:620px"></div>
+  <figcaption><b>Figure 2. One play, a part at a time.</b> The rim is a well, so the guard slides straight in. A shot blocker is a hill, and the drive bends around it. A ball screen is a whirlpool, and the guard curls off it before attacking. It fades once the guard is past. The small arrows show which way the landscape carries you from each spot, and the dotted lines are the drives before. <em>Illustration: the parts are set by hand.</em></figcaption>
+</figure>
+
+<p><strong>3. The graph.</strong> Players don’t move in isolation. Every player is a node, and an edge holds what’s only true between two of them, like how soon one could reach the other. They pass messages along these edges and listen most to the ones they could reach soonest. From what each player has gathered, we work out the wells, hills and whirlpools they feel.</p>
+
+<figure id="fig-network">
+  <div class="fig" data-fig="../../../sports-first-principles-part-2/js/figures/network" style="min-height:600px"></div>
+  <figcaption><b>Figure 3. Who listens to whom during a drive.</b> Every line is an edge, and the dots are messages. The thicker the violet line, the more the circled player listens. The one circled at first is guarding the left corner, and listens to their own man. As the driver gets to the rim, their attention goes there, and after the pass it comes back. Click any player to listen from their side. <em>A scripted drive, with weights from arrival time only.</em></figcaption>
+</figure>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="constructing-our-potential-field">Constructing our Potential Field</h2></summary>
+<div class="inside">
+
+<p>Let's move back to our analogy of walking through a city. I could wander around, avoid a hill, and end up following the scent of coffee to a nearby shop. The hill represents an area I want to avoid, and the coffee scent is something that attracts me. The scent is spatially varying, while the hill is in a fixed spot. Each of these objects represents a force that acts on me -- pulling me in, pushing me away, spinning me around. The way that I navigate that environment would not be the same as my friend, let's say, who gets nauseous when he smells coffee. He prefers the pleasant aroma of cheese pizza. Let's look at their paths below, and how the potential field changes depending on the person navigating the environment.</p>
+
+<figure id="fig-town">
+  <div class="fig" data-fig="../../../sports-first-principles-part-2/js/figures/town" style="min-height:560px"></div>
+  <figcaption><b>Figure 4. Same town, two potential fields.</b> The solid line is the cheapest way from start to end for whoever is looking, and the dotted line is the other person’s. A step costs more on a hill and less in a well. The arrows show which way each spot pushes: longer means harder. Switch from me to my friend and the arrows around the coffee shop turn around, so the walk goes to the other side of the hill, past the pizza. Turn the smells down to nothing and we both take the same way. Drag the start, the end or either shop. <em>An invented town, with strengths set by hand.</em></figcaption>
+</figure>
+
+<p>Let's formalize this, and contextualize why it is important.</p>
+
+<p>In the town, my friend and I walked by the same hill and the same two shops. What changed was what each of them did to us. So it isn’t enough to ask how high the ground is at a spot. We have to ask how high it is <em>for whom</em>. Write <span class="m">U_k(x)</span> for the height that player <span class="m">k</span> feels at a spot <span class="m">x</span>:</p>
+
+<div class="M">U_k(x) = \underbrace{V_k(x)}_{\text{what's there without the others}} \;+\; \sum_{i \neq k}\, \underbrace{U_{i\to k}(x)}_{\text{what } i \text{ does to } k}</div>
+
+<p>The first part, <span class="m">V_k</span>, is everything that doesn’t come from another player: the well around the rim, the ball, and where player <span class="m">k</span> was already headed. The second part adds up everyone else on the floor, teammates and opponents alike. The arrow in <span class="m">i\to k</span> is what matters here. It says that the effect belongs to a <em>pair</em>. Coffee to me is a well, and the same coffee to my friend is a hill.</p>
+
+<p>On a court, picture a guard driving to the rim. For the defender guarding them, that drive should be a well to slide into. For a teammate standing in the way, it could be a hill that tells them to clear out. One map shared by everybody would have to pick one of the two. So in our model, <span class="m">U_{i\to k}</span> depends on both players: who they are, and what each of them is doing right now. The whirlpools work the same way, with a <span class="m">\Psi_k</span> for every player.</p>
+
+<details class="box" id="box-agent-potential">
+  <summary><span class="kind">Formal definition</span><span class="title">The potential that each player feels</span></summary>
+  <div class="body">
+    <p>In plain words: every player puts a smooth bump on the floor for each of the others, and how high it is depends on who’s looking.</p>
+    <p>A bump around player <span class="m">i</span>, with width <span class="m">\sigma</span>, is</p>
+    <div class="M">K_\alpha(x, x_i; \sigma) = \exp\!\left(-\frac{d_\alpha(x, x_i)^2}{2\sigma^2}\right)</div>
+    <p>Here <span class="m">d_\alpha</span> is the length of the shortest path from <span class="m">x</span> to player <span class="m">i</span>, measured with only the first part of the ruler from our recap, <span class="m">\alpha</span>, which knows about the walls but not about momentum:</p>
+    <div class="M">d_\alpha(x, x_i) = \min_{p\,:\,x \to x_i} \int \sqrt{\alpha_{ab}(p)\,\dot p^a\,\dot p^b}\;dt</div>
+    <p>In the middle of the floor, this is close to ordinary distance. Near a sideline, every step straight toward the line or away from it costs extra, so two spots can count as farther apart than they look. Moving along the line costs the same as ever. We leave momentum out on purpose. With it, the way there and the way back would have different lengths, and the distance would depend on who’s running. Without it, any two spots are the same distance apart in both directions and for every player.</p>
+    <p>What player <span class="m">i</span> does to player <span class="m">k</span> is that bump and its slope, with weights that belong to the pair:</p>
+    <div class="M">U_{i\to k}(x) = c_{i\to k}\,K_\alpha(x, x_i; \sigma_{i\to k}) + \big[R_i\, d_{i\to k}\big]\cdot\nabla_{x_i} K_\alpha(x, x_i; \sigma_{i\to k})</div>
+    <div class="M">\Psi_{i\to k}(x) = b_{i\to k}\,K_\alpha(x, x_i; \sigma_{i\to k})</div>
+    <ul>
+      <li><strong>Charge <span class="m">c_{i\to k}</span>.</strong> Negative makes a well, positive makes a hill.</li>
+      <li><strong>Dipole <span class="m">d_{i\to k}</span>.</strong> Makes the well lean. It’s given in player <span class="m">i</span>’s own axes, and <span class="m">R_i</span> turns it into the floor’s.</li>
+      <li><strong>Curl charge <span class="m">b_{i\to k}</span>.</strong> Makes a whirlpool.</li>
+      <li><strong>Width <span class="m">\sigma_{i\to k} &gt; 0</span>.</strong> How far away player <span class="m">i</span> is felt.</li>
+    </ul>
+    <p>Nobody sets these by hand. A network reads them off both players at once:</p>
+    <div class="M">(c,\, d,\, b,\, \sigma)_{i\to k} = f_\theta\big(h_i, z_i;\; h_k, z_k\big)</div>
+    <p>Here <span class="m">h</span> is what a player has gathered from the graph, and <span class="m">z</span> is the list of numbers that says who they are. Swap the two players and you get a different answer, so what I do to you doesn’t have to be what you do to me.</p>
+    <p>Defenders read attackers in a simpler way. Each attacker is a plain bump, with no lean and no whirlpool, and it’s scaled by how likely it is that this defender is guarding them. <span class="m">V_k</span> is made of the same bumps, around the rim, the ball and the spot where player <span class="m">k</span> stands now.</p>
+    <p>Why bumps? Sums of them live in a <em>reproducing kernel Hilbert space</em> (<a href="https://doi.org/10.1090/S0002-9947-1950-0051437-7">Aronszajn, 1950</a>). In a space like that, a function’s size limits how steep it can be, so the landscape stays smooth. The slope is also an exact formula. For the first term it is</p>
+    <div class="M">\partial_a\big[c\,K_\alpha(x, x_i; \sigma)\big] = \frac{c}{\sigma^2}\,K_\alpha(x, x_i; \sigma)\;\alpha_{ab}(x)\,\big[\log_x x_i\big]^b</div>
+    <p>where <span class="m">\log_x x_i</span> is the arrow from <span class="m">x</span> to player <span class="m">i</span> along the shortest way. With a negative charge, downhill points right at them.</p>
+  </div>
+</details>
+
+<p>Why does it matter that the potential belongs to a player? I can think of three reasons.</p>
+
+<p><strong>We know where to look.</strong> The ruler is the same for everyone. It knows how bodies move, but not whose body it is. So whatever makes a player special, like a jump shot that defenders can’t leave alone, has to show up in the potential.</p>
+
+<p><strong>We can take it apart.</strong> <span class="m">U_k</span> is a sum, so we can pull out the part that comes from one player and look at it by itself. That’s how we defined gravity in the first post: take what player <span class="m">i</span> does to each defender, average it, and add it up over the floor.</p>
+
+<p><strong>We can ask “what if?”</strong> Put a different player in the same spot, and see whose landscape changes and where. A map of the whole floor could only tell us that something changed. This one tells us for whom.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="how-do-we-actually-train-this">How Do We Actually Train This?</h2></summary>
+<div class="inside">
+
+<p>So far, every well, hill and whirlpool in these pictures was put there by hand. The real model has to find them by itself, and nobody ever shows it what a potential looks like. All it gets to see is how people moved.</p>
+
+<p>So we turn it into a guessing game. Show the model the last three seconds of a play, and hide the next three. Scramble the hidden part into noise, and ask which way every point should go to turn the noise back into the play. The only way it can answer is to build a landscape for each player and let the points slide down it. When the answer is off, we adjust the model a little and try again with another play.</p>
+
+<p>This is called <strong>flow matching</strong> (<a href="https://arxiv.org/abs/2210.02747">Lipman et al., 2023</a>), and it’s widely used to generate images. What’s different here is what does the pushing. Usually, the arrows come straight out of a neural network. Ours have to come from the formula in our recap: downhill in each player’s own potential, plus around their whirlpools.</p>
+
+<p>Here’s one round of it. Click on any box to look inside.</p>
+
+<figure id="fig-train">
+  <div class="fig" data-fig="../../../sports-first-principles-part-2/js/figures/train" style="min-height:900px"></div>
+  <figcaption><b>Figure 5. One round of training.</b> The boxes are the general recipe, and most models of this kind have something like them. Inside each one is what we chose to do. Only the boxes marked “Learned” get adjusted, along with the numbers that say who each player is. The ruler never does. <em>The play is the scripted drive from the first post. The times and angles are worked out with the ruler measured on basketball players, and everything the model would have learned is set by hand.</em></figcaption>
+</figure>
+
+<details class="box" id="box-training">
+  <summary><span class="kind">Formal definition</span><span class="title">The training objective</span></summary>
+  <div class="body">
+    <p>In plain words: at a random point between noise and a real play, the model’s arrow should match the one that leads to the play.</p>
+    <p>Let <span class="m">X_1</span> be the hidden three seconds of everyone, and <span class="m">X_0</span> noise of the same shape. Pick <span class="m">s</span> at random between 0 and 1, and mix the two:</p>
+    <div class="M">X_s = (1-s)\,X_0 + s\,X_1</div>
+    <p>The arrow that leads from the noise to the play is <span class="m">X_1 - X_0</span>. The model’s arrow is</p>
+    <div class="M">u_\theta(X_s, s) = -\,g^{-1}\,\nabla U_\theta + J\,\nabla \Psi_\theta</div>
+    <p>and the score is how far apart they are, on average:</p>
+    <div class="M">\mathcal{L}(\theta) = \mathbb{E}_{X_1,\, X_0,\, s}\,\big\lVert\, u_\theta(X_s, s) - (X_1 - X_0) \,\big\rVert_g^2</div>
+    <p>The size is measured with <span class="m">g</span>, the ruler of the player the arrow belongs to, taken in the direction they’re already facing. Measuring the miss with the space’s own ruler is what <a href="https://arxiv.org/abs/2302.03660">Chen and Lipman (2024)</a> do for flow matching on curved spaces.</p>
+    <p>Many plays can lead through the same scrambled picture, so the best answer at any point is the average of their arrows. That’s fine. Different noise ends up at different plays, so we still get the drive that goes left and the one that goes right.</p>
+  </div>
+</details>
+
+<p>Once it’s trained, the last box goes away. To make up a new play, start from pure noise and follow the arrows, a small step at a time. The offense goes first, and then the defense gets to react to it. Start from different noise and you get a different play. And since every step came from somebody’s landscape, we can always stop and ask who was pulling on whom.</p>
+
+<details class="fold">
+<summary><h3 id="predicted-vs-actual">Predicted vs. Actual</h3></summary>
+<div class="inside">
+
+<p>So does it work? We show the model three seconds of a real play, hide what comes next, and ask for the next three seconds 20 times over. The figure opens on an NBA play from the 2015–16 season, from a game the model never saw. I picked it because the model does well on it. It’s a drive to the rim, and the futures follow it closely, starting with the closest of the 20.</p>
+
+<figure id="fig-futures">
+  <div class="fig" data-fig="../../../sports-first-principles-part-2/js/figures/futures" style="min-height:860px"></div>
+  <figcaption><b>Figure 6. Twenty guesses at the next three seconds of an NBA drive.</b> The filled shapes follow one of the model’s futures, and the outlines follow what really happened. Every replay shows another future, and the thin lines are all 20 of them. The wide, pale trails are the three seconds that the model was given. Click a player to see only theirs. The model doesn’t predict the ball. The dark dot is where the ball really went, and the dark ring marks who really has it, on both their real outline and the model’s version of them. <em>Tracking data: the NBA’s 2015–16 SportVU data, as <a href="https://github.com/sealneaward/nba-movement-data">archived on GitHub</a>. Picked by hand as a good example. This version of the model was trained on basketball only.</em></figcaption>
+</figure>
+
+<p>One good play doesn’t prove much, so we also scored the model on two whole games it never saw, from Liga ACB, the top league in Spain (<a href="https://github.com/SkillCorner/opendata-basketball">SkillCorner’s open data</a>). We took every moment we could use, about one per second of play, where all ten players could be tracked for the next three seconds. That’s 1,063 moments.</p>
+
+<p>Here’s how far off it is over all 1,063, in feet per player, next to some simple guesses:</p>
+
+<div class="table-scroll"><table class="units"><thead><tr><th scope="col">Average miss, in feet</th><th scope="col">After 1 s</th><th scope="col">After 2 s</th><th scope="col">After 3 s</th></tr></thead><tbody>
+  <tr class="now"><th scope="row">The model, average of 20 futures</th><td>1.5</td><td>4.2</td><td>6.5</td></tr>
+  <tr><th scope="row">The model, one future by itself</th><td>2.1</td><td>5.8</td><td>8.9</td></tr>
+  <tr><th scope="row">Everyone slows down from their current speed</th><td>2.3</td><td>5.9</td><td>8.6</td></tr>
+  <tr><th scope="row">Everyone stands still</th><td>4.0</td><td>7.0</td><td>9.2</td></tr>
+  <tr><th scope="row">Everyone keeps going the same way</th><td>2.7</td><td>8.0</td><td>13.7</td></tr>
+</tbody></table></div>
+
+<p> In 72% of its futures, two players come within a foot and a half of each other at some point. In the real plays, that’s 33%. Its players still run through each other too often, so the hills that keep people apart aren’t steep enough yet. This will take some fine tuning, as I need to adjust some training parameters. The results look decent enough for me to post preliminary findings.</p>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="visualizing-potentials">Visualizing the Gradient Field</h2></summary>
+<div class="inside">
+
+<p>This is the payoff for building every landscape out of bumps. Once the model is trained, we can read them off. Take a possession from April 5, 2026, Rockets at Warriors. Brandin Podziemski has the ball up top. Stephen Curry never touches it. He runs the baseline from the right side to the left, then turns around and runs it back. Nobody is predicted this time. Everyone moves along their real track, and at every moment we ask the model what landscape each player is reading.</p>
+
+<p>The figure opens on just one bump, Curry’s, so you can see what he does to each of the other nine. Pick a player and stand in their shoes. On the map, dark is low and ochre is high. The arrows show where the model would carry them from each spot: downhill, as their own ruler measures it, plus around the whirlpools. You can look 0.2 seconds or 1 second ahead, since the model keeps a landscape for every step of its forecast. The bold arrow shows where it carries the chosen player from where they stand.</p>
+
+<figure id="fig-potentials">
+  <div class="fig" data-fig="../../../sports-first-principles-part-2/js/figures/potentials" style="min-height:900px"></div>
+  <figcaption><b>Figure 7. One possession, ten landscapes.</b> Every landscape here is the trained model’s own, rebuilt from its bumps. It starts with only Curry’s bump, as the player with the dashed ring reads it. The bars show how hard that bump moves each of the others from where they stand. Choose “Everything” for the whole landscape: a few bumps around the rim, the player’s own, one for every teammate and every opponent, and one for the ball. Then you can switch parts off to see what each one adds. The arrows are computed with the player’s own ruler. Heights are squeezed so that the biggest bumps don’t flatten everything else. <em>A game the model never saw. The model halfway through its flow, with everyone else on their real tracks. The links between a player’s own steps aren’t shown.</em></figcaption>
+</figure>
+
+<p>Start with the slider set to Curry and watch the possession play out. Look at how much of the arrows are aligned with his movement, and he's not even touching the ball!!! He literally runs the entire baseline and the entire combined Rocket's vector field lines up with him. This is a glimpse into what the court would <strong>feel</strong> like to you if you were Steph Curry. Everyone following you around!</p>
+
+<p>Now switch to a defender, like Tari Eason. He's minding his own business, and once Curry gets not even close to the three point line for that off ball screen, his pull immediately switches trying to split that gap. Imagine that for a second. You're minding your business and then all of a sudden you're yanked 10 feet up the floor! That is what it <strong>feels like</strong> to guard Steph Curry off the ball. The pull starts on Amen Thompson, jumps to Holiday within about half a second as he chases Curry across, and ends up on Eason. It lands on whoever the model thinks is guarding him. As an aside, we can use the metrics and underlying vector fields that come out of this to  <strong>derive matchup assignments!</strong></p>
+
+<details class="box" id="box-matchups">
+  <summary><span class="kind">Formal definition</span><span class="title">A matchup is a coarsened vector field</span></summary>
+  <div class="body">
+    <p>In plain words: a matchup tells you <em>who</em> is pulling on a defender. The field, split up by who’s pulling, also tells you how hard, and which way. So you can always get the matchup from the field, but you can’t get the field back from the matchup.</p>
+    <p><strong>From the field to the matchup.</strong> Split what moves defender <span class="m">k</span> into one pull <span class="m">f_{i\to k}</span> from each attacker <span class="m">i</span>, plus the rest <span class="m">r_k</span>: their own plan, their teammates, the ball and the rim.</p>
+    <div class="M">u_k(x) = r_k(x) + \sum_{i} f_{i\to k}(x), \qquad f_{i\to k} = -\,g_k^{-1}\,\nabla U_{i\to k}</div>
+    <p>The matchup is whoever pulls hardest:</p>
+    <div class="M">A_k(x) = \underset{i}{\arg\max}\;\big\lVert f_{i\to k}(x) \big\rVert_{g_k}</div>
+    <p>That’s a coarsening in the exact sense, a map that sends many fields to the same answer. Double every pull, or turn each one to point somewhere else, and <span class="m">A_k</span> doesn’t change. It sorts every possible field into five bins, one per attacker, and forgets the rest.</p>
+    <p><strong>From the matchup to a field.</strong> <a href="https://doi.org/10.1214/14-AOAS799">Franks et al. (2015)</a> start at the other end. The matchup is hidden, and it’s sticky from one moment to the next. If defender <span class="m">k</span> has attacker <span class="m">i</span>, they stand around a blend of the attacker’s spot <span class="m">x_i</span>, the ball <span class="m">b</span> and the hoop <span class="m">h</span>:</p>
+    <div class="M">x \mid (A_k = i) \;\sim\; \mathcal{N}\big(\mu_i,\, \sigma^2 I\big), \qquad \mu_i = \gamma_o\, x_i + \gamma_b\, b + \gamma_h\, h, \qquad \gamma_o + \gamma_b + \gamma_h = 1</div>
+    <p>Say <span class="m">\pi_i</span> is how likely the matchup was before we saw where they stand. Then each attacker has a potential, and the chance of each matchup is its Boltzmann weight:</p>
+    <div class="M">U_i(x) = \frac{\lVert x - \mu_i \rVert^2}{2\sigma^2} - \log \pi_i, \qquad P(A_k = i \mid x) = \frac{e^{-U_i(x)}}{\sum_j e^{-U_j(x)}}</div>
+    <p>Now sum over who might be guarding whom. What’s left is one potential, <span class="m">U = -\log \sum_i e^{-U_i}</span>, and its downhill direction is</p>
+    <div class="M">-\nabla U(x) = \frac{1}{\sigma^2}\Big[\,\gamma_o \sum_i P(A_k = i \mid x)\,(x_i - x) \;+\; \gamma_b\,(b - x) \;+\; \gamma_h\,(h - x)\Big]</div>
+    <p>One pull per attacker, weighted by the matchup, plus a pull to the ball and a pull to the hoop. There was a vector field in their model all along.</p>
+    <p><strong>Why theirs is the coarse version of ours.</strong> In our model, attacker <span class="m">i</span>’s bump is usually a well. It has a charge <span class="m">c_{i\to k} &lt; 0</span> and a width <span class="m">\sigma_i</span>, and it’s weighted by the chance <span class="m">a_{i\to k}</span> that <span class="m">k</span> is guarding them. Leaving out momentum, its pull is</p>
+    <div class="M">f_{i\to k}(x) = a_{i\to k}\,\frac{|c_{i\to k}|}{\sigma_i^2}\,K_\alpha(x, x_i; \sigma_i)\,\log_x x_i</div>
+    <p>Make the bumps so wide that <span class="m">K_\alpha \approx 1</span>, stay away from the walls so that <span class="m">\log_x x_i \approx x_i - x</span>, and give every attacker the same strength <span class="m">|c|/\sigma_i^2</span>. That’s the first sum above. What got averaged away is who the attacker is, how far their pull reaches, and what the defender was already doing.</p>
+    <p><strong>Does it work?</strong> On the 69 games our model never saw, we took each defender’s strongest pull, measured by how far it moves them in three seconds. It names the same attacker as Franks et al.’s model, fit to the same season, 85% of the time. Picking the nearest attacker gets 77%. Nobody told either model who was guarding whom. Some of that agreement is built in, since our pulls already carry the weights <span class="m">a_{i\to k}</span>. But look at what the label leaves out. Most of the time, that strongest pull is anywhere from 3 to 11 feet, and the matchup is the same word for all of them.</p>
+  </div>
+</details>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="measuring-gravity-from-the-trained-model">Measuring Gravity from the Trained Model</h2></summary>
+<div class="inside">
+
+<p>In the first post, a player’s gravity was the well they dig in the defenders’ landscapes. With a trained model, we don’t have to draw that well by hand. We can take it out and see what changes.</p>
+
+<p>Here’s how. Every second or two of a game, we let the model make up the defenders’ next three seconds twice, from the same noise. The first time, everything is as it was. The second time, one attacker’s pull on the defenders is gone. Everyone else is the same, and so is where that attacker really goes. Add up how far the five defenders end up from where they’d otherwise be, and you have how much that one attacker moved the defense. Averaged over all those moments, that’s their gravity, in feet. Over the data amassed by Neil Johnson in the 2025-2026 NBA season, we have our results.</p>
+
+<details class="box" id="box-gravity-measure">
+  <summary><span class="kind">Formal definition</span><span class="title">Gravity from the trained model</span></summary>
+  <div class="body">
+    <p>In plain words: the defense with an attacker’s pull, minus the defense without it.</p>
+    <p>A defender <span class="m">k</span> reads attacker <span class="m">i</span> through one term of their potential, weighted by how likely the model thinks <span class="m">k</span> is guarding <span class="m">i</span>. Remove that term for every defender, keep everything else, and sample the defenders’ futures from the same noise <span class="m">X_0</span> with and without it. Attacker <span class="m">i</span>’s gravity at a moment is</p>
+    <div class="M">G_i = \mathbb{E}_{X_0}\Big[\,\sum_{k} \big\lVert X_k^{(3\,\text{s})} - X_k^{(3\,\text{s})}\big|_{\text{without } i} \big\rVert\,\Big]</div>
+    <p>in feet, averaged over the moments a player is on the floor, separately for when they have the ball and when they don’t. Taking the attacker out completely would change what the defenders see through the graph, too. This only removes their pull.</p>
+  </div>
+</details>
+
+<figure id="fig-leaders">
+  <div class="fig" data-fig="../../../sports-first-principles-part-2/js/figures/leaders" style="min-height:520px"></div>
+  <figcaption><b>Figure 8. The top and bottom ten.</b> Switch between gravity off the ball and gravity with the ball. Each bar has two marks: the player’s value in each half of their games, taking every other game. When the marks sit close together, the number doesn’t hang on a few games. </figcaption>
+</figure>
+
+<p>Off the ball, Stephen Curry tops the list. Over three seconds, his pull moves the five defenders 11.5 feet in total, and the players right behind him are scorers whom no defense can leave alone. At the bottom are players the defense can safely ignore. With the ball, Curry is first again at 16.9 feet, but call it a three-way tie with Luka Dončić and Shai Gilgeous-Alexander, who are both at 16.8. We only have Curry with the ball in five games, so his number could be off by about a foot. The rankings hold up well overall: ranking players on one half of their games and then the other gives a correlation of 0.93 off the ball and 0.83 with it. On just the 69 games the model never saw, where there’s far less of each player, it’s 0.75 and 0.63.</p>
+
+<p>It isn’t just a shooting chart either. A player’s gravity off the ball barely tracks how many of their shots are threes (rank correlation 0.05). The model finds the pull in how defenses actually move, whatever its cause.</p>
+
+<p><strong>Next step: deterrence.</strong> Gravity is about attackers. We want the same kind of number for defenders: how much they push back against where an attacker wants to go. We’re still working out the right way to measure it, so that’s for later.</p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="why-trust-the-results">Why Trust the Results?</h2></summary>
+<div class="inside">
+
+<p>Obviously the numbers pass the eye test. Stephen Curry is up there, and so are many heliocentric stars when they have the ball. The rankings also hold up between halves of a player’s games, though that’s within a single season. When we are talking about whether a metric is measuring the right thing, the term that comes up is <strong>meta-analytics. </strong>In fact, <a href="https://arxiv.org/abs/1609.09830">Franks et al. (2016)</a> built tools for exactly this question, and they judge a sports metric on three things: whether it measures the same thing over time (stability), whether it tells players apart (discrimination), and whether it says something new (independence). By their measure of discrimination, about 95% of the difference between players off the ball is real rather than chance, and 91% with it. We can’t speak to stability yet, since that takes more than one season.</p>
+
+<p>Fancy definitions aside, the results look good enough to me for a first pass at this type of model where I feel good. Further refinements and iterations (as well as refinements for other sports) to come in the future. </p>
+
+</div>
+</details>
+
+<details class="fold">
+<summary><h2 id="where-does-this-leave-us">Where Does this Leave Us?</h2></summary>
+<div class="inside">
+
+<p>The gravity metric we have derived doesn't really tell us how valuable the real estate was that a player commanded. Although it kind of does implicitly (defenders are encouraged to stop the offensive players!). Nevertheless, what does it mean that Curry shifted the defense on average 16 feet when he was on the court? I am really not going to spend too much time delving in how to build this, because this is my holiday break, but I hope someone builds on this! There's a lot of other cool stuff you can do, such as measuring the vector field of the defense <strong>within</strong> its convex hull, how much <strong>energy</strong> it takes to reform it after a drive, etc etc. This framework is also available for other sports, so people should feel free to try and tweak the model once I make the code public (or you use AI to oneshot from these posts)</p>
+
+</div>
+</details>
+
+</article>
+</main>
+</body>
+</html>
